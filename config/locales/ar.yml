@@ -1,0 +1,83 @@
+
+ar:
+  app_name: "إدارة متجر الأدوات والمعدات"
+  dashboard: "لوحة التحكم"
+  products: "المنتجات"
+  inventory: "المخزون"
+  sales: "المبيعات"
+  purchases: "المشتريات"
+  accounting: "المحاسبة"
+  customers: "العملاء"
+  suppliers: "الموردون"
+  settings: "الإعدادات"
+  logout: "تسجيل الخروج"
+  language: "اللغة"
+  new_product: "إضافة منتج جديد"
+  search: "بحث"
+
+  product_registration:
+    title: "تسجيل منتج جديد"
+    basic_information: "المعلومات الأساسية"
+    units: "الوحدات والتعبئة"
+    pricing: "الأسعار"
+    barcodes: "الباركود"
+    review: "المراجعة والحفظ"
+    sku: "رمز المنتج"
+    category: "التصنيف"
+    english_name: "الاسم بالإنجليزية"
+    arabic_name: "الاسم بالعربية"
+    description: "الوصف"
+    next: "التالي"
+    previous: "السابق"
+    cancel: "إلغاء"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

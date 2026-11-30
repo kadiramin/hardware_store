@@ -1,0 +1,26 @@
+I'm continuing my Hardware Store Management System project built with Ruby on Rails.
+
+We have completed and tested:
+
+Product registration with English and Arabic translations.
+Product categories and multiple units.
+Unit conversion factors.
+IQD and USD purchase and selling prices.
+Automatic SKU and barcode generation.
+Inventory tracking.
+Product details page.
+Product listing page.
+
+The application is working.
+
+We stopped immediately before implementing product search and filtering.
+
+Please continue from this point. First, ask me for my current app/controllers/products_controller.rb and then implement:
+
+Product search by English name, Arabic name, SKU and barcode.
+Category filtering.
+Active/inactive filtering.
+Inventory tracking filtering.
+Pagination.
+
+Please make changes step by step, preserve existing functionality, and test each change before moving forward. Give me complete replacement code when needed.

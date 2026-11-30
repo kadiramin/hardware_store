@@ -1,29 +1,81 @@
+
 <!DOCTYPE html>
-<html>
-  <head>
-    <title><%= content_for(:title) || "Hardware Store" %></title>
-    <meta name="application-name" content="Hardware Store">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
+<html lang="<%= I18n.locale %>"
+      dir="<%= I18n.locale == :ar ? 'rtl' : 'ltr' %>">
 
-    <%= yield :head %>
+<head>
+  <title><%= content_for(:title) || t("app_name") %></title>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
-  </head>
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+</head>
 
-  <body>
+<body>
+  <header class="main-header">
+    <div class="brand">
+      <%= link_to t("app_name"), root_path %>
+    </div>
+
+    <nav class="main-nav">
+      <%= link_to t("dashboard"), root_path %>
+      <%= link_to t("products"), products_path %>
+    </nav>
+
+    <div class="language-switcher">
+      <%= link_to "English",
+          url_for(locale: :en),
+          class: ("active" if I18n.locale == :en) %>
+
+      <%= link_to "العربية",
+          url_for(locale: :ar),
+          class: ("active" if I18n.locale == :ar) %>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <% flash.each do |type, message| %>
+      <div class="flash <%= type %>">
+        <%= message %>
+      </div>
+    <% end %>
+
     <%= yield %>
-  </body>
+  </main>
+</body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

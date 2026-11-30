@@ -8,3 +8,287 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  color: #263238;
+}
+
+.main-header {
+  min-height: 65px;
+  background: #172b4d;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 12px 25px;
+}
+
+.brand a {
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.main-nav {
+  display: flex;
+  gap: 20px;
+}
+
+.main-nav a,
+.language-switcher a {
+  color: white;
+  text-decoration: none;
+}
+
+.language-switcher {
+  display: flex;
+  gap: 12px;
+}
+
+.language-switcher .active {
+  color: #ffd166;
+  font-weight: bold;
+}
+
+.main-content {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+.dashboard-card h3 {
+  margin-top: 0;
+}
+
+.flash {
+  padding: 12px;
+  margin-bottom: 15px;
+  background: #e2f5e9;
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  .main-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+
+/* Product registration */
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 16px;
+}
+
+.page-heading h1 {
+  margin-bottom: 5px;
+}
+
+.page-heading p,
+.help-text {
+  color: #64748b;
+}
+
+.registration-form {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.form-section {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+.form-section h2 {
+  font-size: 19px;
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font: inherit;
+  background: white;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.checkbox-field {
+  flex-direction: row;
+  align-items: center;
+}
+
+.checkbox-field input {
+  width: auto;
+}
+
+.currency-block {
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  margin-bottom: 16px;
+}
+
+.currency-block h3 {
+  margin-top: 0;
+  color: #334155;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 7px;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+  border: 1px solid #2563eb;
+}
+
+.btn-secondary {
+  background: white;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.help-text {
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-section {
+    padding: 16px;
+  }
+}
+
+
+.unit-row {
+  border: 1px solid #dbe3ed;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #f8fafc;
+}
+
+.unit-row-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.unit-row-heading h3 {
+  margin: 0;
+}
+
+.unit-row-heading label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.unit-row-heading input[type="radio"] {
+  width: auto;
+}
+
+.unit-row input:read-only {
+  background: #e2e8f0;
+}
+
+.unit-prices {
+  margin-top: 20px;
+}
+
+.btn-remove {
+  padding: 8px 14px;
+  color: #dc2626;
+  background: white;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  cursor: pointer;
+}

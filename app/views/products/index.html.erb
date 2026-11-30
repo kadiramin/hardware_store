@@ -1,0 +1,138 @@
+
+<% content_for :title, "Products" %>
+
+<div class="page-heading">
+  <div>
+    <h1>Products | المنتجات</h1>
+    <p>Manage your hardware store inventory</p>
+  </div>
+
+  <%= link_to "+ Register New Product",
+      new_product_registration_path,
+      class: "btn-primary" %>
+</div>
+
+<section class="form-section">
+
+  <h2>Product Inventory | مخزون المنتجات</h2>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th>Base Unit</th>
+          <th>Purchase Price</th>
+          <th>Selling Price</th>
+          <th>Barcode</th>
+          <th>Inventory</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <% @products.each do |product| %>
+
+          <% english = product.product_translations.find { |t| t.locale == "en" } %>
+          <% arabic = product.product_translations.find { |t| t.locale == "ar" } %>
+
+          <% base_unit = product.product_units.find(&:is_base_unit?) %>
+
+          <% primary_barcode = base_unit&.barcodes&.find(&:is_primary?) %>
+
+          <tr>
+            <td>
+              <strong><%= product.sku %></strong>
+            </td>
+
+            <td>
+              <strong><%= english&.name || "Unnamed" %></strong>
+
+              <% if arabic.present? %>
+                <div dir="rtl">
+                  <%= arabic.name %>
+                </div>
+              <% end %>
+            </td>
+
+            <td>
+              <%= product.category&.name_for %>
+            </td>
+
+            <td>
+              <%= base_unit&.unit&.name_for || "-" %>
+            </td>
+
+            <td>
+              <% purchase = base_unit&.product_unit_prices&.find {
+                |p| p.price_type == "purchase" && p.currency&.code == "IQD"
+              } %>
+
+              <%= purchase ? "#{number_with_delimiter(purchase.amount)} IQD" : "-" %>
+            </td>
+
+            <td>
+              <% selling = base_unit&.product_unit_prices&.find {
+                |p| p.price_type == "selling" && p.currency&.code == "IQD"
+              } %>
+
+              <%= selling ? "#{number_with_delimiter(selling.amount)} IQD" : "-" %>
+            </td>
+
+            <td>
+              <%= primary_barcode&.code || "-" %>
+            </td>
+
+            <td>
+              <%= product.track_inventory? ? "Tracked" : "Not tracked" %>
+            </td>
+
+            <td>
+              <%= product.active? ? "Active" : "Inactive" %>
+            </td>
+
+            <td>
+              <div class="table-actions">
+
+                <%= link_to "View",
+                    product_path(product),
+                    class: "btn-secondary" %>
+
+                <%= link_to "Edit",
+                    edit_product_path(product),
+                    class: "btn-secondary" %>
+
+                <%= button_to "Delete",
+                    product_path(product),
+                    method: :delete,
+                    class: "btn-danger",
+                    form: {
+                      data: {
+                        turbo_confirm: "Delete this product?"
+                      }
+                    } %>
+
+              </div>
+            </td>
+          </tr>
+
+        <% end %>
+
+        <% if @products.empty? %>
+          <tr>
+            <td colspan="10">
+              No products registered yet.
+            </td>
+          </tr>
+        <% end %>
+
+      </tbody>
+    </table>
+  </div>
+
+</section>
+

@@ -1,0 +1,194 @@
+
+<% content_for :title, "Product Details" %>
+
+<div class="page-heading">
+  <div>
+    <h1>Product Details | تفاصيل المنتج</h1>
+    <p>View product information, units, prices and barcodes</p>
+  </div>
+
+  <div class="heading-actions">
+    <%= link_to "← Back to Products",
+        products_path,
+        class: "btn-secondary" %>
+
+    <%= link_to "Edit Product",
+        edit_product_path(@product),
+        class: "btn-primary" %>
+  </div>
+</div>
+
+<section class="form-section">
+  <h2>Basic Information | المعلومات الأساسية</h2>
+
+  <div class="form-grid">
+
+    <div class="field">
+      <label>SKU</label>
+      <strong><%= @product.sku %></strong>
+    </div>
+
+    <div class="field">
+      <label>Category | التصنيف</label>
+      <strong><%= @product.category&.name_for %></strong>
+    </div>
+
+    <div class="field">
+      <label>Status | الحالة</label>
+      <strong>
+        <%= @product.active? ? "Active | نشط" : "Inactive | غير نشط" %>
+      </strong>
+    </div>
+
+    <div class="field">
+      <label>Inventory Tracking | تتبع المخزون</label>
+      <strong>
+        <%= @product.track_inventory? ? "Enabled | مفعل" : "Disabled | معطل" %>
+      </strong>
+    </div>
+
+    <div class="field">
+      <label>Tax Rate | الضريبة</label>
+      <strong><%= @product.tax_rate&.code || "No tax" %></strong>
+    </div>
+
+    <div class="field">
+      <label>Created At | تاريخ الإنشاء</label>
+      <strong>
+        <%= l(@product.created_at, format: :long) %>
+      </strong>
+    </div>
+
+  </div>
+
+  <% if @product.notes.present? %>
+    <div class="field">
+      <label>Internal Notes | ملاحظات</label>
+      <p><%= @product.notes %></p>
+    </div>
+  <% end %>
+</section>
+
+<section class="form-section">
+  <h2>Product Names | أسماء المنتج</h2>
+
+  <div class="form-grid">
+    <% @translations.each do |translation| %>
+      <div class="field" dir="<%= translation.locale == 'ar' ? 'rtl' : 'ltr' %>">
+        <label>
+          <%= translation.locale == "ar" ? "اللغة العربية" : "English" %>
+        </label>
+
+        <h3><%= translation.name %></h3>
+
+        <% if translation.description.present? %>
+          <p><%= translation.description %></p>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<section class="form-section">
+  <h2>Product Units | وحدات المنتج</h2>
+
+  <% @product_units.each do |product_unit| %>
+
+    <div class="currency-block">
+
+      <h3>
+        <%= product_unit.unit.name_for %>
+
+        <% if product_unit.is_base_unit? %>
+          (Base Unit | الوحدة الأساسية)
+        <% end %>
+      </h3>
+
+      <p>
+        Conversion Factor:
+        <strong><%= product_unit.conversion_factor %></strong>
+      </p>
+
+      <p>
+        Sellable:
+        <%= product_unit.is_sellable? ? "Yes" : "No" %>
+        |
+        Purchasable:
+        <%= product_unit.is_purchasable? ? "Yes" : "No" %>
+      </p>
+
+      <h4>Prices | الأسعار</h4>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Currency</th>
+            <th>Price Type</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% product_unit.product_unit_prices.each do |price| %>
+            <tr>
+              <td><%= price.currency.code %></td>
+              <td><%= price.price_type.capitalize %></td>
+              <td><%= number_with_precision(price.amount, precision: 2) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+
+      <h4>Barcodes | الباركود</h4>
+
+      <% if product_unit.barcodes.any? %>
+        <table>
+          <thead>
+            <tr>
+              <th>Barcode</th>
+              <th>Symbology</th>
+              <th>Primary</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% product_unit.barcodes.each do |barcode| %>
+              <tr>
+                <td><strong><%= barcode.code %></strong></td>
+                <td><%= barcode.symbology %></td>
+                <td>
+                  <%= barcode.is_primary? ? "Yes" : "No" %>
+                </td>
+                <td>
+                  <%= barcode.active? ? "Active" : "Inactive" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <p>No barcodes available.</p>
+      <% end %>
+
+    </div>
+
+  <% end %>
+</section>
+
+<div class="form-actions">
+  <%= link_to "Back to Products",
+      products_path,
+      class: "btn-secondary" %>
+
+  <%= button_to "Delete Product",
+      product_path(@product),
+      method: :delete,
+      class: "btn-danger",
+      form: {
+        data: {
+          turbo_confirm: "Are you sure you want to delete this product?"
+        }
+      } %>
+</div>
+

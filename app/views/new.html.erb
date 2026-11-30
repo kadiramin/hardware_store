@@ -1,0 +1,11 @@
+<% if @errors.present? %>
+  <div class="flash alert">
+    <strong>Registration failed:</strong>
+
+    <ul>
+      <% @errors.each do |error| %>
+        <li><%= error %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

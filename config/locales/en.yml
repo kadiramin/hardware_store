@@ -1,31 +1,113 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
 
 en:
-  hello: "Hello world"
+  app_name: "Hardware Store Management"
+  dashboard: "Dashboard"
+  products: "Products"
+  inventory: "Inventory"
+  sales: "Sales"
+  purchases: "Purchases"
+  accounting: "Accounting"
+  customers: "Customers"
+  suppliers: "Suppliers"
+  settings: "Settings"
+  logout: "Logout"
+  language: "Language"
+  new_product: "New Product"
+  search: "Search"
+
+  product_registration:
+    title: "Register New Product"
+    basic_information: "Basic Information"
+    units: "Units and Packaging"
+    pricing: "Pricing"
+    barcodes: "Barcodes"
+    review: "Review and Save"
+    sku: "Product SKU"
+    category: "Category"
+    english_name: "English Name"
+    arabic_name: "Arabic Name"
+    description: "Description"
+    next: "Next"
+    previous: "Previous"
+    cancel: "Cancel"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

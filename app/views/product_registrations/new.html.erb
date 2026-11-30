@@ -1,0 +1,391 @@
+<% content_for :title, "Register New Product" %>
+
+<div class="page-heading">
+  <div>
+    <h1>Register New Product</h1>
+    <p>تسجيل منتج جديد</p>
+  </div>
+
+  <%= link_to "← Back to Products", products_path, class: "btn-secondary" %>
+</div>
+
+<%= form_with url: product_registrations_path,
+              method: :post,
+              local: true,
+              class: "registration-form" do |f| %>
+
+  <section class="form-section">
+    <h2>Basic Information | المعلومات الأساسية</h2>
+
+    <div class="form-grid">
+      <div class="field">
+        <%= label_tag "category_code", "Product Category | التصنيف" %>
+        <%= select_tag "category_code",
+            options_from_collection_for_select(
+              @categories, :code, :name_for
+            ),
+            prompt: "Select category",
+            required: true %>
+      </div>
+
+      <div class="field">
+        <%= label_tag "tax_rate_code", "Tax Rate | الضريبة" %>
+        <%= select_tag "tax_rate_code",
+            options_from_collection_for_select(
+              @tax_rates, :code, :name
+            ),
+            include_blank: "No tax" %>
+      </div>
+    </div>
+
+<div class="field checkbox-field">
+  <%= hidden_field_tag "track_inventory", "0" %>
+  <%= check_box_tag "track_inventory", "1", true %>
+  <%= label_tag "track_inventory", "Track Inventory | تتبع المخزون" %>
+</div>
+    <div class="field">
+      <%= label_tag "notes", "Internal Notes | ملاحظات" %>
+      <%= text_area_tag "notes", nil, rows: 3 %>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2>Product Names | أسماء المنتجات</h2>
+
+    <div class="form-grid">
+      <div class="field">
+        <%= label_tag "translations_en_name", "English Name" %>
+        <%= text_field_tag "translations[en][name]",
+            nil, required: true, placeholder: "e.g. Electric Drill" %>
+      </div>
+
+      <div class="field" dir="rtl">
+        <%= label_tag "translations_ar_name", "الاسم بالعربية" %>
+        <%= text_field_tag "translations[ar][name]",
+            nil, required: true, placeholder: "مثال: مثقاب كهربائي" %>
+      </div>
+
+      <div class="field">
+        <%= label_tag "translations_en_description", "English Description" %>
+        <%= text_area_tag "translations[en][description]", nil, rows: 3 %>
+      </div>
+
+      <div class="field" dir="rtl">
+        <%= label_tag "translations_ar_description", "الوصف بالعربية" %>
+        <%= text_area_tag "translations[ar][description]", nil, rows: 3 %>
+      </div>
+    </div>
+  </section>
+
+<section class="form-section"
+         data-controller="product-units"
+         data-product-units-next-index-value="1">
+
+  <h2>Product Units | وحدات المنتج</h2>
+
+  <p class="help-text">
+    Define the units used to purchase and sell this product.
+    The base unit must have a conversion factor of 1.
+  </p>
+
+  <div data-product-units-target="list">
+
+    <div class="unit-row"
+         data-product-units-target="row">
+
+      <div class="unit-row-heading">
+        <h3>Unit 1</h3>
+
+        <label>
+          <input type="radio"
+                 name="base_unit_selection"
+                 value="0"
+                 data-base-radio
+                 checked
+                 data-action="change->product-units#selectBase">
+
+          Base Unit | الوحدة الأساسية
+        </label>
+      </div>
+
+      <%= hidden_field_tag "units[0][is_base_unit]",
+          "1", data: { base_input: true } %>
+
+      <%= hidden_field_tag "units[0][is_sellable]", "1" %>
+      <%= hidden_field_tag "units[0][is_purchasable]", "1" %>
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Unit | الوحدة</label>
+
+          <%= select_tag "units[0][unit_code]",
+              options_from_collection_for_select(
+                @units, :code, :name_for
+              ),
+              prompt: "Select unit",
+              required: true %>
+        </div>
+
+        <div class="field">
+          <label>Conversion Factor | معامل التحويل</label>
+
+          <%= number_field_tag "units[0][conversion_factor]",
+              1,
+              min: 1,
+              step: "any",
+              required: true,
+              readonly: true,
+              data: { conversion_factor: true } %>
+        </div>
+
+      </div>
+
+      <div class="unit-prices">
+        <h4>Prices | الأسعار</h4>
+
+        <% @currencies.each do |currency| %>
+
+          <div class="currency-block">
+
+            <h4>
+              <%= currency.code %>
+              (<%= currency.symbol %>)
+            </h4>
+
+            <div class="form-grid">
+
+              <div class="field">
+                <label>Purchase Price</label>
+
+                <%= number_field_tag(
+                  "units[0][prices][#{currency.code}][purchase]",
+                  nil,
+                  min: 0,
+                  step: "0.000001"
+                ) %>
+              </div>
+
+              <div class="field">
+                <label>Selling Price</label>
+
+                <%= number_field_tag(
+                  "units[0][prices][#{currency.code}][selling]",
+                  nil,
+                  min: 0,
+                  step: "0.000001"
+                ) %>
+              </div>
+
+            </div>
+          </div>
+
+        <% end %>
+      </div>
+
+    </div>
+
+  </div>
+
+  <template data-product-units-target="template">
+
+    <div class="unit-row"
+         data-product-units-target="row">
+
+      <div class="unit-row-heading">
+
+        <h3>Additional Unit</h3>
+
+        <label>
+          <input type="radio"
+                 name="base_unit_selection"
+                 value="NEW_UNIT_INDEX"
+                 data-base-radio
+                 data-action="change->product-units#selectBase">
+
+          Base Unit | الوحدة الأساسية
+        </label>
+
+        <button type="button"
+                class="btn-remove"
+                data-action="product-units#remove">
+          Remove
+        </button>
+
+      </div>
+
+      <input type="hidden"
+             name="units[NEW_UNIT_INDEX][is_base_unit]"
+             value="0"
+             data-base-input>
+
+      <input type="hidden"
+             name="units[NEW_UNIT_INDEX][is_sellable]"
+             value="1">
+
+      <input type="hidden"
+             name="units[NEW_UNIT_INDEX][is_purchasable]"
+             value="1">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Unit | الوحدة</label>
+
+          <select name="units[NEW_UNIT_INDEX][unit_code]" required>
+            <option value="">Select unit</option>
+
+            <% @units.each do |unit| %>
+              <option value="<%= unit.code %>">
+                <%= unit.name_for %>
+              </option>
+            <% end %>
+
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Conversion Factor | معامل التحويل</label>
+
+          <input type="number"
+                 name="units[NEW_UNIT_INDEX][conversion_factor]"
+                 min="0.000001"
+                 step="any"
+                 required
+                 value="10"
+                 data-conversion-factor>
+        </div>
+
+      </div>
+
+      <div class="unit-prices">
+
+        <h4>Prices | الأسعار</h4>
+
+        <% @currencies.each do |currency| %>
+
+          <div class="currency-block">
+
+            <h4>
+              <%= currency.code %>
+              (<%= currency.symbol %>)
+            </h4>
+
+            <div class="form-grid">
+
+              <div class="field">
+                <label>Purchase Price</label>
+
+                <input type="number"
+                       name="units[NEW_UNIT_INDEX][prices][<%= currency.code %>][purchase]"
+                       min="0"
+                       step="0.000001">
+              </div>
+
+              <div class="field">
+                <label>Selling Price</label>
+
+                <input type="number"
+                       name="units[NEW_UNIT_INDEX][prices][<%= currency.code %>][selling]"
+                       min="0"
+                       step="0.000001">
+              </div>
+
+            </div>
+
+          </div>
+
+        <% end %>
+
+      </div>
+
+    </div>
+
+  </template>
+
+  <button type="button"
+          class="btn-secondary"
+          data-action="product-units#add">
+    + Add Another Unit | إضافة وحدة أخرى
+  </button>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <section class="form-section">
+    <h2>Product Prices | أسعار المنتج</h2>
+
+    <% @currencies.each do |currency| %>
+      <div class="currency-block">
+        <h3>
+          <%= currency.code %>
+          (<%= currency.symbol %>)
+        </h3>
+
+        <div class="form-grid">
+          <div class="field">
+            <%= label_tag "purchase_#{currency.code}",
+                "Purchase Price | سعر الشراء" %>
+
+            <%= number_field_tag(
+              "units[0][prices][#{currency.code}][purchase]",
+              nil,
+              min: 0,
+              step: "0.000001",
+              placeholder: "0.00"
+            ) %>
+          </div>
+
+          <div class="field">
+            <%= label_tag "selling_#{currency.code}",
+                "Selling Price | سعر البيع" %>
+
+            <%= number_field_tag(
+              "units[0][prices][#{currency.code}][selling]",
+              nil,
+              min: 0,
+              step: "0.000001",
+              placeholder: "0.00"
+            ) %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </section>
+
+  <div class="form-actions">
+    <%= link_to "Cancel", products_path, class: "btn-secondary" %>
+    <%= f.submit "Register Product | تسجيل المنتج",
+        class: "btn-primary" %>
+  </div>
+
+<% end %>
