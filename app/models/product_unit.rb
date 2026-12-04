@@ -12,6 +12,10 @@ class ProductUnit < ApplicationRecord
 
   has_many :barcodes, dependent: :restrict_with_error
 
+  has_many :order_items, dependent: :restrict_with_error
+
+  scope :sellable, -> { where(is_sellable: true) }
+
   validates :conversion_factor,
             numericality: { greater_than: 0 }
 

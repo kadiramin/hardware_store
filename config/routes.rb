@@ -6,5 +6,16 @@ Rails.application.routes.draw do
 
     resources :product_registrations,
               only: [:new, :create]
+
+    resources :customers
+
+    resources :orders do
+      member do
+        patch :fulfill
+        patch :cancel
+      end
+
+      resources :payments, only: [:create, :destroy]
+    end
   end
 end

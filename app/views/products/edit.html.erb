@@ -1,2 +1,105 @@
-<h1>Products#edit</h1>
-<p>Find me in app/views/products/edit.html.erb</p>
+<% content_for :title, "Edit Product" %>
+
+<div class="page-heading">
+  <div>
+    <h1>Edit Product</h1>
+    <p><%= @product.name_for %> / <%= @product.sku %></p>
+  </div>
+
+  <div class="heading-actions">
+    <%= link_to "← View product", product_path(@product), class: "btn-secondary" %>
+    <%= link_to "All products", products_path, class: "btn-secondary" %>
+  </div>
+</div>
+
+<%= form_with model: @product, local: true, class: "registration-form" do |form| %>
+  <%= render "shared/form_errors", object: @product %>
+
+  <section class="form-section">
+    <h2>Basic information</h2>
+
+    <div class="form-grid">
+      <div class="field">
+        <%= form.label :sku, "SKU" %>
+        <%= form.text_field :sku, readonly: true, disabled: true %>
+        <p class="help-text">SKUs are generated automatically and cannot be changed.</p>
+      </div>
+
+      <div class="field">
+        <label>Category</label>
+        <strong class="rounded-[2px] border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm">
+          <%= @product.category&.name_for %>
+        </strong>
+      </div>
+
+      <div class="field">
+        <label>Tax rate</label>
+        <strong class="rounded-[2px] border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm">
+          <%= @product.tax_rate&.name || "No tax" %>
+        </strong>
+      </div>
+
+      <div class="field">
+        <label>Created</label>
+        <strong class="rounded-[2px] border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm">
+          <%= l(@product.created_at, format: :long) %>
+        </strong>
+      </div>
+    </div>
+
+    <div class="form-grid mt-2">
+      <div class="field checkbox-field">
+        <%= form.check_box :active %>
+        <%= form.label :active, "Active product" %>
+      </div>
+
+      <div class="field checkbox-field">
+        <%= form.check_box :track_inventory %>
+        <%= form.label :track_inventory, "Track inventory" %>
+      </div>
+    </div>
+
+    <div class="field">
+      <%= form.label :notes, "Internal notes" %>
+      <%= form.text_area :notes, rows: 3 %>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2>Product names &amp; descriptions</h2>
+
+    <div class="form-grid">
+      <% @product.product_translations.sort_by(&:locale).each do |translation| %>
+        <%= form.fields_for :product_translations, translation do |translation_form| %>
+          <%= translation_form.hidden_field :locale %>
+
+          <div class="rounded-[2px] border border-slate-200 bg-slate-50/60 p-4" dir="<%= translation.locale == 'ar' ? 'rtl' : 'ltr' %>">
+            <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <%= translation.locale == "ar" ? "Arabic" : "English" %>
+            </p>
+
+            <div class="field">
+              <%= translation_form.label :name, "Name" %>
+              <%= translation_form.text_field :name, required: true %>
+            </div>
+
+            <div class="field">
+              <%= translation_form.label :description, "Description" %>
+              <%= translation_form.text_area :description, rows: 3 %>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+
+    <p class="help-text mt-4">
+      Units, conversion factors, selling prices and barcodes are managed from the
+      product details page during registration.
+    </p>
+  </section>
+
+  <div class="form-actions">
+    <%= link_to "Cancel", product_path(@product), class: "btn-secondary" %>
+    <%= form.submit "Save changes", class: "btn-primary" %>
+  </div>
+<% end %>

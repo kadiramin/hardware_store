@@ -1,0 +1,11 @@
+drill_en:
+  product: drill
+  locale: en
+  name: Electric Drill
+  description: Corded electric drill
+
+drill_ar:
+  product: drill
+  locale: ar
+  name: مثقاب كهربائي
+  description: مثقاب كهربائي سلكي

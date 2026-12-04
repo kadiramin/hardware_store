@@ -1,0 +1,35 @@
+<% if total_pages > 1 %>
+  <div class="pagination">
+    <p class="pagination-summary">
+      Showing
+      <strong><%= ((page - 1) * per_page) + 1 %></strong>–<strong><%= [page * per_page, total_count].min %></strong>
+      of <strong><%= total_count %></strong>
+    </p>
+
+    <div class="pagination-pages">
+      <% if page > 1 %>
+        <%= link_to "‹", url_for(request.query_parameters.merge(page: page - 1)),
+            class: "pagination-link", aria: { label: "Previous page" } %>
+      <% else %>
+        <span class="pagination-link disabled">‹</span>
+      <% end %>
+
+      <% start_page = [page - 2, 1].max %>
+      <% end_page = [start_page + 4, total_pages].min %>
+      <% start_page = [end_page - 4, 1].max %>
+
+      <% (start_page..end_page).each do |number| %>
+        <%= link_to number,
+            url_for(request.query_parameters.merge(page: number)),
+            class: "pagination-link #{'active' if number == page}" %>
+      <% end %>
+
+      <% if page < total_pages %>
+        <%= link_to "›", url_for(request.query_parameters.merge(page: page + 1)),
+            class: "pagination-link", aria: { label: "Next page" } %>
+      <% else %>
+        <span class="pagination-link disabled">›</span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

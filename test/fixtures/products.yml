@@ -1,0 +1,6 @@
+drill:
+  category: tools
+  sku: HW-TEST0001
+  active: true
+  track_inventory: true
+  notes: Test drill

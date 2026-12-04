@@ -1,6 +1,12 @@
 
 ar:
   app_name: "إدارة متجر الأدوات والمعدات"
+  brand_name: "متجر العدد"
+  brand_tagline: "دفتر المخزون والمبيعات"
+  counter_open: "المتجر مفتوح"
+  quick_action: "طلب جديد"
+  start_counter_ticket: "ابدأ طلباً جديداً"
+  bilingual_inventory: "مخزون ثنائي اللغة"
   dashboard: "لوحة التحكم"
   products: "المنتجات"
   inventory: "المخزون"
@@ -8,6 +14,9 @@ ar:
   purchases: "المشتريات"
   accounting: "المحاسبة"
   customers: "العملاء"
+  orders: "الطلبات"
+  new_order: "طلب جديد"
+  new_customer: "عميل جديد"
   suppliers: "الموردون"
   settings: "الإعدادات"
   logout: "تسجيل الخروج"

@@ -1,0 +1,12 @@
+<% content_for :title, "New Customer" %>
+
+<div class="page-heading">
+  <div>
+    <h1>Add Customer</h1>
+    <p>Create a customer profile with contact details, ID document and credit settings.</p>
+  </div>
+
+  <%= link_to "← Back to Customers", customers_path, class: "btn-secondary" %>
+</div>
+
+<%= render "form", customer: @customer %>

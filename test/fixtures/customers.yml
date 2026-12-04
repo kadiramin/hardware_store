@@ -1,0 +1,17 @@
+ahmed:
+  customer_number: CUS-00001
+  full_name: Ahmed Ali
+  full_name_ar: أحمد علي
+  phone: "07701234567"
+  phone_alt: "07501234567"
+  email: ahmed@example.com
+  id_type: national_id
+  id_number: "1234567890"
+  address: 12 Main Street
+  city: Erbil
+  district: Center
+  governorate: Erbil
+  occupation: Contractor
+  active: true
+  credit_limit: 500000
+  opening_balance: 0

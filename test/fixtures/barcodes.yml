@@ -1,0 +1,7 @@
+drill_barcode:
+  product: drill
+  product_unit: drill_piece
+  code: "200000000001"
+  symbology: CODE128
+  is_primary: true
+  active: true

@@ -1,186 +1,258 @@
-
-<% content_for :title, "Product Details" %>
+<% content_for :title, @product.name_for %>
 
 <div class="page-heading">
   <div>
-    <h1>Product Details | تفاصيل المنتج</h1>
-    <p>View product information, units, prices and barcodes</p>
+    <div class="flex flex-wrap items-center gap-2">
+      <h1><%= @product.name_for %></h1>
+      <% if @product.active? %>
+        <span class="badge badge-success">Active</span>
+      <% else %>
+        <span class="badge badge-neutral">Inactive</span>
+      <% end %>
+      <% if @product.track_inventory? %>
+        <span class="badge badge-info">Tracked</span>
+      <% else %>
+        <span class="badge badge-neutral">Not tracked</span>
+      <% end %>
+    </div>
+    <p>
+      <span class="font-mono"><%= @product.sku %></span>
+      / <%= @product.category&.name_for || "Uncategorized" %>
+    </p>
   </div>
 
   <div class="heading-actions">
-    <%= link_to "← Back to Products",
-        products_path,
-        class: "btn-secondary" %>
+    <%= link_to "← Products", products_path, class: "btn-secondary" %>
+    <%= link_to "Edit", edit_product_path(@product), class: "btn-primary" %>
+  </div>
+</div>
 
-    <%= link_to "Edit Product",
-        edit_product_path(@product),
-        class: "btn-primary" %>
+<div class="dashboard-grid mb-6">
+  <div class="stat-card">
+    <div class="stat-top">
+      <div>
+        <p class="stat-label">Category</p>
+        <p class="stat-value text-lg"><%= @product.category&.name_for || "—" %></p>
+        <p class="stat-hint">Catalogue grouping</p>
+      </div>
+      <span class="stat-icon">
+        <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" />
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-top">
+      <div>
+        <p class="stat-label">Tax rate</p>
+        <p class="stat-value text-lg"><%= @product.tax_rate&.name || "No tax" %></p>
+        <p class="stat-hint"><%= @product.tax_rate ? "#{@product.tax_rate.rate}%" : "Not configured" %></p>
+      </div>
+      <span class="stat-icon emerald">
+        <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 14.25h6m-6 3h3M6.75 3.75h10.5a2.25 2.25 0 0 1 2.25 2.25v12a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 18V6a2.25 2.25 0 0 1 2.25-2.25Z" />
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-top">
+      <div>
+        <p class="stat-label">Stock on hand</p>
+        <p class="stat-value"><%= number_with_precision(@total_stock, precision: 3, strip_insignificant_zeros: true) %></p>
+        <p class="stat-hint">Across <%= @inventory_balances.size %> warehouse<%= "s" unless @inventory_balances.size == 1 %></p>
+      </div>
+      <span class="stat-icon sky">
+        <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5v9.75a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V7.5m16.5 0L12 3.75 3.75 7.5m16.5 0L12 11.25 3.75 7.5" />
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-top">
+      <div>
+        <p class="stat-label">Created</p>
+        <p class="stat-value text-lg"><%= l(@product.created_at.to_date, format: :long) %></p>
+        <p class="stat-hint">Product record</p>
+      </div>
+      <span class="stat-icon amber">
+        <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3.75 9h16.5M4.5 5.25h15A.75.75 0 0 1 20.25 6v13.5a.75.75 0 0 1-.75.75h-15a.75.75 0 0 1-.75-.75V6a.75.75 0 0 1 .75-.75Z" />
+        </svg>
+      </span>
+    </div>
   </div>
 </div>
 
 <section class="form-section">
-  <h2>Basic Information | المعلومات الأساسية</h2>
-
-  <div class="form-grid">
-
-    <div class="field">
-      <label>SKU</label>
-      <strong><%= @product.sku %></strong>
-    </div>
-
-    <div class="field">
-      <label>Category | التصنيف</label>
-      <strong><%= @product.category&.name_for %></strong>
-    </div>
-
-    <div class="field">
-      <label>Status | الحالة</label>
-      <strong>
-        <%= @product.active? ? "Active | نشط" : "Inactive | غير نشط" %>
-      </strong>
-    </div>
-
-    <div class="field">
-      <label>Inventory Tracking | تتبع المخزون</label>
-      <strong>
-        <%= @product.track_inventory? ? "Enabled | مفعل" : "Disabled | معطل" %>
-      </strong>
-    </div>
-
-    <div class="field">
-      <label>Tax Rate | الضريبة</label>
-      <strong><%= @product.tax_rate&.code || "No tax" %></strong>
-    </div>
-
-    <div class="field">
-      <label>Created At | تاريخ الإنشاء</label>
-      <strong>
-        <%= l(@product.created_at, format: :long) %>
-      </strong>
-    </div>
-
-  </div>
-
-  <% if @product.notes.present? %>
-    <div class="field">
-      <label>Internal Notes | ملاحظات</label>
-      <p><%= @product.notes %></p>
-    </div>
-  <% end %>
-</section>
-
-<section class="form-section">
-  <h2>Product Names | أسماء المنتج</h2>
+  <h2>Product names &amp; descriptions</h2>
 
   <div class="form-grid">
     <% @translations.each do |translation| %>
-      <div class="field" dir="<%= translation.locale == 'ar' ? 'rtl' : 'ltr' %>">
-        <label>
-          <%= translation.locale == "ar" ? "اللغة العربية" : "English" %>
-        </label>
-
-        <h3><%= translation.name %></h3>
-
+      <div class="rounded-[2px] border border-slate-200 bg-slate-50/60 p-4"
+           dir="<%= translation.locale == 'ar' ? 'rtl' : 'ltr' %>">
+        <p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <%= translation.locale == "ar" ? "Arabic" : "English" %>
+        </p>
+        <p class="font-semibold text-slate-900"><%= translation.name %></p>
         <% if translation.description.present? %>
-          <p><%= translation.description %></p>
+          <p class="mt-1 text-sm text-slate-600"><%= translation.description %></p>
         <% end %>
       </div>
     <% end %>
   </div>
+
+  <% if @product.notes.present? %>
+    <div class="mt-5 rounded-[2px] border border-slate-200 bg-slate-50/70 p-4">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Internal notes</p>
+      <p class="mt-1 text-sm text-slate-700"><%= simple_format(@product.notes, class: "mb-0") %></p>
+    </div>
+  <% end %>
 </section>
 
 <section class="form-section">
-  <h2>Product Units | وحدات المنتج</h2>
+  <h2>Units, prices &amp; barcodes</h2>
 
-  <% @product_units.each do |product_unit| %>
+  <% if @product_units.any? %>
+    <div class="space-y-5">
+      <% @product_units.each do |product_unit| %>
+        <div class="rounded-[2px] border border-slate-200 bg-slate-50/60 p-4">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base">
+                <%= product_unit.unit.name_for %>
+                <% if product_unit.is_base_unit? %>
+                  <span class="badge badge-indigo ms-1">Base unit</span>
+                <% end %>
+              </h3>
+              <p class="text-xs text-slate-500">
+                Conversion factor: <strong><%= product_unit.conversion_factor %></strong>
+                / Sellable: <%= product_unit.is_sellable? ? "Yes" : "No" %>
+                / Purchasable: <%= product_unit.is_purchasable? ? "Yes" : "No" %>
+              </p>
+            </div>
+          </div>
 
-    <div class="currency-block">
+          <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div>
+              <h4 class="mb-2 text-sm">Prices</h4>
+              <% if product_unit.product_unit_prices.any? %>
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Currency</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% product_unit.product_unit_prices.each do |price| %>
+                        <tr>
+                          <td><%= price.currency.code %></td>
+                          <td><%= price.price_type.capitalize %></td>
+                          <td class="font-semibold"><%= money(price.amount, price.currency) %></td>
+                        </tr>
+                      <% end %>
+                    </tbody>
+                  </table>
+                </div>
+              <% else %>
+                <p class="text-sm text-slate-500">No prices recorded.</p>
+              <% end %>
+            </div>
 
-      <h3>
-        <%= product_unit.unit.name_for %>
+            <div>
+              <h4 class="mb-2 text-sm">Barcodes</h4>
+              <% if product_unit.barcodes.any? %>
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Code</th>
+                        <th>Symbology</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% product_unit.barcodes.each do |barcode| %>
+                        <tr>
+                          <td class="font-mono text-xs"><%= barcode.code %></td>
+                          <td><%= barcode.symbology %></td>
+                          <td>
+                            <span class="badge <%= barcode.is_primary? ? 'badge-info' : 'badge-neutral' %>">
+                              <%= barcode.is_primary? ? "Primary" : "Secondary" %>
+                            </span>
+                          </td>
+                        </tr>
+                      <% end %>
+                    </tbody>
+                  </table>
+                </div>
+              <% else %>
+                <p class="text-sm text-slate-500">No barcodes recorded.</p>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <span class="empty-state-icon">
+        <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+        </svg>
+      </span>
+      <h3>No product units</h3>
+      <p>Units, conversion factors, selling prices and barcodes are configured during registration.</p>
+    </div>
+  <% end %>
+</section>
 
-        <% if product_unit.is_base_unit? %>
-          (Base Unit | الوحدة الأساسية)
-        <% end %>
-      </h3>
+<section class="form-section">
+  <h2>Inventory balances</h2>
 
-      <p>
-        Conversion Factor:
-        <strong><%= product_unit.conversion_factor %></strong>
-      </p>
-
-      <p>
-        Sellable:
-        <%= product_unit.is_sellable? ? "Yes" : "No" %>
-        |
-        Purchasable:
-        <%= product_unit.is_purchasable? ? "Yes" : "No" %>
-      </p>
-
-      <h4>Prices | الأسعار</h4>
-
+  <% if @inventory_balances.any? %>
+    <div class="table-responsive">
       <table>
         <thead>
           <tr>
-            <th>Currency</th>
-            <th>Price Type</th>
-            <th>Amount</th>
+            <th>Warehouse</th>
+            <th>Quantity</th>
+            <th>Average cost</th>
+            <th>Updated</th>
           </tr>
         </thead>
-
         <tbody>
-          <% product_unit.product_unit_prices.each do |price| %>
+          <% @inventory_balances.each do |balance| %>
             <tr>
-              <td><%= price.currency.code %></td>
-              <td><%= price.price_type.capitalize %></td>
-              <td><%= number_with_precision(price.amount, precision: 2) %></td>
+              <td class="font-medium text-slate-800"><%= balance.warehouse.name %></td>
+              <td>
+                <span class="badge <%= balance.quantity.to_d <= 0 ? 'badge-danger' : (balance.quantity.to_d <= 5 ? 'badge-warning' : 'badge-success') %>">
+                  <%= number_with_precision(balance.quantity, precision: 3, strip_insignificant_zeros: true) %>
+                </span>
+              </td>
+              <td><%= number_with_precision(balance.average_cost, precision: 2) %></td>
+              <td><%= l(balance.updated_at, format: :long) %></td>
             </tr>
           <% end %>
         </tbody>
       </table>
-
-      <h4>Barcodes | الباركود</h4>
-
-      <% if product_unit.barcodes.any? %>
-        <table>
-          <thead>
-            <tr>
-              <th>Barcode</th>
-              <th>Symbology</th>
-              <th>Primary</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <% product_unit.barcodes.each do |barcode| %>
-              <tr>
-                <td><strong><%= barcode.code %></strong></td>
-                <td><%= barcode.symbology %></td>
-                <td>
-                  <%= barcode.is_primary? ? "Yes" : "No" %>
-                </td>
-                <td>
-                  <%= barcode.active? ? "Active" : "Inactive" %>
-                </td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
-      <% else %>
-        <p>No barcodes available.</p>
-      <% end %>
-
     </div>
-
+  <% else %>
+    <p class="text-sm text-slate-500">No inventory balances recorded for this product.</p>
   <% end %>
 </section>
 
 <div class="form-actions">
-  <%= link_to "Back to Products",
-      products_path,
-      class: "btn-secondary" %>
-
+  <%= link_to "Back to Products", products_path, class: "btn-secondary" %>
+  <%= link_to "Edit Product", edit_product_path(@product), class: "btn-primary" %>
   <%= button_to "Delete Product",
       product_path(@product),
       method: :delete,
@@ -191,4 +263,3 @@
         }
       } %>
 </div>
-

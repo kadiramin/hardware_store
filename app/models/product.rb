@@ -20,7 +20,29 @@ class Product < ApplicationRecord
   has_many :barcodes,
            dependent: :restrict_with_error
 
+  accepts_nested_attributes_for :product_translations,
+                                reject_if: :all_blank
+
   validates :sku, presence: true, uniqueness: true
+
+  scope :active, -> { where(active: true) }
+  scope :search, lambda { |query|
+    next all if query.blank?
+
+    pattern = "%#{sanitize_sql_like(query.to_s.strip)}%"
+
+    left_joins(:product_translations, product_units: :barcodes)
+      .where(
+        <<~SQL.squish,
+          products.sku ILIKE :q OR
+          product_translations.name ILIKE :q OR
+          product_translations.description ILIKE :q OR
+          barcodes.code ILIKE :q
+        SQL
+        q: pattern
+      )
+      .distinct
+  }
 
   def name_for(locale = I18n.locale)
     product_translations.find_by(locale: locale.to_s)&.name ||

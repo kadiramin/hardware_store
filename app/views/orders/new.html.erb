@@ -1,0 +1,12 @@
+<% content_for :title, "New Order" %>
+
+<div class="page-heading">
+  <div>
+    <h1>New Order</h1>
+    <p>Create a full-payment or credit order with product line items.</p>
+  </div>
+
+  <%= link_to "← Back to Orders", orders_path, class: "btn-secondary" %>
+</div>
+
+<%= render "form", order: @order %>

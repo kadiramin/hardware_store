@@ -1,0 +1,7 @@
+drill_piece:
+  product: drill
+  unit: piece
+  conversion_factor: 1
+  is_base_unit: true
+  is_sellable: true
+  is_purchasable: true

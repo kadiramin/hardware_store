@@ -1,8 +1,13 @@
 
 class ApplicationController < ActionController::Base
   before_action :set_locale
+  before_action :load_base_currency
 
   private
+
+  def load_base_currency
+    @base_currency = Currency.find_by(is_base: true)
+  end
 
   def set_locale
     requested_locale = params[:locale].presence

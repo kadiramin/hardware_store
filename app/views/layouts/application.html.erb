@@ -1,81 +1,157 @@
-
 <!DOCTYPE html>
 <html lang="<%= I18n.locale %>"
       dir="<%= I18n.locale == :ar ? 'rtl' : 'ltr' %>">
 
 <head>
-  <title><%= content_for(:title) || t("app_name") %></title>
-
+  <title><%= content_for(:title) || t("app_name") %> / <%= t("app_name") %></title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17211b">
 
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
 
-  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <%= stylesheet_link_tag "tailwind", "application", "data-turbo-track": "reload" %>
   <%= javascript_importmap_tags %>
 </head>
 
 <body>
-  <header class="main-header">
-    <div class="brand">
-      <%= link_to t("app_name"), root_path %>
-    </div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <%= link_to root_path, class: "sidebar-brand" do %>
+          <span class="sidebar-brand-icon">
+            <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 6.58a4.5 4.5 0 0 1 5.66-5.66l-2.12 2.12 2.12 2.12 2.12-2.12a4.5 4.5 0 0 1-5.66 5.66L5.3 16.94a2.25 2.25 0 1 0 3.18 3.18l8.24-8.24" />
+            </svg>
+          </span>
+          <span class="min-w-0">
+            <span class="sidebar-brand-text truncate"><%= t("brand_name") %></span>
+            <span class="sidebar-brand-sub"><%= t("brand_tagline") %></span>
+          </span>
+        <% end %>
 
-    <nav class="main-nav">
-      <%= link_to t("dashboard"), root_path %>
-      <%= link_to t("products"), products_path %>
-    </nav>
+        <p class="sidebar-section-label"><%= t("dashboard") %></p>
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <%= link_to root_path, class: "nav-link #{'active' if controller_name == 'dashboard'}" do %>
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6Zm0 9.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25Zm9.75-9.75A2.25 2.25 0 0 1 15.75 3.75H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6Zm0 9.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+            </svg>
+            <%= t("dashboard") %>
+          <% end %>
 
-    <div class="language-switcher">
-      <%= link_to "English",
-          url_for(locale: :en),
-          class: ("active" if I18n.locale == :en) %>
+          <%= link_to products_path, class: "nav-link #{'active' if controller_name == 'products' || controller_name == 'product_registrations'}" do %>
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+            </svg>
+            <%= t("products") %>
+          <% end %>
 
-      <%= link_to "العربية",
-          url_for(locale: :ar),
-          class: ("active" if I18n.locale == :ar) %>
-    </div>
-  </header>
+          <%= link_to customers_path, class: "nav-link #{'active' if controller_name == 'customers'}" do %>
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+            </svg>
+            <%= t("customers") %>
+          <% end %>
 
-  <main class="main-content">
-    <% flash.each do |type, message| %>
-      <div class="flash <%= type %>">
-        <%= message %>
+          <%= link_to orders_path, class: "nav-link #{'active' if controller_name == 'orders' || controller_name == 'payments'}" do %>
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z" />
+            </svg>
+            <%= t("orders") %>
+          <% end %>
+        </nav>
+
+        <div class="sidebar-cta">
+          <div>
+            <p><%= t("quick_action") %></p>
+            <p><%= t("start_counter_ticket") %></p>
+          </div>
+          <%= link_to "+", new_order_path,
+              class: "flex size-9 shrink-0 items-center justify-center bg-[var(--color-signal)] text-xl font-bold text-[var(--color-ink)] hover:bg-[#f06a33]",
+              title: t("new_order") %>
+        </div>
+
+        <div class="sidebar-footer">
+          <p class="px-3 text-[11px] font-semibold text-slate-500">
+            <%= t("language") %>
+          </p>
+          <div class="language-switcher ms-2">
+            <%= link_to "English", url_for(locale: :en), class: ("active" if I18n.locale == :en) %>
+            <%= link_to "العربية", url_for(locale: :ar), class: ("active" if I18n.locale == :ar) %>
+          </div>
+          <p class="px-3 text-[11px] leading-relaxed text-slate-500">
+            IQD &amp; USD / <%= t("bilingual_inventory") %>
+          </p>
+        </div>
       </div>
-    <% end %>
+    </aside>
 
-    <%= yield %>
-  </main>
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="flex min-w-0 items-center gap-3 lg:hidden">
+            <%= link_to root_path, class: "flex items-center gap-2" do %>
+              <span class="flex size-9 items-center justify-center bg-[var(--color-signal)] text-[var(--color-ink)]">
+                <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 6.58a4.5 4.5 0 0 1 5.66-5.66l-2.12 2.12 2.12 2.12 2.12-2.12a4.5 4.5 0 0 1-5.66 5.66L5.3 16.94a2.25 2.25 0 1 0 3.18 3.18l8.24-8.24" />
+                </svg>
+              </span>
+              <span class="truncate text-sm font-bold text-slate-900"><%= t("brand_name") %></span>
+            <% end %>
+          </div>
+
+          <div class="hidden min-w-0 lg:block">
+            <p class="topbar-title truncate"><%= content_for(:title) || t("dashboard") %></p>
+            <p class="topbar-subtitle">
+              <%= l(Date.current, format: :long) %>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="hidden items-center gap-2 border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 sm:inline-flex">
+              <span class="inline-block size-1.5 bg-emerald-600"></span>
+              <%= t("counter_open") %>
+            </span>
+
+            <div class="hidden items-center gap-1 border border-slate-300 bg-white p-1 sm:flex">
+              <%= link_to "EN", url_for(locale: :en),
+                  class: "px-2.5 py-1.5 text-xs font-bold #{I18n.locale == :en ? 'bg-slate-900 text-white' : 'text-slate-500 hover:text-slate-900'}" %>
+              <%= link_to "ع", url_for(locale: :ar),
+                  class: "px-2.5 py-1.5 text-xs font-bold #{I18n.locale == :ar ? 'bg-slate-900 text-white' : 'text-slate-500 hover:text-slate-900'}" %>
+            </div>
+
+            <details class="relative lg:hidden">
+              <summary class="btn-secondary cursor-pointer list-none">
+                Menu
+              </summary>
+              <div class="absolute end-0 z-40 mt-2 w-48 border border-slate-300 bg-white p-2 shadow-xl">
+                <%= link_to t("dashboard"), root_path, class: "block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100" %>
+                <%= link_to t("products"), products_path, class: "block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100" %>
+                <%= link_to t("customers"), customers_path, class: "block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100" %>
+                <%= link_to t("orders"), orders_path, class: "block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100" %>
+              </div>
+            </details>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <% flash.each do |type, message| %>
+          <div class="flash <%= type %>">
+            <svg class="mt-0.5 size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+            </svg>
+            <span><%= message %></span>
+          </div>
+        <% end %>
+
+        <%= yield %>
+      </main>
+    </div>
+  </div>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

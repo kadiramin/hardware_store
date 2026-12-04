@@ -1,0 +1,9 @@
+tools_en:
+  category: tools
+  locale: en
+  name: Tools
+
+tools_ar:
+  category: tools
+  locale: ar
+  name: العدد

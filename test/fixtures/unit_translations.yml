@@ -1,0 +1,9 @@
+piece_en:
+  unit: piece
+  locale: en
+  name: Piece
+
+piece_ar:
+  unit: piece
+  locale: ar
+  name: قطعة

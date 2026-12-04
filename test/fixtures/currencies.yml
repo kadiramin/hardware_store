@@ -1,11 +1,15 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+iqd:
+  code: IQD
+  name: Iraqi Dinar
+  symbol: IQD
+  decimal_places: 0
+  active: true
+  is_base: true
 
-# This model initially had no columns defined. If you add columns to the
-# model remove the "{}" from the fixture names and add the columns immediately
-# below each fixture, per the syntax in the comments below
-#
-one: {}
-# column: value
-#
-two: {}
-# column: value
+usd:
+  code: USD
+  name: US Dollar
+  symbol: "$"
+  decimal_places: 2
+  active: true
+  is_base: false

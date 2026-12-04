@@ -1,0 +1,6 @@
+piece:
+  code: PC
+  dimension: count
+  symbol: pc
+  decimal_places: 0
+  active: true

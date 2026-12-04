@@ -1,6 +1,12 @@
 
 en:
   app_name: "Hardware Store Management"
+  brand_name: "Hardware Store"
+  brand_tagline: "Counter & stock ledger"
+  counter_open: "Counter open"
+  quick_action: "New order"
+  start_counter_ticket: "Start a counter ticket"
+  bilingual_inventory: "Bilingual inventory"
   dashboard: "Dashboard"
   products: "Products"
   inventory: "Inventory"
@@ -8,6 +14,9 @@ en:
   purchases: "Purchases"
   accounting: "Accounting"
   customers: "Customers"
+  orders: "Orders"
+  new_order: "New Order"
+  new_customer: "New Customer"
   suppliers: "Suppliers"
   settings: "Settings"
   logout: "Logout"

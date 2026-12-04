@@ -150,38 +150,34 @@ end
 
 puts "Initial categories and units created successfully!"
 
+# ==========================================
+# DEFAULT CURRENCIES, WAREHOUSE AND TAX RATE
+# ==========================================
 
+ActiveRecord::Base.transaction do
+  currency_defaults = [
+    { code: "IQD", name: "Iraqi Dinar", symbol: "IQD", decimal_places: 0, is_base: true },
+    { code: "USD", name: "US Dollar", symbol: "$", decimal_places: 2, is_base: false }
+  ]
 
+  currency_defaults.each do |attributes|
+    currency = Currency.find_or_initialize_by(code: attributes[:code])
+    currency.assign_attributes(attributes)
+    currency.active = true
+    currency.save!
+  end
 
+  warehouse = Warehouse.find_or_initialize_by(code: "MAIN")
+  warehouse.name = "Main Warehouse"
+  warehouse.address ||= "Main store location"
+  warehouse.active = true
+  warehouse.save!
 
+  tax_rate = TaxRate.find_or_initialize_by(code: "NONE")
+  tax_rate.name = "No Tax"
+  tax_rate.rate = 0
+  tax_rate.active = true
+  tax_rate.save!
+end
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+puts "Default currencies, warehouse and tax rate are ready!"

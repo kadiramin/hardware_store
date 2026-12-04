@@ -10,9 +10,37 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_164022) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_133300) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "active_storage_attachments", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "record_type", null: false
+    t.bigint "record_id", null: false
+    t.bigint "blob_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
+    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+  end
+
+  create_table "active_storage_blobs", force: :cascade do |t|
+    t.string "key", null: false
+    t.string "filename", null: false
+    t.string "content_type"
+    t.text "metadata"
+    t.string "service_name", null: false
+    t.bigint "byte_size", null: false
+    t.string "checksum"
+    t.datetime "created_at", null: false
+    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "active_storage_variant_records", force: :cascade do |t|
+    t.bigint "blob_id", null: false
+    t.string "variation_digest", null: false
+    t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
 
   create_table "barcodes", force: :cascade do |t|
     t.bigint "product_id", null: false
@@ -65,6 +93,37 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_164022) do
     t.index ["code"], name: "index_currencies_on_code", unique: true
     t.index ["is_base"], name: "index_currencies_on_one_base_currency", unique: true, where: "(is_base = true)"
     t.check_constraint "decimal_places >= 0 AND decimal_places <= 6", name: "currencies_decimal_places_valid"
+  end
+
+  create_table "customers", force: :cascade do |t|
+    t.string "customer_number", null: false
+    t.string "full_name", null: false
+    t.string "full_name_ar"
+    t.string "phone"
+    t.string "phone_alt"
+    t.string "email"
+    t.string "id_type", default: "national_id", null: false
+    t.string "id_number"
+    t.date "date_of_birth"
+    t.text "address"
+    t.string "city"
+    t.string "district"
+    t.string "governorate"
+    t.string "postal_code"
+    t.string "occupation"
+    t.text "notes"
+    t.boolean "active", default: true, null: false
+    t.decimal "credit_limit", precision: 16, scale: 2, default: "0.0", null: false
+    t.decimal "opening_balance", precision: 16, scale: 2, default: "0.0", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["active"], name: "index_customers_on_active"
+    t.index ["customer_number"], name: "index_customers_on_customer_number", unique: true
+    t.index ["full_name"], name: "index_customers_on_full_name"
+    t.index ["id_number"], name: "index_customers_on_id_number"
+    t.index ["phone"], name: "index_customers_on_phone"
+    t.check_constraint "credit_limit >= 0::numeric", name: "customers_credit_limit_nonnegative"
+    t.check_constraint "opening_balance >= 0::numeric", name: "customers_opening_balance_nonnegative"
   end
 
   create_table "exchange_rates", force: :cascade do |t|
@@ -129,6 +188,71 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_164022) do
     t.check_constraint "quantity > 0::numeric AND base_quantity > 0::numeric", name: "inventory_movements_positive_quantities"
     t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'posted'::character varying, 'reversed'::character varying]::text[])", name: "inventory_movements_valid_status"
     t.check_constraint "unit_cost IS NULL OR unit_cost >= 0::numeric", name: "inventory_movements_valid_unit_cost"
+  end
+
+  create_table "order_items", force: :cascade do |t|
+    t.bigint "order_id", null: false
+    t.bigint "product_unit_id", null: false
+    t.string "description"
+    t.decimal "quantity", precision: 16, scale: 3, null: false
+    t.decimal "unit_price", precision: 16, scale: 2, null: false
+    t.decimal "line_total", precision: 16, scale: 2, default: "0.0", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_order_items_on_order_id"
+    t.index ["product_unit_id"], name: "index_order_items_on_product_unit_id"
+    t.check_constraint "quantity > 0::numeric", name: "order_items_positive_quantity"
+    t.check_constraint "unit_price >= 0::numeric AND line_total >= 0::numeric", name: "order_items_nonnegative_amounts"
+  end
+
+  create_table "orders", force: :cascade do |t|
+    t.string "order_number", null: false
+    t.string "reference_number"
+    t.bigint "customer_id", null: false
+    t.bigint "currency_id", null: false
+    t.date "order_date", null: false
+    t.date "due_date"
+    t.string "status", default: "confirmed", null: false
+    t.string "payment_type", default: "full", null: false
+    t.string "payment_status", default: "unpaid", null: false
+    t.decimal "subtotal", precision: 16, scale: 2, default: "0.0", null: false
+    t.decimal "discount_amount", precision: 16, scale: 2, default: "0.0", null: false
+    t.decimal "tax_amount", precision: 16, scale: 2, default: "0.0", null: false
+    t.decimal "total", precision: 16, scale: 2, default: "0.0", null: false
+    t.decimal "amount_paid", precision: 16, scale: 2, default: "0.0", null: false
+    t.decimal "balance_due", precision: 16, scale: 2, default: "0.0", null: false
+    t.datetime "fulfilled_at"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["currency_id"], name: "index_orders_on_currency_id"
+    t.index ["customer_id"], name: "index_orders_on_customer_id"
+    t.index ["order_date"], name: "index_orders_on_order_date"
+    t.index ["order_number"], name: "index_orders_on_order_number", unique: true
+    t.index ["payment_status"], name: "index_orders_on_payment_status"
+    t.index ["payment_type"], name: "index_orders_on_payment_type"
+    t.index ["reference_number"], name: "index_orders_on_reference_number"
+    t.index ["status"], name: "index_orders_on_status"
+    t.check_constraint "amount_paid >= 0::numeric AND balance_due >= 0::numeric", name: "orders_nonnegative_payments"
+    t.check_constraint "payment_status::text = ANY (ARRAY['unpaid'::character varying, 'partial'::character varying, 'paid'::character varying]::text[])", name: "orders_valid_payment_status"
+    t.check_constraint "payment_type::text = ANY (ARRAY['full'::character varying, 'credit'::character varying]::text[])", name: "orders_valid_payment_type"
+    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'confirmed'::character varying, 'fulfilled'::character varying, 'cancelled'::character varying]::text[])", name: "orders_valid_status"
+    t.check_constraint "subtotal >= 0::numeric AND discount_amount >= 0::numeric AND tax_amount >= 0::numeric AND total >= 0::numeric", name: "orders_nonnegative_amounts"
+  end
+
+  create_table "payments", force: :cascade do |t|
+    t.bigint "order_id", null: false
+    t.decimal "amount", precision: 16, scale: 2, null: false
+    t.string "payment_method", default: "cash", null: false
+    t.date "paid_on", null: false
+    t.string "reference"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_payments_on_order_id"
+    t.index ["paid_on"], name: "index_payments_on_paid_on"
+    t.check_constraint "amount > 0::numeric", name: "payments_positive_amount"
+    t.check_constraint "payment_method::text = ANY (ARRAY['cash'::character varying, 'bank_transfer'::character varying, 'card'::character varying, 'cheque'::character varying]::text[])", name: "payments_valid_method"
   end
 
   create_table "product_translations", force: :cascade do |t|
@@ -239,6 +363,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_164022) do
     t.index ["code"], name: "index_warehouses_on_code", unique: true
   end
 
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "barcodes", "product_units"
   add_foreign_key "barcodes", "products"
   add_foreign_key "categories", "categories", column: "parent_id"
@@ -251,6 +377,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_164022) do
   add_foreign_key "inventory_movements", "product_units"
   add_foreign_key "inventory_movements", "products"
   add_foreign_key "inventory_movements", "warehouses"
+  add_foreign_key "order_items", "orders"
+  add_foreign_key "order_items", "product_units"
+  add_foreign_key "orders", "currencies"
+  add_foreign_key "orders", "customers"
+  add_foreign_key "payments", "orders"
   add_foreign_key "product_translations", "products"
   add_foreign_key "product_unit_prices", "currencies"
   add_foreign_key "product_unit_prices", "product_units"

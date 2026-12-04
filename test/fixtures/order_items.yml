@@ -1,0 +1,7 @@
+credit_item:
+  order: credit_order
+  product_unit: drill_piece
+  description: Test line
+  quantity: 2
+  unit_price: 1500
+  line_total: 3000

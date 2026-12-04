@@ -1,0 +1,16 @@
+credit_order:
+  order_number: ORD-TEST-0001
+  reference_number: REF-0001
+  customer: ahmed
+  currency: iqd
+  order_date: 2026-12-01
+  due_date: 2026-12-31
+  status: confirmed
+  payment_type: credit
+  payment_status: unpaid
+  subtotal: 3000
+  discount_amount: 0
+  tax_amount: 0
+  total: 3000
+  amount_paid: 0
+  balance_due: 3000
