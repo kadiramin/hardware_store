@@ -1,3 +1,36 @@
+/* Local script fonts (files live in app/assets/fonts; Propshaft rewrites the urls). */
+@font-face {
+  font-family: "Kurdit";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/kurdit-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Kurdit";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/kurdit-bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/vazirmatn-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/vazirmatn-bold.woff2") format("woff2");
+}
+
 * {
   box-sizing: border-box;
 }
@@ -9,6 +42,19 @@ body.invoice-body {
   font-family: "Barlow", "Segoe UI", system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.45;
+}
+
+html[dir="rtl"] body.invoice-body {
+  font-family: "IBM Plex Sans Arabic", "Kurdit", "Vazirmatn", "Segoe UI", sans-serif;
+}
+
+html[lang="ckb"] body.invoice-body,
+html[lang="ku"] body.invoice-body {
+  font-family: "Kurdit", "Vazirmatn", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+}
+
+html[lang="fa"] body.invoice-body {
+  font-family: "Vazirmatn", "Kurdit", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
 }
 
 .invoice-toolbar {
