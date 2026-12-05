@@ -1,15 +1,15 @@
-<% content_for :title, "Employees" %>
+<% content_for :title, t("page_titles.employees") %>
 
 <div class="page-heading">
   <div>
-    <h1>Employees</h1>
-    <p>Staff accounts, roles and counter activity. Passwords are managed by each employee.</p>
+    <h1><%= t("headings.employees") %></h1>
+    <p><%= t("help.employees") %></p>
   </div>
 
   <div class="heading-actions no-print">
-    <%= link_to "← Dashboard", root_path, class: "btn-secondary" %>
-    <button type="button" class="btn-secondary" onclick="window.print()">Print list</button>
-    <%= link_to "+ Add Employee", new_employee_path, class: "btn-primary" %>
+    <%= link_to t("common.back_dashboard"), root_path, class: "btn-secondary" %>
+    <button type="button" class="btn-secondary" onclick="window.print()"><%= t("common.print_list") %></button>
+    <%= link_to t("common.new_employee"), new_employee_path, class: "btn-primary" %>
   </div>
 </div>
 
@@ -17,9 +17,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Total employees</p>
+        <p class="stat-label"><%= t("stats.total_employees") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:total]) %></p>
-        <p class="stat-hint">All accounts</p>
+        <p class="stat-hint"><%= t("stats.all_accounts") %></p>
       </div>
       <span class="stat-icon">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -32,9 +32,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Active</p>
+        <p class="stat-label"><%= t("stats.active") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:active]) %></p>
-        <p class="stat-hint">Can sign in</p>
+        <p class="stat-hint"><%= t("stats.can_sign_in") %></p>
       </div>
       <span class="stat-icon emerald">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -47,9 +47,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Managers &amp; admins</p>
-        <p class="stat-value"><%= @stats[:admins] + @stats[:managers] %></p>
-        <p class="stat-hint"><%= @stats[:admins] %> admin / <%= @stats[:managers] %> manager</p>
+        <p class="stat-label"><%= t("stats.managers_admins") %></p>
+        <p class="stat-value"><%= localize_digits(@stats[:admins] + @stats[:managers]) %></p>
+        <p class="stat-hint"><%= t("stats.admin_manager_split", admins: @stats[:admins], managers: @stats[:managers]) %></p>
       </div>
       <span class="stat-icon sky">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -62,9 +62,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Cashiers</p>
+        <p class="stat-label"><%= t("stats.cashiers") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:cashiers]) %></p>
-        <p class="stat-hint">Sales-only accounts</p>
+        <p class="stat-hint"><%= t("stats.sales_only") %></p>
       </div>
       <span class="stat-icon amber">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -78,30 +78,30 @@
 <section class="form-section no-print">
   <%= form_with url: employees_path, method: :get, local: true, class: "grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end" do %>
     <div class="field md:col-span-5">
-      <%= label_tag :q, "Search employees" %>
+      <%= label_tag :q, t("fields.search_employees") %>
       <%= search_field_tag :q, @query,
-          placeholder: "Name, email, phone or employee number",
+          placeholder: t("placeholders.employee_search"),
           class: "w-full" %>
     </div>
 
     <div class="field md:col-span-2">
-      <%= label_tag :role, "Role" %>
+      <%= label_tag :role, t("fields.role") %>
       <%= select_tag :role,
           options_for_select(
-            [["All roles", ""]] + User::ROLES.map { |role| [role.capitalize, role] },
+            [[t("filters.all_roles"), ""]] + User::ROLES.map { |role| [t("roles.#{role}"), role] },
             @role
           ) %>
     </div>
 
     <div class="field md:col-span-2">
-      <%= label_tag :status, "Status" %>
+      <%= label_tag :status, t("fields.status") %>
       <%= select_tag :status,
-          options_for_select([["All statuses", ""], ["Active", "active"], ["Inactive", "inactive"]], @status) %>
+          options_for_select([[t("filters.all_statuses"), ""], [t("filters.active"), "active"], [t("filters.inactive"), "inactive"]], @status) %>
     </div>
 
     <div class="form-actions md:col-span-3 md:mb-4">
-      <%= link_to "Clear", employees_path, class: "btn-secondary" %>
-      <%= submit_tag "Apply filters", class: "btn-primary" %>
+      <%= link_to t("common.clear"), employees_path, class: "btn-secondary" %>
+      <%= submit_tag t("common.apply_filters"), class: "btn-primary" %>
     </div>
   <% end %>
 </section>
@@ -109,8 +109,8 @@
 <section class="form-section">
   <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h2 class="mb-0 border-0 pb-0">Employee directory</h2>
-      <p class="help-text mt-1"><%= @total_count %> employee<%= "s" unless @total_count == 1 %> found</p>
+      <h2 class="mb-0 border-0 pb-0"><%= t("headings.employee_directory") %></h2>
+      <p class="help-text mt-1"><%= t("counts.employees", count: @total_count) %></p>
     </div>
   </div>
 
@@ -119,12 +119,12 @@
       <table>
         <thead>
           <tr>
-            <th>Employee</th>
-            <th>Contact</th>
-            <th>Role</th>
-            <th>Last sign in</th>
-            <th>Status</th>
-            <th class="no-print">Actions</th>
+            <th><%= t("table.employee") %></th>
+            <th><%= t("table.contact") %></th>
+            <th><%= t("table.role") %></th>
+            <th><%= t("table.last_sign_in") %></th>
+            <th><%= t("table.status") %></th>
+            <th class="no-print"><%= t("table.actions") %></th>
           </tr>
         </thead>
 
@@ -144,7 +144,7 @@
               </td>
               <td>
                 <p class="font-medium text-slate-800"><%= employee.email %></p>
-                <p class="table-subtitle"><%= employee.phone.presence || "No phone" %></p>
+                <p class="table-subtitle"><%= employee.phone.presence || t("labels.no_phone") %></p>
               </td>
               <td>
                 <span class="badge <%= employee.admin? ? 'badge-danger' : employee.manager? ? 'badge-info' : 'badge-neutral' %>">
@@ -152,17 +152,17 @@
                 </span>
               </td>
               <td>
-                <%= employee.last_sign_in_at ? l(employee.last_sign_in_at, format: :short) : "Never" %>
+                <%= employee.last_sign_in_at ? l(employee.last_sign_in_at, format: :short) : t("status.never") %>
               </td>
               <td>
                 <span class="badge <%= employee.active? ? 'badge-success' : 'badge-danger' %>">
-                  <%= employee.active? ? "Active" : "Inactive" %>
+                  <%= employee.active? ? t("status.active") : t("status.inactive") %>
                 </span>
               </td>
               <td class="no-print">
                 <div class="table-actions">
-                  <%= link_to "View", employee_path(employee), class: "btn-secondary" %>
-                  <%= link_to "Edit", edit_employee_path(employee), class: "btn-secondary" %>
+                  <%= link_to t("common.view"), employee_path(employee), class: "btn-secondary" %>
+                  <%= link_to t("common.edit"), edit_employee_path(employee), class: "btn-secondary" %>
                 </div>
               </td>
             </tr>
@@ -178,9 +178,9 @@
         total_count: @total_count %>
   <% else %>
     <div class="empty-state">
-      <h3>No employees found</h3>
-      <p>Try changing the filters, or add a new employee account.</p>
-      <%= link_to "+ Add Employee", new_employee_path, class: "btn-primary mt-2" %>
+      <h3><%= t("empty.no_employees") %></h3>
+      <p><%= t("empty.no_employees_hint") %></p>
+      <%= link_to t("common.new_employee"), new_employee_path, class: "btn-primary mt-2" %>
     </div>
   <% end %>
 </section>

@@ -1,44 +1,44 @@
-<% content_for :title, "Dashboard" %>
+<% content_for :title, t("page_titles.dashboard") %>
 
 <section class="counter-ticket">
   <div class="counter-ticket-main">
     <p class="counter-ticket-kicker">
       <span class="dot" aria-hidden="true"></span>
-      Front counter / <%= l(Date.current, format: :long) %>
+      <%= t("counter.front_counter") %> / <%= l(Date.current, format: :long) %>
     </p>
 
-    <h1>The counter is open.</h1>
+    <h1><%= t("headings.counter_open") %></h1>
 
     <p class="counter-ticket-copy">
-      Products, customers, credit and stock for the day, kept in one ledger.
+      <%= t("counter.copy") %>
     </p>
 
     <div class="counter-ticket-actions">
-      <%= link_to "+ New Order", new_order_path, class: "btn-primary" %>
-      <%= link_to "Add Customer", new_customer_path, class: "btn-secondary" %>
-      <%= link_to "Register Product", new_product_registration_path, class: "btn-secondary" %>
+      <%= link_to t("common.new_order"), new_order_path, class: "btn-primary" %>
+      <%= link_to t("common.add_customer"), new_customer_path, class: "btn-secondary" %>
+      <%= link_to t("common.register_product"), new_product_registration_path, class: "btn-secondary" %>
     </div>
   </div>
 
   <div class="counter-ticket-stub">
     <div>
-      <p class="ticket-stub-label">Sales on file</p>
+      <p class="ticket-stub-label"><%= t("stats.sales_on_file") %></p>
       <p class="ticket-stub-figure"><%= money(@sales_total, @base_currency || "IQD") %></p>
-      <p class="ticket-stub-label mt-2"><%= @order_count %> orders recorded</p>
+      <p class="ticket-stub-label mt-2"><%= t("stats.orders_recorded", count: @order_count) %></p>
     </div>
 
     <div class="space-y-3">
       <div>
-        <p class="ticket-stub-label">Credit outstanding</p>
+        <p class="ticket-stub-label"><%= t("stats.credit_outstanding") %></p>
         <p class="ticket-stub-value"><%= money(@credit_outstanding, @base_currency || "IQD") %></p>
       </div>
 
       <div>
-        <p class="ticket-stub-label"><%= @unpaid_orders %> unpaid or partial</p>
+        <p class="ticket-stub-label"><%= t("counts.unpaid_orders", count: @unpaid_orders) %></p>
       </div>
 
       <div class="ticket-barcode" aria-hidden="true"></div>
-      <p class="ticket-stub-label">HS / <%= Date.current.strftime("%y%m%d") %></p>
+      <p class="ticket-stub-label">HS / <%= localize_digits(Date.current.strftime("%y%m%d")) %></p>
     </div>
   </div>
 </section>
@@ -49,7 +49,7 @@
       <div>
         <p class="stat-label"><%= t("products") %></p>
         <p class="stat-value"><%= number_with_delimiter(@product_count) %></p>
-        <p class="stat-hint">Active catalogue</p>
+        <p class="stat-hint"><%= t("counter.active_catalogue") %></p>
       </div>
       <span class="stat-icon">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -64,7 +64,7 @@
       <div>
         <p class="stat-label"><%= t("customers") %></p>
         <p class="stat-value"><%= number_with_delimiter(@customer_count) %></p>
-        <p class="stat-hint">Profiles on file</p>
+        <p class="stat-hint"><%= t("counter.profiles_on_file") %></p>
       </div>
       <span class="stat-icon emerald">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -79,7 +79,7 @@
       <div>
         <p class="stat-label"><%= t("sales") %></p>
         <p class="stat-value text-xl"><%= money(@sales_total, @base_currency || "IQD") %></p>
-        <p class="stat-hint"><%= @order_count %> orders recorded</p>
+        <p class="stat-hint"><%= t("stats.orders_recorded", count: @order_count) %></p>
       </div>
       <span class="stat-icon sky">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -92,9 +92,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Credit outstanding</p>
+        <p class="stat-label"><%= t("stats.credit_outstanding") %></p>
         <p class="stat-value text-xl text-amber-700"><%= money(@credit_outstanding, @base_currency || "IQD") %></p>
-        <p class="stat-hint"><%= @unpaid_orders %> open invoices</p>
+        <p class="stat-hint"><%= t("stats.open_invoices", count: @unpaid_orders) %></p>
       </div>
       <span class="stat-icon amber">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -109,11 +109,11 @@
   <section class="form-section xl:col-span-2">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h2 class="mb-0 border-0 pb-0">Recent orders</h2>
-        <p class="help-text mt-1">Latest customer invoices and payment status.</p>
+        <h2 class="mb-0 border-0 pb-0"><%= t("headings.recent_orders") %></h2>
+        <p class="help-text mt-1"><%= t("help.latest_invoices") %></p>
       </div>
 
-      <%= link_to "View all orders", orders_path, class: "btn-secondary btn-sm" %>
+      <%= link_to t("counter.view_all_orders"), orders_path, class: "btn-secondary btn-sm" %>
     </div>
 
     <% if @recent_orders.any? %>
@@ -121,12 +121,12 @@
         <table>
           <thead>
             <tr>
-              <th>Order</th>
-              <th>Customer</th>
-              <th>Date</th>
-              <th>Payment</th>
-              <th>Total</th>
-              <th>Status</th>
+              <th><%= t("table.order") %></th>
+              <th><%= t("table.customer") %></th>
+              <th><%= t("table.date") %></th>
+              <th><%= t("table.payment") %></th>
+              <th><%= t("table.total") %></th>
+              <th><%= t("table.status") %></th>
             </tr>
           </thead>
 
@@ -141,12 +141,12 @@
                 <td><%= l(order.order_date, format: :short) %></td>
                 <td>
                   <span class="badge <%= order.full_payment? ? 'badge-success' : 'badge-warning' %>">
-                    <%= order.full_payment? ? "Full" : "Credit" %>
+                    <%= order.full_payment? ? t("status.full") : t("status.credit") %>
                   </span>
                 </td>
                 <td class="font-semibold"><%= money(order.total, order.currency) %></td>
                 <td>
-                  <span class="badge <%= order.payment_badge_class %>"><%= order.payment_status.capitalize %></span>
+                  <span class="badge <%= order.payment_badge_class %>"><%= order.payment_status_label %></span>
                 </td>
               </tr>
             <% end %>
@@ -160,30 +160,30 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
           </svg>
         </span>
-        <h3>No orders yet</h3>
-        <p>Create the first order to see sales activity here.</p>
-        <%= link_to "+ New Order", new_order_path, class: "btn-primary mt-2" %>
+        <h3><%= t("empty.no_orders") %></h3>
+        <p><%= t("empty.no_orders_hint") %></p>
+        <%= link_to t("common.new_order"), new_order_path, class: "btn-primary mt-2" %>
       </div>
     <% end %>
   </section>
 
   <div class="space-y-6">
     <section class="form-section">
-      <h2>Quick actions</h2>
+      <h2><%= t("headings.quick_actions") %></h2>
 
       <div class="space-y-2">
         <%= link_to new_order_path, class: "quick-action" do %>
-          <span class="text-sm font-semibold text-slate-800">Create a new order</span>
+          <span class="text-sm font-semibold text-slate-800"><%= t("counter.create_order") %></span>
           <span class="quick-action-plus" aria-hidden="true">+</span>
         <% end %>
 
         <%= link_to new_customer_path, class: "quick-action" do %>
-          <span class="text-sm font-semibold text-slate-800">Add a customer</span>
+          <span class="text-sm font-semibold text-slate-800"><%= t("counter.add_customer") %></span>
           <span class="quick-action-plus" aria-hidden="true">+</span>
         <% end %>
 
         <%= link_to new_product_registration_path, class: "quick-action" do %>
-          <span class="text-sm font-semibold text-slate-800">Register a product</span>
+          <span class="text-sm font-semibold text-slate-800"><%= t("counter.register_product") %></span>
           <span class="quick-action-plus" aria-hidden="true">+</span>
         <% end %>
       </div>
@@ -191,8 +191,8 @@
 
     <section class="form-section">
       <div class="mb-4 flex items-center justify-between gap-3">
-        <h2 class="mb-0 border-0 pb-0">Low stock</h2>
-        <span class="badge badge-neutral"><%= @low_stock.size %></span>
+        <h2 class="mb-0 border-0 pb-0"><%= t("headings.low_stock") %></h2>
+        <span class="badge badge-neutral"><%= localize_digits(@low_stock.size) %></span>
       </div>
 
       <% if @low_stock.any? %>
@@ -204,13 +204,13 @@
                 <p class="text-xs text-slate-500"><%= balance.warehouse.name %></p>
               </div>
               <span class="badge <%= balance.quantity.to_d <= 0 ? 'badge-danger' : 'badge-warning' %>">
-                <%= balance.quantity.to_f %>
+                <%= localize_digits(balance.quantity.to_f) %>
               </span>
             </div>
           <% end %>
         </div>
       <% else %>
-        <p class="text-sm text-slate-500">No low-stock balances recorded.</p>
+        <p class="text-sm text-slate-500"><%= t("help.no_low_stock") %></p>
       <% end %>
     </section>
   </div>

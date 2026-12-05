@@ -1,9 +1,9 @@
-<% content_for :title, "Register New Product" %>
+<% content_for :title, t("page_titles.product_registration") %>
 
 <% if @errors.present? %>
   <div class="flash alert">
     <div>
-      <p class="font-semibold">Product registration failed:</p>
+      <p class="font-semibold"><%= t("product_registration.registration_failed") %></p>
       <ul>
         <% @errors.each do |error| %>
           <li><%= error %></li>
@@ -15,11 +15,11 @@
 
 <div class="page-heading">
   <div>
-    <h1>Register New Product</h1>
-    <p>تسجيل منتج جديد</p>
+    <h1><%= t("product_registration.title") %></h1>
+    <p><%= t("product_registration.subtitle") %></p>
   </div>
 
-  <%= link_to "← Back to Products", products_path, class: "btn-secondary" %>
+  <%= link_to t("common.back_products"), products_path, class: "btn-secondary" %>
 </div>
 
 <%= form_with url: product_registrations_path,
@@ -28,63 +28,63 @@
               class: "registration-form" do |f| %>
 
   <section class="form-section">
-    <h2>Basic Information | المعلومات الأساسية</h2>
+    <h2><%= t("product_registration.basic_information") %></h2>
 
     <div class="form-grid">
       <div class="field">
-        <%= label_tag "category_code", "Product Category | التصنيف" %>
+        <%= label_tag "category_code", t("product_registration.product_category") %>
         <%= select_tag "category_code",
             options_from_collection_for_select(
               @categories, :code, :name_for
             ),
-            prompt: "Select category",
+            prompt: t("placeholders.select_category"),
             required: true %>
       </div>
 
       <div class="field">
-        <%= label_tag "tax_rate_code", "Tax Rate | الضريبة" %>
+        <%= label_tag "tax_rate_code", t("product_registration.tax_rate") %>
         <%= select_tag "tax_rate_code",
             options_from_collection_for_select(
               @tax_rates, :code, :name
             ),
-            include_blank: "No tax" %>
+            include_blank: t("stats.no_tax") %>
       </div>
     </div>
 
 <div class="field checkbox-field">
   <%= hidden_field_tag "track_inventory", "0" %>
   <%= check_box_tag "track_inventory", "1", true %>
-  <%= label_tag "track_inventory", "Track Inventory | تتبع المخزون" %>
+  <%= label_tag "track_inventory", t("product_registration.track_inventory") %>
 </div>
     <div class="field">
-      <%= label_tag "notes", "Internal Notes | ملاحظات" %>
+      <%= label_tag "notes", t("product_registration.internal_notes") %>
       <%= text_area_tag "notes", nil, rows: 3 %>
     </div>
   </section>
 
   <section class="form-section">
-    <h2>Product Names | أسماء المنتجات</h2>
+    <h2><%= t("product_registration.product_names") %></h2>
 
     <div class="form-grid">
       <div class="field">
-        <%= label_tag "translations_en_name", "English Name" %>
+        <%= label_tag "translations_en_name", t("product_registration.english_name") %>
         <%= text_field_tag "translations[en][name]",
-            nil, required: true, placeholder: "e.g. Electric Drill" %>
+            nil, required: true, placeholder: t("placeholders.product_name") %>
       </div>
 
       <div class="field" dir="rtl">
-        <%= label_tag "translations_ar_name", "الاسم بالعربية" %>
+        <%= label_tag "translations_ar_name", t("product_registration.arabic_name") %>
         <%= text_field_tag "translations[ar][name]",
-            nil, required: true, placeholder: "مثال: مثقاب كهربائي" %>
+            nil, required: true, placeholder: t("placeholders.product_name_ar") %>
       </div>
 
       <div class="field">
-        <%= label_tag "translations_en_description", "English Description" %>
+        <%= label_tag "translations_en_description", t("product_registration.english_description") %>
         <%= text_area_tag "translations[en][description]", nil, rows: 3 %>
       </div>
 
       <div class="field" dir="rtl">
-        <%= label_tag "translations_ar_description", "الوصف بالعربية" %>
+        <%= label_tag "translations_ar_description", t("product_registration.arabic_description") %>
         <%= text_area_tag "translations[ar][description]", nil, rows: 3 %>
       </div>
     </div>
@@ -94,11 +94,10 @@
          data-controller="product-units"
          data-product-units-next-index-value="1">
 
-  <h2>Product Units | وحدات المنتج</h2>
+  <h2><%= t("product_registration.product_units") %></h2>
 
   <p class="help-text">
-    Define the units used to purchase and sell this product.
-    The base unit must have a conversion factor of 1.
+    <%= t("help.product_units") %>
   </p>
 
   <div data-product-units-target="list">
@@ -107,7 +106,7 @@
          data-product-units-target="row">
 
       <div class="unit-row-heading">
-        <h3>Unit 1</h3>
+        <h3><%= t("product_registration.unit_number", number: 1) %></h3>
 
         <label>
           <input type="radio"
@@ -117,7 +116,7 @@
                  checked
                  data-action="change->product-units#selectBase">
 
-          Base Unit | الوحدة الأساسية
+          <%= t("product_registration.base_unit") %
         </label>
       </div>
 
@@ -130,18 +129,18 @@
       <div class="form-grid">
 
         <div class="field">
-          <label>Unit | الوحدة</label>
+          <label><%= t("product_registration.unit") %></label>
 
           <%= select_tag "units[0][unit_code]",
               options_from_collection_for_select(
                 @units, :code, :name_for
               ),
-              prompt: "Select unit",
+              prompt: t("placeholders.select_unit"),
               required: true %>
         </div>
 
         <div class="field">
-          <label>Conversion Factor | معامل التحويل</label>
+          <label><%= t("product_registration.conversion_factor") %></label>
 
           <%= number_field_tag "units[0][conversion_factor]",
               1,
@@ -155,7 +154,7 @@
       </div>
 
       <div class="unit-prices">
-        <h4>Prices | الأسعار</h4>
+        <h4><%= t("product_registration.prices") %></h4>
 
         <% @currencies.each do |currency| %>
 
@@ -169,7 +168,7 @@
             <div class="form-grid">
 
               <div class="field">
-                <label>Purchase Price</label>
+                <label><%= t("product_registration.purchase_price") %></label>
 
                 <%= number_field_tag(
                   "units[0][prices][#{currency.code}][purchase]",
@@ -180,7 +179,7 @@
               </div>
 
               <div class="field">
-                <label>Selling Price</label>
+                <label><%= t("product_registration.selling_price") %></label>
 
                 <%= number_field_tag(
                   "units[0][prices][#{currency.code}][selling]",
@@ -207,7 +206,7 @@
 
       <div class="unit-row-heading">
 
-        <h3>Additional Unit</h3>
+        <h3><%= t("product_registration.additional_unit") %></h3>
 
         <label>
           <input type="radio"
@@ -216,13 +215,13 @@
                  data-base-radio
                  data-action="change->product-units#selectBase">
 
-          Base Unit | الوحدة الأساسية
+          <%= t("product_registration.base_unit") %
         </label>
 
         <button type="button"
                 class="btn-remove"
                 data-action="product-units#remove">
-          Remove
+          <%= t("common.remove") %>
         </button>
 
       </div>
@@ -243,10 +242,10 @@
       <div class="form-grid">
 
         <div class="field">
-          <label>Unit | الوحدة</label>
+          <label><%= t("product_registration.unit") %></label>
 
           <select name="units[NEW_UNIT_INDEX][unit_code]" required>
-            <option value="">Select unit</option>
+            <option value=""><%= t("placeholders.select_unit") %></option>
 
             <% @units.each do |unit| %>
               <option value="<%= unit.code %>">
@@ -258,7 +257,7 @@
         </div>
 
         <div class="field">
-          <label>Conversion Factor | معامل التحويل</label>
+          <label><%= t("product_registration.conversion_factor") %></label>
 
           <input type="number"
                  name="units[NEW_UNIT_INDEX][conversion_factor]"
@@ -273,7 +272,7 @@
 
       <div class="unit-prices">
 
-        <h4>Prices | الأسعار</h4>
+        <h4><%= t("product_registration.prices") %></h4>
 
         <% @currencies.each do |currency| %>
 
@@ -287,7 +286,7 @@
             <div class="form-grid">
 
               <div class="field">
-                <label>Purchase Price</label>
+                <label><%= t("product_registration.purchase_price") %></label>
 
                 <input type="number"
                        name="units[NEW_UNIT_INDEX][prices][<%= currency.code %>][purchase]"
@@ -296,7 +295,7 @@
               </div>
 
               <div class="field">
-                <label>Selling Price</label>
+                <label><%= t("product_registration.selling_price") %></label>
 
                 <input type="number"
                        name="units[NEW_UNIT_INDEX][prices][<%= currency.code %>][selling]"
@@ -319,7 +318,7 @@
   <button type="button"
           class="btn-secondary"
           data-action="product-units#add">
-    + Add Another Unit | إضافة وحدة أخرى
+    <%= t("common.add_unit") %>
   </button>
 
 </section>
@@ -355,8 +354,8 @@
 
 
   <div class="form-actions">
-    <%= link_to "Cancel", products_path, class: "btn-secondary" %>
-    <%= f.submit "Register Product | تسجيل المنتج",
+    <%= link_to t("common.cancel"), products_path, class: "btn-secondary" %>
+    <%= f.submit t("common.register_product_bilingual"),
         class: "btn-primary" %>
   </div>
 

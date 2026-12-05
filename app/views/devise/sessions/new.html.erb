@@ -1,39 +1,39 @@
-<% content_for :title, "Sign in / #{t('app_name')}" %>
+<% content_for :title, "#{t('page_titles.sign_in')} / #{t('app_name')}" %>
 
-<h1 class="mb-1 text-xl font-bold text-slate-900">Sign in</h1>
-<p class="mb-6 text-sm text-slate-500">Use your employee account to open the counter.</p>
+<h1 class="mb-1 text-xl font-bold text-slate-900"><%= t("headings.sign_in") %></h1>
+<p class="mb-6 text-sm text-slate-500"><%= t("auth.sign_in_hint") %></p>
 
 <%= render "devise/shared/error_messages", resource: resource %>
 
 <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-4" }) do |form| %>
   <div class="field">
-    <%= form.label :email, "Email" %>
+    <%= form.label :email, t("fields.email") %>
     <%= form.email_field :email,
         autofocus: true,
         autocomplete: "email",
         required: true,
-        placeholder: "name@hardware.local" %>
+        placeholder: t("placeholders.sign_in_email") %>
   </div>
 
   <div class="field">
-    <%= form.label :password, "Password" %>
+    <%= form.label :password, t("fields.password") %>
     <%= form.password_field :password,
         autocomplete: "current-password",
         required: true,
-        placeholder: "Your password" %>
+        placeholder: t("placeholders.your_password") %>
   </div>
 
   <% if devise_mapping.rememberable? %>
     <div class="checkbox-field">
       <%= form.check_box :remember_me %>
-      <%= form.label :remember_me, "Remember me on this device" %>
+      <%= form.label :remember_me, t("fields.remember_me") %>
     </div>
   <% end %>
 
-  <%= form.submit "Sign in", class: "btn-primary w-full justify-center" %>
+  <%= form.submit t("common.sign_in"), class: "btn-primary w-full justify-center" %>
 <% end %>
 
 <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 text-sm">
-  <%= link_to "Forgot your password?", new_password_path(resource_name), class: "font-semibold text-indigo-700" %>
-  <span class="text-xs text-slate-400">Cashier / Manager / Admin</span>
+  <%= link_to t("common.forgot_password"), new_password_path(resource_name), class: "font-semibold text-indigo-700" %>
+  <span class="text-xs text-slate-400"><%= t("auth.roles_hint") %></span>
 </div>

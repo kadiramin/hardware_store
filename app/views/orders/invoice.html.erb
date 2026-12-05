@@ -1,13 +1,13 @@
-<% content_for :title, "#{@summary ? 'Invoice summary' : 'Invoice'} #{@order.order_number}" %>
+<% content_for :title, @summary ? t("page_titles.invoice_summary", number: @order.order_number) : t("page_titles.invoice", number: @order.order_number) %>
 
 <div class="invoice-toolbar">
-  <%= link_to "Back to order", order_path(@order), class: "invoice-btn" %>
+  <%= link_to t("common.back_to_order"), order_path(@order), class: "invoice-btn" %>
   <% unless @summary %>
-    <%= link_to "Summary", invoice_order_path(@order, summary: 1), class: "invoice-btn" %>
+    <%= link_to t("common.summary"), invoice_order_path(@order, summary: 1), class: "invoice-btn" %>
   <% else %>
-    <%= link_to "Full invoice", invoice_order_path(@order), class: "invoice-btn" %>
+    <%= link_to t("common.full_invoice"), invoice_order_path(@order), class: "invoice-btn" %>
   <% end %>
-  <button type="button" class="invoice-btn primary" onclick="window.print()">Print</button>
+  <button type="button" class="invoice-btn primary" onclick="window.print()"><%= t("common.print") %></button>
 </div>
 
 <main class="invoice-sheet">
@@ -21,14 +21,14 @@
     </div>
 
     <div class="invoice-title">
-      <h2><%= @summary ? "Invoice summary" : "Invoice" %></h2>
+      <h2><%= @summary ? t("headings.invoice_summary") : t("headings.invoice") %></h2>
       <p><%= @order.order_number %></p>
     </div>
   </header>
 
   <section class="invoice-meta">
     <div>
-      <h3>Billed to</h3>
+      <h3><%= t("headings.billed_to") %></h3>
       <p><strong><%= @order.customer.full_name %></strong></p>
       <% if @order.customer.full_name_ar.present? %>
         <p dir="rtl"><%= @order.customer.full_name_ar %></p>
@@ -41,15 +41,15 @@
     </div>
 
     <div>
-      <h3>Invoice details</h3>
+      <h3><%= t("headings.invoice_details") %></h3>
       <p><strong><%= @order.order_number %></strong></p>
-      <p>Date: <%= l(@order.order_date, format: :long) %></p>
-      <p>Reference: <%= @order.reference_number %></p>
-      <p>Served by: <%= @order.user&.full_name || "—" %></p>
+      <p><%= t("labels.date_colon") %> <%= l(@order.order_date, format: :long) %></p>
+      <p><%= t("labels.reference_colon") %> <%= @order.reference_number %></p>
+      <p><%= t("labels.served_by_colon") %> <%= @order.user&.full_name || "—" %></p>
       <p>
-        Payment status:
+        <%= t("labels.payment_status_colon") %>
         <span class="invoice-badge <%= @order.payment_status == 'paid' ? 'paid' : 'due' %>">
-          <%= @order.payment_status.capitalize %>
+          <%= @order.payment_status_label %>
         </span>
       </p>
     </div>
@@ -59,10 +59,10 @@
     <table class="invoice-table">
       <thead>
         <tr>
-          <th>Item</th>
-          <th class="num">Qty</th>
-          <th class="num">Unit price</th>
-          <th class="num">Line total</th>
+          <th><%= t("table.item") %></th>
+          <th class="num"><%= t("table.qty") %></th>
+          <th class="num"><%= t("table.unit_price") %></th>
+          <th class="num"><%= t("table.line_total") %></th>
         </tr>
       </thead>
 
@@ -78,7 +78,7 @@
                 <% end %>
               </div>
             </td>
-            <td class="num"><%= item.quantity.to_f %></td>
+            <td class="num"><%= localize_digits(item.quantity.to_f) %></td>
             <td class="num"><%= money(item.unit_price, @order.currency) %></td>
             <td class="num"><%= money(item.line_total, @order.currency) %></td>
           </tr>
@@ -89,47 +89,47 @@
 
   <div class="invoice-totals">
     <div class="invoice-total-line">
-      <span><%= @summary ? "Items" : "Subtotal" %></span>
-      <span><%= @summary ? @order.order_items.size : money(@order.subtotal, @order.currency) %></span>
+      <span><%= @summary ? t("totals.items") : t("totals.subtotal") %></span>
+      <span><%= @summary ? localize_digits(@order.order_items.size) : money(@order.subtotal, @order.currency) %></span>
     </div>
 
     <% if @order.discount_amount.positive? %>
       <div class="invoice-total-line">
-        <span>Discount</span>
+        <span><%= t("totals.discount") %></span>
         <span>−<%= money(@order.discount_amount, @order.currency) %></span>
       </div>
     <% end %>
 
     <% if @order.tax_amount.positive? %>
       <div class="invoice-total-line">
-        <span>Tax</span>
+        <span><%= t("totals.tax") %></span>
         <span><%= money(@order.tax_amount, @order.currency) %></span>
       </div>
     <% end %>
 
     <div class="invoice-total-line grand">
-      <span>Invoice total</span>
+      <span><%= t("totals.invoice_total") %></span>
       <span><%= money(@order.total, @order.currency) %></span>
     </div>
 
     <% if @order.refunded_amount.positive? %>
       <div class="invoice-total-line refund">
-        <span>Refunds</span>
+        <span><%= t("totals.refunds") %></span>
         <span>−<%= money(@order.refunded_amount, @order.currency) %></span>
       </div>
       <div class="invoice-total-line">
-        <span>Net total</span>
+        <span><%= t("totals.net_total") %></span>
         <span><%= money(@order.net_total, @order.currency) %></span>
       </div>
     <% end %>
 
     <div class="invoice-total-line">
-      <span>Paid</span>
+      <span><%= t("totals.paid") %></span>
       <span><%= money(@order.amount_paid, @order.currency) %></span>
     </div>
 
     <div class="invoice-total-line">
-      <span>Balance due</span>
+      <span><%= t("totals.balance_due") %></span>
       <span><%= money(@order.balance_due, @order.currency) %></span>
     </div>
   </div>
@@ -138,10 +138,10 @@
     <table class="invoice-table">
       <thead>
         <tr>
-          <th>Payment date</th>
-          <th>Method</th>
-          <th>Reference</th>
-          <th class="num">Amount</th>
+          <th><%= t("table.payment_date") %></th>
+          <th><%= t("table.method") %></th>
+          <th><%= t("table.reference") %></th>
+          <th class="num"><%= t("table.amount") %></th>
         </tr>
       </thead>
       <tbody>
@@ -161,10 +161,10 @@
     <table class="invoice-table">
       <thead>
         <tr>
-          <th>Return</th>
-          <th>Date</th>
-          <th>Method</th>
-          <th class="num">Refund</th>
+          <th><%= t("table.return") %></th>
+          <th><%= t("table.date") %></th>
+          <th><%= t("table.method") %></th>
+          <th class="num"><%= t("table.refund") %></th>
         </tr>
       </thead>
       <tbody>
@@ -182,12 +182,12 @@
 
   <% if @order.notes.present? %>
     <div class="invoice-note">
-      <strong>Notes:</strong> <%= @order.notes %>
+      <strong><%= t("labels.notes_colon") %></strong> <%= @order.notes %>
     </div>
   <% end %>
 
   <footer class="invoice-footer">
-    <span>Thank you for shopping with <%= t("brand_name") %>.</span>
-    <span>Printed <%= l(Time.current, format: :long) %></span>
+    <span><%= t("invoice.thank_you", brand: t("brand_name")) %></span>
+    <span><%= t("invoice.printed", date: l(Time.current, format: :long)) %></span>
   </footer>
 </main>

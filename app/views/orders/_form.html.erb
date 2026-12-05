@@ -9,35 +9,35 @@
   <%= render "shared/form_errors", object: order %>
 
   <section class="form-section">
-    <h2>Order information</h2>
+    <h2><%= t("headings.order_information") %></h2>
 
     <div class="form-grid">
       <div class="field">
-        <%= form.label :customer_id, "Customer" %>
+        <%= form.label :customer_id, t("fields.customer") %>
         <%= form.select :customer_id,
             @customers.map { |customer| ["#{customer.full_name} / #{customer.customer_number}", customer.id] },
-            { prompt: "Select a customer" },
+            { prompt: t("placeholders.select_customer") },
             required: true %>
       </div>
 
       <div class="field">
-        <%= form.label :reference_number, "Customer order reference" %>
-        <%= form.text_field :reference_number, placeholder: "Leave blank to use the order number" %>
+        <%= form.label :reference_number, t("fields.customer_reference") %>
+        <%= form.text_field :reference_number, placeholder: t("placeholders.customer_reference") %>
       </div>
 
       <div class="field">
-        <%= form.label :order_date, "Order date" %>
+        <%= form.label :order_date, t("fields.order_date") %>
         <%= form.date_field :order_date, required: true %>
       </div>
 
       <div class="field">
-        <%= form.label :status, "Order status" %>
+        <%= form.label :status, t("fields.order_status") %>
         <%= form.select :status,
-            Order::STATUSES.map { |status| [status.capitalize, status] } %>
+            Order::STATUSES.map { |status| [t("order_statuses.#{status}"), status] } %>
       </div>
 
       <div class="field">
-        <%= form.label :currency_id, "Currency" %>
+        <%= form.label :currency_id, t("fields.currency") %>
         <%= form.select :currency_id,
             @currencies.map { |currency| ["#{currency.code} — #{currency.name}", currency.id] },
             {},
@@ -48,9 +48,9 @@
       </div>
 
       <div class="field">
-        <%= form.label :payment_type, "Payment type" %>
+        <%= form.label :payment_type, t("fields.payment_type") %>
         <%= form.select :payment_type,
-            [["Full payment", "full"], ["Credit account", "credit"]],
+            [[t("status.full_payment"), "full"], [t("status.credit_account"), "credit"]],
             {},
             data: {
               action: "change->order-form#togglePaymentType",
@@ -60,20 +60,20 @@
     </div>
 
     <div class="field">
-      <%= form.label :notes, "Order notes" %>
-      <%= form.text_area :notes, rows: 2, placeholder: "Delivery instructions, agreed terms…" %>
+      <%= form.label :notes, t("fields.order_notes") %>
+      <%= form.text_area :notes, rows: 2, placeholder: t("placeholders.order_notes") %>
     </div>
   </section>
 
   <section class="form-section">
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h2 class="mb-0 border-0 pb-0">Products</h2>
-        <p class="help-text mt-1">Choose a product, quantity and selling price for each line.</p>
+        <h2 class="mb-0 border-0 pb-0"><%= t("headings.products") %></h2>
+        <p class="help-text mt-1"><%= t("help.order_lines") %></p>
       </div>
 
       <button type="button" class="btn-secondary" data-action="order-form#add">
-        + Add line
+        <%= t("common.add_line") %>
       </button>
     </div>
 
@@ -92,28 +92,28 @@
 
   <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
     <section class="form-section">
-      <h2>Payment settings</h2>
+      <h2><%= t("headings.payment_settings") %></h2>
 
       <div class="field">
-        <%= form.label :due_date, "Credit due date" %>
+        <%= form.label :due_date, t("fields.credit_due_date") %>
         <%= form.date_field :due_date %>
-        <p class="help-text">Used for credit orders only.</p>
+        <p class="help-text"><%= t("help.due_date") %></p>
       </div>
 
       <div data-order-form-target="creditFields">
         <div class="form-grid">
           <div class="field">
-            <label for="order_initial_payment">Initial payment</label>
+            <label for="order_initial_payment"><%= t("fields.initial_payment") %></label>
             <%= number_field_tag "order[initial_payment]", nil,
                 min: 0,
                 step: "0.01",
                 placeholder: "0.00",
                 id: "order_initial_payment" %>
-            <p class="help-text">Optional down payment for credit orders.</p>
+            <p class="help-text"><%= t("help.initial_payment") %></p>
           </div>
 
           <div class="field">
-            <label for="order_initial_payment_method">Payment method</label>
+            <label for="order_initial_payment_method"><%= t("fields.payment_method") %></label>
             <%= select_tag "order[initial_payment_method]",
                 options_for_select(order_payment_method_options, "cash"),
                 id: "order_initial_payment_method" %>
@@ -123,11 +123,11 @@
     </section>
 
     <section class="form-section">
-      <h2>Order totals</h2>
+      <h2><%= t("headings.order_totals") %></h2>
 
       <div class="form-grid">
         <div class="field">
-          <%= form.label :discount_amount, "Discount" %>
+          <%= form.label :discount_amount, t("fields.discount") %>
           <%= form.number_field :discount_amount,
               min: 0,
               step: "0.01",
@@ -138,7 +138,7 @@
         </div>
 
         <div class="field">
-          <%= form.label :tax_amount, "Tax" %>
+          <%= form.label :tax_amount, t("fields.tax") %>
           <%= form.number_field :tax_amount,
               min: 0,
               step: "0.01",
@@ -151,34 +151,34 @@
 
       <div class="space-y-1">
         <div class="order-total-line">
-          <span class="text-slate-500">Subtotal</span>
+          <span class="text-slate-500"><%= t("totals.subtotal") %></span>
           <span class="font-semibold text-slate-900" data-order-form-target="subtotal">0.00</span>
         </div>
 
         <div class="order-total-line">
-          <span class="text-slate-500">Discount</span>
+          <span class="text-slate-500"><%= t("totals.discount") %></span>
           <span class="font-semibold text-rose-600" data-order-form-target="discountDisplay">0.00</span>
         </div>
 
         <div class="order-total-line">
-          <span class="text-slate-500">Tax</span>
+          <span class="text-slate-500"><%= t("totals.tax") %></span>
           <span class="font-semibold text-slate-900" data-order-form-target="taxDisplay">0.00</span>
         </div>
 
         <div class="order-total-line grand">
-          <span>Total</span>
+          <span><%= t("totals.total") %></span>
           <span data-order-form-target="total">0.00</span>
         </div>
       </div>
 
       <p class="help-text mt-3">
-        Totals are recalculated on the server when you save the order.
+        <%= t("help.totals") %>
       </p>
     </section>
   </div>
 
   <div class="form-actions">
-    <%= link_to "Cancel", order.persisted? ? order_path(order) : orders_path, class: "btn-secondary" %>
-    <%= form.submit order.persisted? ? "Save changes" : "Create order", class: "btn-primary" %>
+    <%= link_to t("common.cancel"), order.persisted? ? order_path(order) : orders_path, class: "btn-secondary" %>
+    <%= form.submit order.persisted? ? t("common.save_changes") : t("common.create_order"), class: "btn-primary" %>
   </div>
 <% end %>

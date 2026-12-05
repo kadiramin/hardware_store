@@ -2,106 +2,106 @@
   <%= render "shared/form_errors", object: customer %>
 
   <section class="form-section">
-    <h2>Personal information</h2>
+    <h2><%= t("headings.personal_information") %></h2>
 
     <div class="form-grid">
       <div class="field">
-        <%= form.label :full_name, "Full name (English)" %>
-        <%= form.text_field :full_name, required: true, placeholder: "e.g. Ahmed Ali Hassan" %>
+        <%= form.label :full_name, t("fields.full_name_en") %>
+        <%= form.text_field :full_name, required: true, placeholder: t("placeholders.full_name") %>
       </div>
 
       <div class="field" dir="rtl">
-        <%= form.label :full_name_ar, "الاسم الكامل بالعربية" %>
-        <%= form.text_field :full_name_ar, placeholder: "مثال: أحمد علي حسن" %>
+        <%= form.label :full_name_ar, t("fields.full_name_ar") %>
+        <%= form.text_field :full_name_ar, placeholder: t("placeholders.full_name_ar") %>
       </div>
 
       <div class="field">
-        <%= form.label :date_of_birth, "Date of birth" %>
+        <%= form.label :date_of_birth, t("fields.date_of_birth") %>
         <%= form.date_field :date_of_birth %>
       </div>
 
       <div class="field">
-        <%= form.label :occupation, "Occupation" %>
-        <%= form.text_field :occupation, placeholder: "e.g. Contractor" %>
+        <%= form.label :occupation, t("fields.occupation") %>
+        <%= form.text_field :occupation, placeholder: t("placeholders.occupation") %>
       </div>
     </div>
 
     <div class="field checkbox-field mt-2">
       <%= form.check_box :active %>
-      <%= form.label :active, "Active customer account" %>
+      <%= form.label :active, t("fields.active_customer") %>
     </div>
   </section>
 
   <section class="form-section">
-    <h2>Contact information</h2>
+    <h2><%= t("headings.contact_information") %></h2>
 
     <div class="form-grid">
       <div class="field">
-        <%= form.label :phone, "Primary phone" %>
+        <%= form.label :phone, t("fields.primary_phone") %>
         <%= form.telephone_field :phone, required: true, placeholder: "07XX XXX XXXX" %>
       </div>
 
       <div class="field">
-        <%= form.label :phone_alt, "Alternate phone" %>
-        <%= form.telephone_field :phone_alt, placeholder: "Optional second number" %>
+        <%= form.label :phone_alt, t("fields.alternate_phone") %>
+        <%= form.telephone_field :phone_alt, placeholder: t("placeholders.alternate_phone") %>
       </div>
 
       <div class="field">
-        <%= form.label :email, "Email address" %>
-        <%= form.email_field :email, placeholder: "name@example.com" %>
+        <%= form.label :email, t("fields.email") %>
+        <%= form.email_field :email, placeholder: t("placeholders.email") %>
       </div>
 
       <div class="field">
-        <%= form.label :postal_code, "Postal code" %>
+        <%= form.label :postal_code, t("fields.postal_code") %>
         <%= form.text_field :postal_code %>
       </div>
     </div>
 
     <div class="field">
-      <%= form.label :address, "Full address" %>
-      <%= form.text_area :address, rows: 3, placeholder: "Street, building, landmark…" %>
+      <%= form.label :address, t("fields.address") %>
+      <%= form.text_area :address, rows: 3, placeholder: t("placeholders.address") %>
     </div>
 
     <div class="form-grid three">
       <div class="field">
-        <%= form.label :district, "District / neighbourhood" %>
+        <%= form.label :district, t("fields.district") %>
         <%= form.text_field :district %>
       </div>
 
       <div class="field">
-        <%= form.label :city, "City" %>
+        <%= form.label :city, t("fields.city") %>
         <%= form.text_field :city %>
       </div>
 
       <div class="field">
-        <%= form.label :governorate, "Governorate" %>
+        <%= form.label :governorate, t("fields.governorate") %>
         <%= form.text_field :governorate %>
       </div>
     </div>
   </section>
 
   <section class="form-section">
-    <h2>Identification &amp; documents</h2>
+    <h2><%= t("headings.identification_documents") %></h2>
 
     <div class="form-grid">
       <div class="field">
-        <%= form.label :id_type, "ID type" %>
+        <%= form.label :id_type, t("fields.id_type") %>
         <%= form.select :id_type,
-            Customer::ID_TYPES.map { |value, label| [label, value] },
+            Customer::ID_TYPES.map { |value, label| [t("id_types.#{value}", default: label), value] },
             {},
             class: "w-full" %>
       </div>
 
       <div class="field">
-        <%= form.label :id_number, "ID / document number" %>
-        <%= form.text_field :id_number, placeholder: "Document number" %>
+        <%= form.label :id_number, t("fields.id_number") %>
+        <%= form.text_field :id_number, placeholder: t("placeholders.id_number") %>
       </div>
     </div>
 
     <div class="field">
-      <%= form.label :id_photo, "ID photo or scanned document" %>
+      <%= form.label :id_photo, t("fields.id_photo") %>
       <%= form.file_field :id_photo, accept: "image/jpeg,image/png,image/webp,image/gif" %>
-      <p class="help-text">JPEG, PNG, WEBP or GIF. Maximum size 8 MB.</p>
+      <p class="help-text"><%= t("help.id_photo") %></p>
     </div>
 
     <% if customer.id_photo.attached? %>
@@ -110,10 +110,10 @@
           <%= customer_photo_tag customer, class: "size-full object-cover" %>
         </div>
         <div class="text-sm">
-          <p class="font-semibold text-slate-800">Current ID photo</p>
+          <p class="font-semibold text-slate-800"><%= t("labels.current_id_photo") %></p>
           <p class="text-slate-500"><%= customer.id_photo.filename %></p>
           <p class="text-xs text-slate-500">
-            Uploading a new file will replace this document.
+            <%= t("help.replace_id_photo") %>
           </p>
         </div>
       </div>
@@ -121,30 +121,30 @@
   </section>
 
   <section class="form-section">
-    <h2>Credit &amp; opening balance</h2>
+    <h2><%= t("headings.credit_opening_balance") %></h2>
 
     <div class="form-grid">
       <div class="field">
-        <%= form.label :credit_limit, "Credit limit" %>
+        <%= form.label :credit_limit, t("fields.credit_limit") %>
         <%= form.number_field :credit_limit, min: 0, step: "0.01", placeholder: "0.00" %>
-        <p class="help-text">Maximum credit allowed for this customer.</p>
+        <p class="help-text"><%= t("help.credit_limit") %></p>
       </div>
 
       <div class="field">
-        <%= form.label :opening_balance, "Opening balance" %>
+        <%= form.label :opening_balance, t("fields.opening_balance") %>
         <%= form.number_field :opening_balance, min: 0, step: "0.01", placeholder: "0.00" %>
-        <p class="help-text">Any existing debt carried into the system.</p>
+        <p class="help-text"><%= t("help.opening_balance") %></p>
       </div>
     </div>
 
     <div class="field">
-      <%= form.label :notes, "Internal notes" %>
-      <%= form.text_area :notes, rows: 3, placeholder: "Delivery preferences, guarantees, remarks…" %>
+      <%= form.label :notes, t("fields.internal_notes") %>
+      <%= form.text_area :notes, rows: 3, placeholder: t("placeholders.notes") %>
     </div>
   </section>
 
   <div class="form-actions">
-    <%= link_to "Cancel", customer.persisted? ? customer_path(customer) : customers_path, class: "btn-secondary" %>
-    <%= form.submit customer.persisted? ? "Save changes" : "Create customer", class: "btn-primary" %>
+    <%= link_to t("common.cancel"), customer.persisted? ? customer_path(customer) : customers_path, class: "btn-secondary" %>
+    <%= form.submit customer.persisted? ? t("common.save_changes") : t("common.create_customer"), class: "btn-primary" %>
   </div>
 <% end %>

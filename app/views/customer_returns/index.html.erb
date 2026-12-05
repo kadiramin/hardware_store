@@ -1,15 +1,15 @@
-<% content_for :title, "Returns & Refunds" %>
+<% content_for :title, t("page_titles.returns") %>
 
 <div class="page-heading">
   <div>
-    <h1>Returns &amp; Refunds</h1>
-    <p>Accept customer returns, restock sold items and record refunds.</p>
+    <h1><%= t("returns_refunds") %></h1>
+    <p><%= t("help.returns") %></p>
   </div>
 
   <div class="heading-actions no-print">
-    <%= link_to "← Dashboard", root_path, class: "btn-secondary" %>
-    <button type="button" class="btn-secondary" onclick="window.print()">Print list</button>
-    <%= link_to "Choose an order", orders_path, class: "btn-primary" %>
+    <%= link_to t("common.back_dashboard"), root_path, class: "btn-secondary" %>
+    <button type="button" class="btn-secondary" onclick="window.print()"><%= t("common.print_list") %></button>
+    <%= link_to t("common.choose_order"), orders_path, class: "btn-primary" %>
   </div>
 </div>
 
@@ -17,9 +17,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Returns</p>
+        <p class="stat-label"><%= t("stats.returns") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:total]) %></p>
-        <p class="stat-hint">Accepted returns</p>
+        <p class="stat-hint"><%= t("stats.accepted_returns") %></p>
       </div>
       <span class="stat-icon sky">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -32,9 +32,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Refunded</p>
+        <p class="stat-label"><%= t("stats.refunded") %></p>
         <p class="stat-value text-xl"><%= money(@stats[:refunded], @base_currency || "IQD") %></p>
-        <p class="stat-hint">All time</p>
+        <p class="stat-hint"><%= t("stats.all_time") %></p>
       </div>
       <span class="stat-icon rose">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -47,9 +47,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Items returned</p>
+        <p class="stat-label"><%= t("stats.items_returned") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:items].to_f) %></p>
-        <p class="stat-hint">Total units</p>
+        <p class="stat-hint"><%= t("stats.total_units") %></p>
       </div>
       <span class="stat-icon emerald">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -62,7 +62,7 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Refunded this month</p>
+        <p class="stat-label"><%= t("stats.refunded_month") %></p>
         <p class="stat-value text-xl"><%= money(@stats[:this_month], @base_currency || "IQD") %></p>
         <p class="stat-hint"><%= l(Date.current, format: :long) %></p>
       </div>
@@ -78,15 +78,15 @@
 <section class="form-section no-print">
   <%= form_with url: returns_path, method: :get, local: true, class: "grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end" do %>
     <div class="field md:col-span-7">
-      <%= label_tag :q, "Search returns" %>
+      <%= label_tag :q, t("fields.search_returns") %>
       <%= search_field_tag :q, @query,
-          placeholder: "Return number, order number, customer name or phone",
+          placeholder: t("placeholders.return_search"),
           class: "w-full" %>
     </div>
 
     <div class="form-actions md:col-span-5 md:mb-4">
-      <%= link_to "Clear", returns_path, class: "btn-secondary" %>
-      <%= submit_tag "Apply search", class: "btn-primary" %>
+      <%= link_to t("common.clear"), returns_path, class: "btn-secondary" %>
+      <%= submit_tag t("common.apply_search"), class: "btn-primary" %>
     </div>
   <% end %>
 </section>
@@ -94,8 +94,8 @@
 <section class="form-section">
   <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h2 class="mb-0 border-0 pb-0">Return register</h2>
-      <p class="help-text mt-1"><%= @total_count %> return<%= "s" unless @total_count == 1 %> found</p>
+      <h2 class="mb-0 border-0 pb-0"><%= t("headings.return_register") %></h2>
+      <p class="help-text mt-1"><%= t("counts.returns", count: @total_count) %></p>
     </div>
   </div>
 
@@ -104,14 +104,14 @@
       <table>
         <thead>
           <tr>
-            <th>Return</th>
-            <th>Order / customer</th>
-            <th>Processed by</th>
-            <th>Date</th>
-            <th>Items</th>
-            <th>Method</th>
-            <th>Refund</th>
-            <th class="no-print">Actions</th>
+            <th><%= t("table.return") %></th>
+            <th><%= t("table.order_customer") %></th>
+            <th><%= t("table.processed_by") %></th>
+            <th><%= t("table.date") %></th>
+            <th><%= t("table.items") %></th>
+            <th><%= t("table.method") %></th>
+            <th><%= t("table.refund") %></th>
+            <th class="no-print"><%= t("table.actions") %></th>
           </tr>
         </thead>
 
@@ -128,11 +128,11 @@
               </td>
               <td><%= customer_return.user.full_name %></td>
               <td><%= l(customer_return.processed_at, format: :short) %></td>
-              <td><%= customer_return.items_quantity.to_f %></td>
+              <td><%= localize_digits(customer_return.items_quantity.to_f) %></td>
               <td><%= customer_return.refund_method_label %></td>
               <td class="font-semibold"><%= money(customer_return.refund_amount, customer_return.order.currency) %></td>
               <td class="no-print">
-                <%= link_to "View", return_path(customer_return), class: "btn-secondary" %>
+                <%= link_to t("common.view"), return_path(customer_return), class: "btn-secondary" %>
               </td>
             </tr>
           <% end %>
@@ -147,9 +147,9 @@
         total_count: @total_count %>
   <% else %>
     <div class="empty-state">
-      <h3>No returns found</h3>
-      <p>Open a fulfilled order and use the “Return / refund” button to accept a return.</p>
-      <%= link_to "Go to orders", orders_path, class: "btn-primary mt-2" %>
+      <h3><%= t("empty.no_returns") %></h3>
+      <p><%= t("empty.no_returns_hint") %></p>
+      <%= link_to t("common.go_to_orders"), orders_path, class: "btn-primary mt-2" %>
     </div>
   <% end %>
 </section>

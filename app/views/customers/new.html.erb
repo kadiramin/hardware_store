@@ -1,12 +1,12 @@
-<% content_for :title, "New Customer" %>
+<% content_for :title, t("page_titles.customer_new") %>
 
 <div class="page-heading">
   <div>
-    <h1>Add Customer</h1>
-    <p>Create a customer profile with contact details, ID document and credit settings.</p>
+    <h1><%= t("headings.add_customer") %></h1>
+    <p><%= t("help.new_customer") %></p>
   </div>
 
-  <%= link_to "← Back to Customers", customers_path, class: "btn-secondary" %>
+  <%= link_to t("common.back_to_customers"), customers_path, class: "btn-secondary" %>
 </div>
 
 <%= render "form", customer: @customer %>

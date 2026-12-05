@@ -1,15 +1,15 @@
-<% content_for :title, "Orders" %>
+<% content_for :title, t("page_titles.orders") %>
 
 <div class="page-heading">
   <div>
-    <h1>Orders &amp; Sales</h1>
-    <p>Record full-payment and credit orders, track balances and fulfill stock.</p>
+    <h1><%= t("headings.orders_sales") %></h1>
+    <p><%= t("help.orders") %></p>
   </div>
 
   <div class="heading-actions">
-    <%= link_to "← Dashboard", root_path, class: "btn-secondary" %>
-    <button type="button" class="btn-secondary no-print" onclick="window.print()">Print list</button>
-    <%= link_to "+ New Order", new_order_path, class: "btn-primary" %>
+    <%= link_to t("common.back_dashboard"), root_path, class: "btn-secondary" %>
+    <button type="button" class="btn-secondary no-print" onclick="window.print()"><%= t("common.print_list") %></button>
+    <%= link_to t("common.new_order"), new_order_path, class: "btn-primary" %>
   </div>
 </div>
 
@@ -17,9 +17,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Total orders</p>
+        <p class="stat-label"><%= t("stats.total_orders") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:total]) %></p>
-        <p class="stat-hint">All time</p>
+        <p class="stat-hint"><%= t("stats.all_time") %></p>
       </div>
       <span class="stat-icon sky">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -32,9 +32,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Sales value</p>
+        <p class="stat-label"><%= t("stats.sales_value") %></p>
         <p class="stat-value text-xl"><%= money(@stats[:sales], @base_currency || "IQD") %></p>
-        <p class="stat-hint">Excluding cancelled / <%= money(@stats[:refunds], @base_currency || "IQD") %> refunded</p>
+        <p class="stat-hint"><%= t("stats.excluding_cancelled", amount: money(@stats[:refunds], @base_currency || "IQD")) %></p>
       </div>
       <span class="stat-icon emerald">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -47,9 +47,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Credit outstanding</p>
+        <p class="stat-label"><%= t("stats.credit_outstanding") %></p>
         <p class="stat-value text-xl text-amber-700"><%= money(@stats[:credit_outstanding], @base_currency || "IQD") %></p>
-        <p class="stat-hint">Unpaid credit balances</p>
+        <p class="stat-hint"><%= t("stats.unpaid_credit") %></p>
       </div>
       <span class="stat-icon amber">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -62,9 +62,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Unpaid / partial</p>
+        <p class="stat-label"><%= t("stats.unpaid_partial") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:unpaid_count]) %></p>
-        <p class="stat-hint">Orders needing attention</p>
+        <p class="stat-hint"><%= t("stats.needing_attention") %></p>
       </div>
       <span class="stat-icon rose">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -78,42 +78,42 @@
 <section class="form-section">
   <%= form_with url: orders_path, method: :get, local: true, class: "grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end" do %>
     <div class="field md:col-span-4">
-      <%= label_tag :q, "Search orders" %>
+      <%= label_tag :q, t("fields.search_orders") %>
       <%= search_field_tag :q, @query,
-          placeholder: "Order number, reference, customer or phone",
+          placeholder: t("placeholders.order_search"),
           class: "w-full" %>
     </div>
 
     <div class="field md:col-span-2">
-      <%= label_tag :status, "Status" %>
+      <%= label_tag :status, t("fields.status") %>
       <%= select_tag :status,
           options_for_select(
-            [["All statuses", ""]] + Order::STATUSES.map { |status| [status.capitalize, status] },
+            [[t("filters.all_statuses"), ""]] + Order::STATUSES.map { |status| [t("order_statuses.#{status}"), status] },
             @status
           ) %>
     </div>
 
     <div class="field md:col-span-2">
-      <%= label_tag :payment_type, "Payment type" %>
+      <%= label_tag :payment_type, t("fields.payment_type") %>
       <%= select_tag :payment_type,
           options_for_select(
-            [["All payments", ""], ["Full payment", "full"], ["Credit", "credit"]],
+            [[t("filters.all_payments"), ""], [t("status.full_payment"), "full"], [t("status.credit"), "credit"]],
             @payment_type
           ) %>
     </div>
 
     <div class="field md:col-span-1">
-      <%= label_tag :payment_status, "Paid?" %>
+      <%= label_tag :payment_status, t("filters.paid") %>
       <%= select_tag :payment_status,
           options_for_select(
-            [["All", ""]] + Order::PAYMENT_STATUSES.map { |status| [status.capitalize, status] },
+            [[t("filters.all"), ""]] + Order::PAYMENT_STATUSES.map { |status| [t("payment_statuses.#{status}"), status] },
             @payment_status
           ) %>
     </div>
 
     <div class="form-actions md:col-span-3 md:mb-4">
-      <%= link_to "Clear", orders_path, class: "btn-secondary" %>
-      <%= submit_tag "Apply filters", class: "btn-primary" %>
+      <%= link_to t("common.clear"), orders_path, class: "btn-secondary" %>
+      <%= submit_tag t("common.apply_filters"), class: "btn-primary" %>
     </div>
   <% end %>
 </section>
@@ -121,8 +121,8 @@
 <section class="form-section">
   <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h2 class="mb-0 border-0 pb-0">Order register</h2>
-      <p class="help-text mt-1"><%= @total_count %> order<%= "s" unless @total_count == 1 %> found</p>
+      <h2 class="mb-0 border-0 pb-0"><%= t("headings.order_register") %></h2>
+      <p class="help-text mt-1"><%= t("counts.orders", count: @total_count) %></p>
     </div>
   </div>
 
@@ -131,15 +131,15 @@
       <table>
         <thead>
           <tr>
-            <th>Order / reference</th>
-            <th>Customer</th>
-            <th>Date</th>
-            <th>Items</th>
-            <th>Payment</th>
-            <th>Total</th>
-            <th>Balance</th>
-            <th>Status</th>
-            <th>Actions</th>
+            <th><%= t("table.order_reference") %></th>
+            <th><%= t("table.customer") %></th>
+            <th><%= t("table.date") %></th>
+            <th><%= t("table.items") %></th>
+            <th><%= t("table.payment") %></th>
+            <th><%= t("table.total") %></th>
+            <th><%= t("table.balance") %></th>
+            <th><%= t("table.status") %></th>
+            <th><%= t("table.actions") %></th>
           </tr>
         </thead>
 
@@ -148,7 +148,7 @@
             <tr>
               <td>
                 <p class="table-title"><%= order.order_number %></p>
-                <p class="table-subtitle">Ref: <%= order.reference_number %></p>
+                <p class="table-subtitle"><%= t("labels.reference_colon") %> <%= order.reference_number %></p>
               </td>
               <td>
                 <p class="font-medium text-slate-800"><%= order.customer.name_for %></p>
@@ -157,11 +157,11 @@
               <td><%= l(order.order_date, format: :long) %></td>
               <td>
                 <span class="font-semibold text-slate-800"><%= order.items_quantity.to_f.round(3) %></span>
-                <span class="table-subtitle">units</span>
+                <span class="table-subtitle"><%= t("labels.units") %></span>
               </td>
               <td>
                 <span class="badge <%= order.full_payment? ? 'badge-success' : 'badge-warning' %>">
-                  <%= order.full_payment? ? "Full payment" : "Credit" %>
+                  <%= order.payment_type_label %>
                 </span>
               </td>
               <td class="font-semibold"><%= money(order.total, order.currency) %></td>
@@ -169,24 +169,24 @@
                 <% if order.balance_due.positive? %>
                   <span class="font-semibold text-amber-700"><%= money(order.balance_due, order.currency) %></span>
                 <% else %>
-                  <span class="text-slate-400">Clear</span>
+                  <span class="text-slate-400"><%= t("status.clear") %></span>
                 <% end %>
               </td>
               <td>
                 <div class="flex flex-col gap-1">
-                  <span class="badge <%= order.status_badge_class %>"><%= order.status.capitalize %></span>
-                  <span class="badge <%= order.payment_badge_class %>"><%= order.payment_status.capitalize %></span>
+                  <span class="badge <%= order.status_badge_class %>"><%= order.status_label %></span>
+                  <span class="badge <%= order.payment_badge_class %>"><%= order.payment_status_label %></span>
                 </div>
               </td>
               <td>
                 <div class="table-actions">
-                  <%= link_to "View", order_path(order), class: "btn-secondary" %>
-                  <%= link_to "Invoice", invoice_order_path(order, print: 1),
+                  <%= link_to t("common.view"), order_path(order), class: "btn-secondary" %>
+                  <%= link_to t("common.print_invoice"), invoice_order_path(order, print: 1),
                       class: "btn-secondary",
                       target: "_blank",
                       rel: "noopener" %>
                   <% if current_user.manager_or_admin? %>
-                    <%= link_to "Edit", edit_order_path(order), class: "btn-secondary" %>
+                    <%= link_to t("common.edit"), edit_order_path(order), class: "btn-secondary" %>
                   <% end %>
                 </div>
               </td>
@@ -208,15 +208,15 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
         </svg>
       </span>
-      <h3>No orders found</h3>
+      <h3><%= t("empty.no_orders_found") %></h3>
       <p>
         <% if @query.present? || @status.present? || @payment_type.present? || @payment_status.present? %>
-          Try changing the filters, or create a new order.
+          <%= t("empty.no_orders_found_hint") %>
         <% else %>
-          Create your first order to start recording sales and credit.
+          <%= t("empty.no_orders_first") %>
         <% end %>
       </p>
-      <%= link_to "+ New Order", new_order_path, class: "btn-primary mt-2" %>
+      <%= link_to t("common.new_order"), new_order_path, class: "btn-primary mt-2" %>
     </div>
   <% end %>
 </section>

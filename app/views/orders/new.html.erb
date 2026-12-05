@@ -1,12 +1,12 @@
-<% content_for :title, "New Order" %>
+<% content_for :title, t("page_titles.order_new") %>
 
 <div class="page-heading">
   <div>
-    <h1>New Order</h1>
-    <p>Create a full-payment or credit order with product line items.</p>
+    <h1><%= t("headings.new_order") %></h1>
+    <p><%= t("help.new_order") %></p>
   </div>
 
-  <%= link_to "← Back to Orders", orders_path, class: "btn-secondary" %>
+  <%= link_to t("common.back_to_orders"), orders_path, class: "btn-secondary" %>
 </div>
 
 <%= render "form", order: @order %>
