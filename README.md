@@ -19,6 +19,7 @@ The long-term goal is to provide an integrated store management solution with ro
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Database](#database)
+- [Employee roles](#employee-roles)
 - [Testing](#testing)
 - [Project Status](#project-status)
 - [Future Improvements](#future-improvements)
@@ -67,7 +68,7 @@ The long-term goal is to provide an integrated store management solution with ro
 - Currency exchange rates
 - Tax rate management
 
-### User Management *(Planned)*
+### User Management
 
 - Admin authentication
 - Cashier authentication
@@ -110,6 +111,7 @@ The long-term goal is to provide an integrated store management solution with ro
 - PostgreSQL
 - Bundler
 - Node.js (if required by the local development setup)
+- Git
 
 ## Installation
 
@@ -150,7 +152,24 @@ bin/rails server
 
 Visit http://localhost:3000 and sign in with one of the accounts from `.env`.
 
-### Employee roles
+## Database
+
+The application uses PostgreSQL. Configure the database credentials using your
+local Rails database configuration or environment variables. The project uses
+`dotenv-rails`, so values placed in `.env` are loaded automatically.
+
+Useful database commands:
+
+```bash
+bin/rails db:prepare   # create the database, load the schema and run migrations
+bin/rails db:migrate   # apply pending migrations
+bin/rails db:seed      # create default data, currencies and employee accounts
+```
+
+`db:seed` reads the employee account details from `.env`, so make sure the file
+is configured before running it.
+
+## Employee roles
 
 | Role | Can do |
 | --- | --- |
@@ -160,3 +179,55 @@ Visit http://localhost:3000 and sign in with one of the accounts from `.env`.
 
 Accounts cannot be self-registered; an admin creates them from **Employees**.
 
+## Testing
+
+Run the test suite with:
+
+```bash
+bin/rails test
+```
+
+Run system tests (if configured):
+
+```bash
+bin/rails test:system
+```
+
+Run the development quality and security checks:
+
+```bash
+bundle exec rubocop
+bundle exec brakeman --no-pager
+bundle exec bundler-audit
+```
+
+## Project Status
+
+The project is under active development. The current application includes
+product registration with English and Arabic translations, categories, units and
+conversion factors, IQD and USD pricing, automatic SKU and barcode generation,
+inventory tracking, customer management, sales orders, payments, returns and
+refunds, and role-based employee access.
+
+## Future Improvements
+
+- Richer dashboard reporting and sales analytics
+- Supplier and purchase-order management
+- Barcode label printing
+- More comprehensive automated test coverage
+- Expanded Arabic translations across all form labels and content
+- Backup and restore tooling
+- Additional audit logging for administrative actions
+
+## Contributing
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes and add tests where appropriate.
+4. Run the test suite and quality checks.
+5. Open a pull request describing the change.
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file
+for details.
