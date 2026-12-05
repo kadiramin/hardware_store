@@ -14,4 +14,3 @@ class Unit < ApplicationRecord
       code
   end
 end
-

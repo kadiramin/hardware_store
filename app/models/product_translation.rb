@@ -9,4 +9,3 @@ class ProductTranslation < ApplicationRecord
   validates :name, presence: true
   validates :locale, uniqueness: { scope: :product_id }
 end
-

@@ -1,6 +1,5 @@
 class CreateWarehousesAndInventory < ActiveRecord::Migration[8.1]
   def change
-
     # Warehouse locations
     create_table :warehouses do |t|
       t.string :code, null: false
@@ -70,7 +69,7 @@ class CreateWarehousesAndInventory < ActiveRecord::Migration[8.1]
     end
 
     add_index :inventory_movements,
-              [:product_id, :warehouse_id, :occurred_at],
+              [ :product_id, :warehouse_id, :occurred_at ],
               name: "index_inventory_movements_on_product_warehouse_date"
 
     add_index :inventory_movements, :movement_type
@@ -137,7 +136,7 @@ class CreateWarehousesAndInventory < ActiveRecord::Migration[8.1]
     end
 
     add_index :inventory_balances,
-              [:product_id, :warehouse_id],
+              [ :product_id, :warehouse_id ],
               unique: true,
               name: "index_inventory_balances_on_product_warehouse"
 

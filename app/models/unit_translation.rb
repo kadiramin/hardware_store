@@ -11,12 +11,3 @@ class UnitTranslation < ApplicationRecord
 
   validates :locale, uniqueness: { scope: :unit_id }
 end
-
-
-
-
-
-
-
-
-

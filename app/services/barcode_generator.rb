@@ -12,4 +12,3 @@ class BarcodeGenerator
     end
   end
 end
-

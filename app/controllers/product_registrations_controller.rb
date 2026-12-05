@@ -1,5 +1,5 @@
 class ProductRegistrationsController < ApplicationController
-  before_action :load_form_data, only: [:new, :create]
+  before_action :load_form_data, only: [ :new, :create ]
 
   def new
   end
@@ -17,7 +17,7 @@ class ProductRegistrationsController < ApplicationController
     render :new, status: :unprocessable_entity
 
   rescue ActiveRecord::RecordNotFound, ArgumentError => e
-    @errors = [e.message]
+    @errors = [ e.message ]
     render :new, status: :unprocessable_entity
   end
 
@@ -44,18 +44,4 @@ def product_registration_params
     units: {}
   ).to_h.deep_symbolize_keys
 end
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 end

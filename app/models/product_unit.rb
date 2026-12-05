@@ -1,7 +1,6 @@
 
 # app/models/product_unit.rb
 class ProductUnit < ApplicationRecord
-
   belongs_to :product
   belongs_to :unit
   has_many :product_unit_prices,
@@ -31,4 +30,3 @@ class ProductUnit < ApplicationRecord
     errors.add(:conversion_factor, "must equal 1") unless conversion_factor == 1
   end
 end
-

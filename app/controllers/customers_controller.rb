@@ -13,18 +13,18 @@ class CustomersController < ApplicationController
     scope = scope.search(@query)
 
     scope = case @status
-            when "active" then scope.where(active: true)
-            when "inactive" then scope.where(active: false)
-            else scope
-            end
+    when "active" then scope.where(active: true)
+    when "inactive" then scope.where(active: false)
+    else scope
+    end
 
     outstanding_customer_ids = Order.open_credit.select(:customer_id)
 
     scope = case @balance
-            when "outstanding" then scope.where(id: outstanding_customer_ids)
-            when "clear" then scope.where.not(id: outstanding_customer_ids)
-            else scope
-            end
+    when "outstanding" then scope.where(id: outstanding_customer_ids)
+    when "clear" then scope.where.not(id: outstanding_customer_ids)
+    else scope
+    end
 
     @customers = paginate(scope.order(created_at: :desc), per_page: 12)
 

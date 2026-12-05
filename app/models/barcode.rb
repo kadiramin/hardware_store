@@ -21,4 +21,3 @@ class Barcode < ApplicationRecord
     end
   end
 end
-

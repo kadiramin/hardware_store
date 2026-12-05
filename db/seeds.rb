@@ -5,7 +5,6 @@
 # ==========================================
 
 ActiveRecord::Base.transaction do
-
   # ----------------------------------------
   # CATEGORIES
   # ----------------------------------------
@@ -145,7 +144,6 @@ ActiveRecord::Base.transaction do
       end
     end
   end
-
 end
 
 puts "Initial categories and units created successfully!"

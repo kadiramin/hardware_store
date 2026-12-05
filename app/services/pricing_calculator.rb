@@ -37,4 +37,3 @@ class PricingCalculator
     )
   end
 end
-

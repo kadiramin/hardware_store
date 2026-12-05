@@ -13,23 +13,23 @@ class ProductsController < ApplicationController
             .includes(
               :product_translations,
               { category: :category_translations },
-              product_units: [:unit, :barcodes, { product_unit_prices: :currency }]
+              product_units: [ :unit, :barcodes, { product_unit_prices: :currency } ]
             )
             .search(@query)
 
     scope = scope.where(category_id: @category_id) if @category_id.present?
 
     scope = case @status
-            when "active" then scope.where(active: true)
-            when "inactive" then scope.where(active: false)
-            else scope
-            end
+    when "active" then scope.where(active: true)
+    when "inactive" then scope.where(active: false)
+    else scope
+    end
 
     scope = case @inventory
-            when "tracked" then scope.where(track_inventory: true)
-            when "untracked" then scope.where(track_inventory: false)
-            else scope
-            end
+    when "tracked" then scope.where(track_inventory: true)
+    when "untracked" then scope.where(track_inventory: false)
+    else scope
+    end
 
     @products = paginate(scope.order(created_at: :desc), per_page: 12)
     @categories = Category.includes(:category_translations).order(:position, :code)

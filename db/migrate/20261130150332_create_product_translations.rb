@@ -13,7 +13,7 @@ class CreateProductTranslations < ActiveRecord::Migration[8.1]
     end
 
     add_index :product_translations,
-              [:product_id, :locale],
+              [ :product_id, :locale ],
               unique: true,
               name: "index_product_translations_on_product_locale"
   end

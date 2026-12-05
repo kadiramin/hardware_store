@@ -5,7 +5,7 @@ Rails.application.routes.draw do
     resources :products
 
     resources :product_registrations,
-              only: [:new, :create]
+              only: [ :new, :create ]
 
     resources :customers
 
@@ -15,7 +15,7 @@ Rails.application.routes.draw do
         patch :cancel
       end
 
-      resources :payments, only: [:create, :destroy]
+      resources :payments, only: [ :create, :destroy ]
     end
   end
 end

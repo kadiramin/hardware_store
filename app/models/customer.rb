@@ -56,11 +56,11 @@ class Customer < ApplicationRecord
   end
 
   def contact_summary
-    [phone, email].compact_blank.join(" · ")
+    [ phone, email ].compact_blank.join(" · ")
   end
 
   def address_summary
-    [district, city, governorate].compact_blank.join(", ")
+    [ district, city, governorate ].compact_blank.join(", ")
   end
 
   def orders_total
@@ -77,7 +77,7 @@ class Customer < ApplicationRecord
   end
 
   def available_credit
-    [credit_limit.to_d - outstanding_balance, 0].max
+    [ credit_limit.to_d - outstanding_balance, 0 ].max
   end
 
   def initials

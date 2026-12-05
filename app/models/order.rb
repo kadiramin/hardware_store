@@ -110,8 +110,8 @@ class Order < ApplicationRecord
   end
 
   def refresh_payment_fields!
-    self.amount_paid = [amount_paid.to_d, total.to_d].min
-    self.balance_due = [total.to_d - amount_paid.to_d, 0].max
+    self.amount_paid = [ amount_paid.to_d, total.to_d ].min
+    self.balance_due = [ total.to_d - amount_paid.to_d, 0 ].max
 
     self.payment_status =
       if balance_due <= 0

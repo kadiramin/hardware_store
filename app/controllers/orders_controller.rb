@@ -148,7 +148,7 @@ class OrdersController < ApplicationController
     return unless amount.positive? && @order.credit?
 
     payment = @order.payments.create!(
-      amount: [amount, @order.balance_due].min,
+      amount: [ amount, @order.balance_due ].min,
       payment_method: params.dig(:order, :initial_payment_method).presence || "cash",
       paid_on: @order.order_date,
       notes: "Initial payment recorded with the order."

@@ -17,7 +17,7 @@ class CompleteUnitTranslations < ActiveRecord::Migration[8.1]
                null: false
 
     add_index :unit_translations,
-              [:unit_id, :locale],
+              [ :unit_id, :locale ],
               unique: true,
               name: "index_unit_translations_on_unit_and_locale"
 
@@ -26,4 +26,3 @@ class CompleteUnitTranslations < ActiveRecord::Migration[8.1]
                          name: "unit_translations_valid_locale"
   end
 end
-

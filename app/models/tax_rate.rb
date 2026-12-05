@@ -25,4 +25,3 @@ class TaxRate < ApplicationRecord
     end
   end
 end
-

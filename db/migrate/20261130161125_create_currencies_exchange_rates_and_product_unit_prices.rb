@@ -1,6 +1,5 @@
 class CreateCurrenciesExchangeRatesAndProductUnitPrices < ActiveRecord::Migration[8.1]
   def change
-
     # Supported currencies
     create_table :currencies do |t|
       t.string :code, null: false
@@ -49,8 +48,8 @@ class CreateCurrenciesExchangeRatesAndProductUnitPrices < ActiveRecord::Migratio
     end
 
     add_index :exchange_rates,
-              [:from_currency_id, :to_currency_id,
-               :rate_type, :effective_at],
+              [ :from_currency_id, :to_currency_id,
+               :rate_type, :effective_at ],
               unique: true,
               name: "index_exchange_rates_on_currency_pair_and_date"
 
@@ -92,8 +91,8 @@ class CreateCurrenciesExchangeRatesAndProductUnitPrices < ActiveRecord::Migratio
     end
 
     add_index :product_unit_prices,
-              [:product_unit_id, :currency_id,
-               :price_type, :valid_from],
+              [ :product_unit_id, :currency_id,
+               :price_type, :valid_from ],
               unique: true,
               name: "index_product_unit_prices_on_unit_currency_type_date"
 

@@ -13,7 +13,7 @@ class ProductUnitPrice < ApplicationRecord
 
   validates :currency_id,
             uniqueness: {
-              scope: [:product_unit_id, :price_type, :valid_from]
+              scope: [ :product_unit_id, :price_type, :valid_from ]
             }
 
   validate :valid_until_after_valid_from
@@ -28,27 +28,3 @@ class ProductUnitPrice < ApplicationRecord
     end
   end
 end
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

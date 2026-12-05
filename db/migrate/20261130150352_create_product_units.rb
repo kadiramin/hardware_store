@@ -22,7 +22,7 @@ class CreateProductUnits < ActiveRecord::Migration[8.1]
     end
 
     add_index :product_units,
-              [:product_id, :unit_id],
+              [ :product_id, :unit_id ],
               unique: true
 
     add_index :product_units,

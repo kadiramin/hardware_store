@@ -13,7 +13,7 @@ class CreateCategoryTranslations < ActiveRecord::Migration[8.1]
     end
 
     add_index :category_translations,
-              [:category_id, :locale],
+              [ :category_id, :locale ],
               unique: true,
               name: "index_category_translations_on_category_locale"
   end

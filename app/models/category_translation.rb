@@ -9,4 +9,3 @@ class CategoryTranslation < ApplicationRecord
   validates :name, presence: true
   validates :locale, uniqueness: { scope: :category_id }
 end
-

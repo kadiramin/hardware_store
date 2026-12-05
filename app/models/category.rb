@@ -24,4 +24,3 @@ class Category < ApplicationRecord
       code
   end
 end
-

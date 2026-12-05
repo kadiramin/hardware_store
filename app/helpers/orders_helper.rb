@@ -11,13 +11,13 @@ module OrdersHelper
         "(#{product_unit.product.sku})"
       ].join(" ")
 
-      [label, product_unit.id, { data: { prices: prices.to_json } }]
+      [ label, product_unit.id, { data: { prices: prices.to_json } } ]
     end
   end
 
   def order_payment_method_options
     Payment::PAYMENT_METHODS.map do |method|
-      [method.tr("_", " ").split.map(&:capitalize).join(" "), method]
+      [ method.tr("_", " ").split.map(&:capitalize).join(" "), method ]
     end
   end
 end

@@ -20,7 +20,7 @@ class CreateBarcodes < ActiveRecord::Migration[8.1]
     add_index :barcodes, :code, unique: true
 
     add_index :barcodes,
-              [:product_id, :product_unit_id]
+              [ :product_id, :product_unit_id ]
 
 add_index :barcodes,
           :product_id,
