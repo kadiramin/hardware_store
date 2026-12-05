@@ -2,61 +2,61 @@
   <%= render "shared/form_errors", object: user %>
 
   <section class="form-section">
-    <h2>Employee details</h2>
+    <h2><%= t("headings.employee_details") %></h2>
 
     <div class="form-grid">
       <div class="field">
-        <%= form.label :full_name, "Full name" %>
-        <%= form.text_field :full_name, required: true, placeholder: "e.g. Sara Hassan" %>
+        <%= form.label :full_name, t("fields.full_name") %>
+        <%= form.text_field :full_name, required: true, placeholder: t("placeholders.employee_name") %>
       </div>
 
       <div class="field">
-        <%= form.label :email, "Sign-in email" %>
-        <%= form.email_field :email, required: true, placeholder: "name@hardware.local", autocomplete: "off" %>
+        <%= form.label :email, t("fields.sign_in_email") %>
+        <%= form.email_field :email, required: true, placeholder: t("placeholders.sign_in_email"), autocomplete: "off" %>
       </div>
 
       <div class="field">
-        <%= form.label :phone, "Phone" %>
+        <%= form.label :phone, t("fields.phone") %>
         <%= form.telephone_field :phone, placeholder: "07XX XXX XXXX" %>
       </div>
 
       <div class="field">
-        <%= form.label :employee_number, "Employee number" %>
-        <%= form.text_field :employee_number, placeholder: "Generated if left blank" %>
+        <%= form.label :employee_number, t("fields.employee_number") %>
+        <%= form.text_field :employee_number, placeholder: t("placeholders.employee_number") %>
       </div>
 
       <div class="field">
-        <%= form.label :role, "Role" %>
+        <%= form.label :role, t("fields.role") %>
         <%= form.select :role,
-            User::ROLES.map { |role| [role.capitalize, role] },
+            User::ROLES.map { |role| [t("roles.#{role}"), role] },
             {},
             class: "w-full" %>
         <p class="help-text">
-          Cashiers can create sales only. Managers can handle returns and refunds. Admins can also manage employees.
+          <%= t("help.role") %>
         </p>
       </div>
 
       <div class="field checkbox-field">
         <%= form.check_box :active %>
-        <%= form.label :active, "Account is active and can sign in" %>
+        <%= form.label :active, t("fields.active_account") %>
       </div>
     </div>
   </section>
 
   <section class="form-section">
-    <h2><%= user.new_record? ? "Password" : "Change password" %></h2>
+    <h2><%= user.new_record? ? t("headings.password") : t("headings.change_password") %></h2>
 
     <div class="form-grid">
       <div class="field">
-        <%= form.label :password, user.new_record? ? "Password" : "New password" %>
+        <%= form.label :password, user.new_record? ? t("fields.password") : t("fields.new_password") %>
         <%= form.password_field :password,
             required: user.new_record?,
             autocomplete: "new-password",
-            placeholder: user.new_record? ? "At least 8 characters" : "Leave blank to keep current password" %>
+            placeholder: user.new_record? ? t("placeholders.password_new") : t("placeholders.password_keep") %>
       </div>
 
       <div class="field">
-        <%= form.label :password_confirmation, "Confirm password" %>
+        <%= form.label :password_confirmation, t("fields.confirm_password") %>
         <%= form.password_field :password_confirmation,
             required: user.new_record?,
             autocomplete: "new-password" %>
@@ -65,7 +65,7 @@
   </section>
 
   <div class="form-actions">
-    <%= link_to "Cancel", user.new_record? ? employees_path : employee_path(user), class: "btn-secondary" %>
-    <%= form.submit user.new_record? ? "Create employee" : "Save changes", class: "btn-primary" %>
+    <%= link_to t("common.cancel"), user.new_record? ? employees_path : employee_path(user), class: "btn-secondary" %>
+    <%= form.submit user.new_record? ? t("common.create_employee") : t("common.save_changes"), class: "btn-primary" %>
   </div>
 <% end %>

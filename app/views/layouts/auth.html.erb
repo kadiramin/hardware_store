@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="<%= I18n.locale %>" dir="<%= I18n.locale == :ar ? 'rtl' : 'ltr' %>">
+<html lang="<%= I18n.locale %>" dir="<%= rtl_locale? ? 'rtl' : 'ltr' %>">
   <head>
     <title><%= content_for(:title) || t("app_name") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -39,7 +39,7 @@
         </div>
 
         <p class="mt-5 text-center text-xs text-slate-500">
-          Accounts are created by a store admin. Contact your manager if you cannot sign in.
+          <%= t("auth.accounts_admin") %>
         </p>
       </div>
     </div>

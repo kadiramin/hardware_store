@@ -7,7 +7,8 @@ class PaymentsController < ApplicationController
 
     if @payment.save
       redirect_to order_path(@order),
-                  notice: "Payment of #{helpers.number_to_currency(@payment.amount, unit: @order.currency.code)} was recorded."
+                  notice: helpers.t("flash.payment_recorded",
+                                  amount: helpers.number_to_currency(@payment.amount, unit: @order.currency.code))
     else
       redirect_to order_path(@order),
                   alert: @payment.errors.full_messages.to_sentence
@@ -18,7 +19,7 @@ class PaymentsController < ApplicationController
     @payment = @order.payments.find(params[:id])
     @payment.destroy
 
-    redirect_to order_path(@order), notice: "Payment was removed."
+    redirect_to order_path(@order), notice: helpers.t("flash.payment_removed")
   end
 
   private

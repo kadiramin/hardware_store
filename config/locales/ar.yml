@@ -1,4 +1,3 @@
-
 ar:
   app_name: "إدارة متجر الأدوات والمعدات"
   brand_name: "متجر العدد"
@@ -25,10 +24,622 @@ ar:
   language: "اللغة"
   new_product: "إضافة منتج جديد"
   search: "بحث"
+  toggle_sidebar: "تبديل الشريط الجانبي"
+  close_sidebar: "إغلاق الشريط الجانبي"
+
+  date:
+    formats:
+      default: "%Y-%m-%d"
+      short: "%d %b"
+      long: "%d %B %Y"
+    month_names:
+      - ~
+      - يناير
+      - فبراير
+      - مارس
+      - أبريل
+      - مايو
+      - يونيو
+      - يوليو
+      - أغسطس
+      - سبتمبر
+      - أكتوبر
+      - نوفمبر
+      - ديسمبر
+    abbr_month_names:
+      - ~
+      - يناير
+      - فبراير
+      - مارس
+      - أبريل
+      - مايو
+      - يونيو
+      - يوليو
+      - أغسطس
+      - سبتمبر
+      - أكتوبر
+      - نوفمبر
+      - ديسمبر
+    day_names:
+      - الأحد
+      - الاثنين
+      - الثلاثاء
+      - الأربعاء
+      - الخميس
+      - الجمعة
+      - السبت
+    abbr_day_names:
+      - أحد
+      - اثنين
+      - ثلاثاء
+      - أربعاء
+      - خميس
+      - جمعة
+      - سبت
+
+  time:
+    formats:
+      default: "%a، %d %b %Y %H:%M:%S %z"
+      short: "%d %b %H:%M"
+      long: "%d %B %Y %H:%M"
+
+  number:
+    format:
+      separator: "٫"
+      delimiter: "٬"
+      precision: 2
+    currency:
+      format:
+        unit: "$"
+        delimiter: "٬"
+        separator: "٫"
+        precision: 2
+        format: "%u%n"
+
+  common:
+    back_dashboard: "→ لوحة التحكم"
+    back_products: "→ المنتجات"
+    back_product: "→ عرض المنتج"
+    all_products: "كل المنتجات"
+    back_customers: "→ العملاء"
+    back_to_customers: "→ رجوع إلى العملاء"
+    back_to_customer: "→ رجوع إلى العميل"
+    back_orders: "→ الطلبات"
+    back_to_orders: "→ رجوع إلى الطلبات"
+    back_to_order: "→ رجوع إلى الطلب"
+    back_order: "→ الطلب"
+    back_returns: "→ المرتجعات"
+    back_employees: "→ الموظفون"
+    back_employee: "→ الموظف"
+    back_to_sign_in: "رجوع إلى تسجيل الدخول"
+    print: "طباعة"
+    print_list: "طباعة القائمة"
+    clear: "مسح"
+    filter: "تصفية"
+    apply_filters: "تطبيق الفلاتر"
+    apply_search: "تطبيق البحث"
+    cancel: "إلغاء"
+    save_changes: "حفظ التغييرات"
+    view: "عرض"
+    edit: "تعديل"
+    delete: "حذف"
+    remove: "إزالة"
+    open_full_size: "فتح بالحجم الكامل"
+    upload_id_photo: "رفع صورة الهوية"
+    customer_profile: "ملف العميل"
+    go_to_orders: "الانتقال إلى الطلبات"
+    new_order: "+ طلب جديد"
+    new_customer: "+ إضافة عميل"
+    new_employee: "+ إضافة موظف"
+    add_customer: "إضافة عميل"
+    register_product: "تسجيل منتج"
+    register_new_product: "+ تسجيل منتج جديد"
+    choose_order: "اختر طلباً"
+    record_payment: "تسجيل دفعة"
+    create_order: "إنشاء طلب"
+    create_customer: "إنشاء عميل"
+    create_employee: "إنشاء موظف"
+    send_reset_link: "إرسال رابط إعادة التعيين"
+    sign_in: "تسجيل الدخول"
+    change_password: "تغيير كلمة المرور"
+    accept_return: "قبول المرتجع وتسجيل الاسترداد"
+    add_line: "+ إضافة سطر"
+    add_unit: "+ إضافة وحدة أخرى"
+    register_product_bilingual: "تسجيل المنتج"
+    fulfill_stock: "تنفيذ الطلب وخصم المخزون"
+    cancel_order: "إلغاء الطلب"
+    delete_order: "حذف الطلب"
+    delete_account: "حذف الحساب"
+    delete_product: "حذف المنتج"
+    edit_product: "تعديل المنتج"
+    print_invoice: "طباعة الفاتورة"
+    invoice_summary: "ملخص الفاتورة"
+    return_refund: "مرتجع / استرداد"
+    back_to_order: "رجوع إلى الطلب"
+    summary: "ملخص"
+    full_invoice: "الفاتورة الكاملة"
+    accept_return_short: "+ قبول مرتجع"
+    forgot_password: "نسيت كلمة المرور؟"
+    all_orders: "كل الطلبات"
+    all_returns: "كل المرتجعات"
+    customer_link: "ملف العميل"
+    new_order_short: "+ طلب جديد"
+    menu: "القائمة"
+    main_navigation: "التنقل الرئيسي"
+    pay: "دفع"
+
+  table:
+    order: "الطلب"
+    order_reference: "الطلب / المرجع"
+    order_customer: "الطلب / العميل"
+    customer: "العميل"
+    contact: "الاتصال"
+    location: "الموقع"
+    orders: "الطلبات"
+    date: "التاريخ"
+    payment: "الدفع"
+    total: "الإجمالي"
+    paid: "المدفوع"
+    balance: "الرصيد"
+    outstanding: "المستحق"
+    status: "الحالة"
+    actions: "الإجراءات"
+    product: "المنتج"
+    category: "التصنيف"
+    base_unit: "الوحدة الأساسية"
+    purchase_price: "سعر الشراء"
+    selling_price: "سعر البيع"
+    barcode: "الباركود"
+    inventory: "المخزون"
+    items: "العناصر"
+    method: "الطريقة"
+    refund: "الاسترداد"
+    processed_by: "تمت المعالجة بواسطة"
+    employee: "الموظف"
+    role: "الدور"
+    last_sign_in: "آخر تسجيل دخول"
+    sold: "المباع"
+    already_returned: "تم إرجاعه مسبقاً"
+    returnable: "قابل للإرجاع"
+    unit_price: "سعر الوحدة"
+    return_qty: "كمية الإرجاع"
+    restock: "إعادة التخزين"
+    line_refund: "استرداد السطر"
+    qty: "الكمية"
+    restocked: "أعيد تخزينه"
+    reference: "المرجع"
+    amount: "المبلغ"
+    item: "العنصر"
+    return: "المرتجع"
+    payment_date: "تاريخ الدفع"
+    currency: "العملة"
+    type: "النوع"
+    code: "الرمز"
+    symbology: "نظام الترميز"
+    warehouse: "المستودع"
+    quantity: "الكمية"
+    average_cost: "متوسط التكلفة"
+    updated: "آخر تحديث"
+    line_total: "إجمالي السطر"
+
+  fields:
+    full_name: "الاسم الكامل"
+    full_name_en: "الاسم الكامل (بالإنجليزية)"
+    full_name_ar: "الاسم الكامل بالعربية"
+    date_of_birth: "تاريخ الميلاد"
+    occupation: "المهنة"
+    active_customer: "حساب عميل نشط"
+    primary_phone: "الهاتف الأساسي"
+    alternate_phone: "هاتف بديل"
+    email: "البريد الإلكتروني"
+    postal_code: "الرمز البريدي"
+    address: "العنوان الكامل"
+    district: "الحي / المنطقة"
+    city: "المدينة"
+    governorate: "المحافظة"
+    id_type: "نوع الهوية"
+    id_number: "رقم الهوية / المستند"
+    id_photo: "صورة الهوية أو المستند الممسوح"
+    credit_limit: "حد الائتمان"
+    opening_balance: "الرصيد الافتتاحي"
+    internal_notes: "ملاحظات داخلية"
+    sign_in_email: "بريد تسجيل الدخول"
+    phone: "الهاتف"
+    employee_number: "رقم الموظف"
+    role: "الدور"
+    active_account: "الحساب نشط ويمكنه تسجيل الدخول"
+    password: "كلمة المرور"
+    new_password: "كلمة مرور جديدة"
+    confirm_password: "تأكيد كلمة المرور"
+    confirm_new_password: "تأكيد كلمة المرور الجديدة"
+    customer: "العميل"
+    customer_reference: "مرجع طلب العميل"
+    order_date: "تاريخ الطلب"
+    order_status: "حالة الطلب"
+    currency: "العملة"
+    payment_type: "نوع الدفع"
+    order_notes: "ملاحظات الطلب"
+    credit_due_date: "تاريخ استحقاق الائتمان"
+    initial_payment: "الدفعة الأولية"
+    payment_method: "طريقة الدفع"
+    discount: "الخصم"
+    tax: "الضريبة"
+    refund_method: "طريقة الاسترداد"
+    reason: "سبب الإرجاع"
+    amount: "المبلغ"
+    method: "الطريقة"
+    paid_on: "تاريخ الدفع"
+    reference: "المرجع"
+    notes: "ملاحظات"
+    sku: "رمز المنتج"
+    category: "التصنيف"
+    tax_rate: "معدل الضريبة"
+    created: "تاريخ الإنشاء"
+    active_product: "منتج نشط"
+    track_inventory: "تتبع المخزون"
+    name: "الاسم"
+    description: "الوصف"
+    product_unit: "المنتج / الوحدة"
+    qty: "الكمية"
+    unit_price: "سعر الوحدة"
+    remember_me: "تذكرني على هذا الجهاز"
+    search_products: "بحث المنتجات"
+    search_orders: "بحث الطلبات"
+    search_customers: "بحث العملاء"
+    search_employees: "بحث الموظفين"
+    search_returns: "بحث المرتجعات"
+    status: "الحالة"
+    stock: "المخزون"
+    balance: "الرصيد"
+
+  placeholders:
+    full_name: "مثال: أحمد علي حسن"
+    full_name_ar: "مثال: أحمد علي حسن"
+    occupation: "مثال: مقاول"
+    phone: "07XX XXX XXXX"
+    alternate_phone: "رقم ثانٍ اختياري"
+    email: "name@example.com"
+    address: "الشارع، المبنى، علامة مميزة…"
+    id_number: "رقم المستند"
+    credit: "0.00"
+    notes: "تفضيلات التسليم، الضمانات، ملاحظات…"
+    sign_in_email: "name@hardware.local"
+    employee_number: "يتم إنشاؤه إذا تُرك فارغاً"
+    password_new: "8 أحرف على الأقل"
+    password_keep: "اتركه فارغاً للإبقاء على كلمة المرور الحالية"
+    customer_reference: "اتركه فارغاً لاستخدام رقم الطلب"
+    order_notes: "تعليمات التسليم، الشروط المتفق عليها…"
+    product_search: "الاسم بالعربية/الإنجليزية أو الرمز أو الباركود"
+    order_search: "رقم الطلب أو المرجع أو العميل أو الهاتف"
+    customer_search: "الاسم أو الهاتف أو رقم العميل أو البريد أو رقم الهوية"
+    employee_search: "الاسم أو البريد أو الهاتف أو رقم الموظف"
+    return_search: "رقم المرتجع أو الطلب أو اسم العميل أو الهاتف"
+    return_reason: "لماذا يعيد العميل هذه العناصر؟"
+    return_notes: "ملاحظة اختيارية لسجل المرتجع"
+    payment_reference: "مرجع الإيصال / التحويل"
+    payment_notes: "ملاحظة اختيارية"
+    your_password: "كلمة المرور"
+    employee_name: "مثال: سارة حسن"
+    product_name: "مثال: مثقاب كهربائي"
+    product_name_ar: "مثال: مثقاب كهربائي"
+    select_customer: "اختر عميلاً"
+    select_product: "اختر منتجاً"
+    select_category: "اختر التصنيف"
+    select_unit: "اختر الوحدة"
+
+  help:
+    products: "ابحث في الدليل، وصفِّ حسب التصنيف، وراجع إعدادات المخزون."
+    orders: "سجّل طلبات الدفع الكامل والائتمان، وتتبع الأرصدة، ونفّذ المخزون."
+    customers: "ملفات العملاء وسجلات الهوية وحدود الائتمان وسجل الطلبات."
+    employees: "حسابات الموظفين والأدوار ونشاط الصندوق. كل موظف يدير كلمة مروره."
+    returns: "اقبل مرتجعات العملاء، وأعد تخزين العناصر المباعة، وسجّل المبالغ المستردة."
+    new_customer: "أنشئ ملف عميل مع بيانات الاتصال ومستند الهوية وإعدادات الائتمان."
+    new_employee: "أنشئ حساب دخول لأمين صندوق أو مدير أو مسؤول."
+    new_order: "أنشئ طلب دفع كامل أو طلب ائتمان مع بنود المنتجات."
+    id_photo: "JPEG أو PNG أو WEBP أو GIF. الحد الأقصى 8 ميغابايت."
+    current_id_photo: "صورة الهوية الحالية"
+    replace_id_photo: "رفع ملف جديد سيستبدل هذا المستند."
+    credit_limit: "الحد الأقصى للائتمان المسموح لهذا العميل."
+    opening_balance: "أي دين سابق يُنقل إلى النظام."
+    role: "أمناء الصندوق ينشئون المبيعات فقط. المديرون يتولون المرتجعات والاسترداد. المسؤولون يديرون الموظفين أيضاً."
+    due_date: "يُستخدم لطلبات الائتمان فقط."
+    initial_payment: "دفعة مقدمة اختيارية لطلبات الائتمان."
+    order_lines: "اختر منتجاً وكمية وسعر بيع لكل سطر."
+    totals: "تُعاد حساب الإجماليات على الخادم عند حفظ الطلب."
+    sku: "يتم إنشاء رموز المنتجات تلقائياً ولا يمكن تغييرها."
+    product_units: "حدّد الوحدات المستخدمة لشراء وبيع هذا المنتج. يجب أن يكون معامل تحويل الوحدة الأساسية 1."
+    product_units_manage: "تُدار الوحدات ومعاملات التحويل وأسعار البيع والباركود من صفحة تفاصيل المنتج أثناء التسجيل."
+    return_quantities: "أدخل الكمية المرتجعة. تُقبل الكميات القابلة للإرجاع فقط."
+    return_not_fulfilled: "هذا الطلب غير محدد كمنفّذ، لذا لن تُعاد العناصر المرتجعة إلى المخزون."
+    refund_calc: "يُحسب الاسترداد من الكميات المرتجعة. يمكن استرداد ما يصل إلى %{amount} إجمالاً."
+    payment_full: "تم دفع هذا الطلب بالكامل عند إنشائه."
+    no_payments: "لا توجد مدفوعات مسجلة بعد."
+    order_created: "أُنشئ في %{date}"
+    invoice_returned: "العناصر المرتجعة والمبالغ المستردة المسجلة على هذه الفاتورة."
+    latest_invoices: "أحدث فواتير العملاء وحالة الدفع."
+    order_history: "الفواتير والمراجع وحالة الدفع لهذا العميل."
+    no_low_stock: "لا توجد أرصدة منخفضة مسجلة."
+
+  stats:
+    total_products: "إجمالي المنتجات"
+    catalogue_items: "عناصر الدليل"
+    active: "نشط"
+    available_for_sale: "متاح للبيع"
+    tracked_inventory: "مخزون متتبع"
+    stock_controlled: "منتجات يتحكم بها المخزون"
+    filtered_results: "النتائج المصفاة"
+    matching_filters: "مطابقة الفلاتر الحالية"
+    total_orders: "إجمالي الطلبات"
+    all_time: "كل الفترات"
+    sales_value: "قيمة المبيعات"
+    excluding_cancelled: "باستثناء الملغاة / %{amount} مستردة"
+    credit_outstanding: "الائتمان المستحق"
+    unpaid_credit: "أرصدة ائتمان غير مدفوعة"
+    unpaid_partial: "غير مدفوع / جزئي"
+    needing_attention: "طلبات تحتاج إلى متابعة"
+    total_customers: "إجمالي العملاء"
+    registered_profiles: "ملفات مسجلة"
+    available_orders: "متاح للطلبات الجديدة"
+    with_balance: "عملاء لديهم رصيد"
+    open_credit: "حسابات ائتمان مفتوحة"
+    outstanding_credit: "الائتمان المستحق"
+    unpaid_balances: "أرصدة عملاء غير مدفوعة"
+    total_employees: "إجمالي الموظفين"
+    all_accounts: "كل الحسابات"
+    can_sign_in: "يمكنه تسجيل الدخول"
+    managers_admins: "المديرون والمسؤولون"
+    admin_manager_split: "%{admins} مسؤول / %{managers} مدير"
+    cashiers: "أمناء الصندوق"
+    sales_only: "حسابات مبيعات فقط"
+    returns: "المرتجعات"
+    accepted_returns: "مرتجعات مقبولة"
+    refunded: "المسترد"
+    items_returned: "العناصر المرتجعة"
+    total_units: "إجمالي الوحدات"
+    refunded_month: "المسترد هذا الشهر"
+    orders: "الطلبات"
+    all_recorded_orders: "كل الطلبات المسجلة"
+    total_purchases: "إجمالي المشتريات"
+    excluding_cancelled_orders: "باستثناء الطلبات الملغاة"
+    outstanding_balance: "الرصيد المستحق"
+    credit_opening: "الائتمان + الرصيد الافتتاحي"
+    available_credit: "الائتمان المتاح"
+    limit: "الحد %{amount}"
+    sales_recorded: "المبيعات المسجلة"
+    orders_count: "%{count} طلبات"
+    returns_handled: "المرتجعات المعالجة"
+    refunded_count: "%{amount} مسترد"
+    last_sign_in: "آخر تسجيل دخول"
+    total_sign_ins: "%{count} تسجيل دخول"
+    phone: "الهاتف"
+    contact_number: "رقم الاتصال"
+    category: "التصنيف"
+    catalogue_grouping: "تجميع الدليل"
+    tax_rate: "معدل الضريبة"
+    no_tax: "بدون ضريبة"
+    not_configured: "غير مُعد"
+    stock_on_hand: "المخزون المتاح"
+    across_warehouses: "عبر %{count} مستودعات"
+    created: "تاريخ الإنشاء"
+    product_record: "سجل المنتج"
+    sales_on_file: "المبيعات المسجلة"
+    orders_recorded: "%{count} طلبات مسجلة"
+    open_invoices: "%{count} فواتير مفتوحة"
+
+  status:
+    active: "نشط"
+    inactive: "غير نشط"
+    tracked: "متتبع"
+    not_tracked: "غير متتبع"
+    full: "كامل"
+    full_payment: "دفع كامل"
+    credit: "ائتمان"
+    credit_account: "حساب ائتمان"
+    "yes": "نعم"
+    "no": "لا"
+    clear: "مسدد"
+    never: "أبداً"
+    base_unit: "الوحدة الأساسية"
+    primary: "أساسي"
+    secondary: "ثانوي"
+
+  order_statuses:
+    draft: "مسودة"
+    confirmed: "مؤكد"
+    fulfilled: "منفّذ"
+    cancelled: "ملغى"
+
+  payment_statuses:
+    unpaid: "غير مدفوع"
+    partial: "جزئي"
+    paid: "مدفوع"
+
+  payment_methods:
+    cash: "نقداً"
+    bank_transfer: "تحويل بنكي"
+    card: "بطاقة"
+    cheque: "شيك"
+
+  refund_methods:
+    cash: "نقداً"
+    card: "بطاقة"
+    bank_transfer: "تحويل بنكي"
+    store_credit: "رصيد متجر"
+
+  roles:
+    admin: "مسؤول"
+    manager: "مدير"
+    cashier: "أمين صندوق"
+
+  id_types:
+    national_id: "الهوية الوطنية"
+    passport: "جواز السفر"
+    driver_license: "رخصة القيادة"
+    residence_card: "بطاقة الإقامة"
+    other: "أخرى"
+
+  empty:
+    no_orders: "لا توجد طلبات بعد"
+    no_orders_hint: "أنشئ أول طلب لرؤية نشاط المبيعات هنا."
+    no_orders_found: "لم يتم العثور على طلبات"
+    no_orders_found_hint: "جرّب تغيير الفلاتر أو أنشئ طلباً جديداً."
+    no_orders_first: "أنشئ أول طلب لبدء تسجيل المبيعات والائتمان."
+    no_orders_customer: "أنشئ أول طلب لهذا العميل لبدء تتبع المشتريات والائتمان."
+    no_products: "لم يتم العثور على منتجات"
+    no_products_filter: "جرّب تغيير الفلاتر أو سجّل منتجاً جديداً."
+    no_products_first: "سجّل أول منتج لبدء إدارة المخزون."
+    no_customers: "لم يتم العثور على عملاء"
+    no_customers_filter: "جرّب تغيير الفلاتر أو أضف ملف عميل جديد."
+    no_customers_first: "أضف أول عميل لبدء تسجيل الطلبات والأرصدة الائتمانية."
+    no_employees: "لم يتم العثور على موظفين"
+    no_employees_hint: "جرّب تغيير الفلاتر أو أضف حساب موظف جديد."
+    no_returns: "لم يتم العثور على مرتجعات"
+    no_returns_hint: "افتح طلباً منفّذاً واستخدم زر «مرتجع / استرداد» لقبول مرتجع."
+    no_id_photo: "لا توجد صورة هوية"
+    no_id_photo_hint: "ارفع صورة هوية من صفحة تعديل العميل."
+    no_sales: "لا توجد مبيعات مسجلة لهذا الموظف بعد."
+    no_returns_employee: "لا توجد مرتجعات معالجة لهذا الموظف بعد."
+    no_product_units: "لا توجد وحدات منتج"
+    no_product_units_hint: "تُعد الوحدات ومعاملات التحويل وأسعار البيع والباركود أثناء التسجيل."
+    no_prices: "لا توجد أسعار مسجلة."
+    no_barcodes: "لا توجد باركودات مسجلة."
+    no_inventory: "لا توجد أرصدة مخزون مسجلة لهذا المنتج."
+
+  pagination:
+    showing: "عرض %{from}–%{to} من %{total}"
+    previous: "الصفحة السابقة"
+    next: "الصفحة التالية"
+
+  auth:
+    sign_in_hint: "استخدم حساب الموظف لفتح الصندوق."
+    reset_hint: "أدخل بريد تسجيل الدخول وسنرسل رابط إعادة التعيين."
+    choose_password_hint: "عيّن كلمة مرور جديدة لحساب الموظف."
+    roles_hint: "أمين صندوق / مدير / مسؤول"
+    accounts_admin: "تُنشأ الحسابات بواسطة مسؤول المتجر. تواصل مع مديرك إذا لم تتمكن من تسجيل الدخول."
+
+  errors:
+    form: "يرجى إصلاح %{count} مشكلة قبل المتابعة:"
+    prevented: "منع %{count} خطأ حفظ هذا:"
+
+  flash:
+    order_created: "تم إنشاء الطلب %{number} بنجاح."
+    order_updated: "تم تحديث الطلب بنجاح."
+    order_deleted: "تم حذف الطلب."
+    order_fulfilled: "تم تنفيذ الطلب وتحديث المخزون."
+    fulfilled_cannot_cancel: "لا يمكن إلغاء الطلبات المنفذة."
+    order_cancelled: "تم إلغاء الطلب."
+    initial_payment_failed: "تم حفظ الطلب، لكن لم تُسجل الدفعة الأولية: %{errors}"
+    customer_created: "تم إنشاء العميل %{number} بنجاح."
+    customer_updated: "تم تحديث بيانات العميل."
+    customer_deleted: "تم حذف العميل."
+    customer_has_orders: "هذا العميل لديه طلبات ولا يمكن حذفه."
+    return_accepted: "تم قبول المرتجع %{number} وتسجيل الاسترداد."
+    cancelled_cannot_return: "لا يمكن إرجاع الطلبات الملغاة."
+    employee_created: "تم إنشاء حساب الموظف %{name}."
+    employee_updated: "تم تحديث حساب الموظف."
+    cannot_delete_self: "لا يمكنك حذف حسابك الخاص."
+    employee_deactivated: "%{name} لديه سجل مبيعات، لذا تم تعطيل الحساب بدلاً من حذفه."
+    employee_deleted: "تم حذف حساب الموظف."
+    product_updated: "تم تحديث المنتج بنجاح."
+    product_deleted: "تم حذف المنتج بنجاح."
+    product_registered: "تم تسجيل المنتج بنجاح. الرمز: %{sku}"
+    payment_recorded: "تم تسجيل دفعة بقيمة %{amount}."
+    payment_removed: "تمت إزالة الدفعة."
+    manager_only: "يمكن لمدير أو مسؤول فقط تنفيذ هذا الإجراء."
+    admin_only: "يمكن لمسؤول فقط إدارة حسابات الموظفين."
+
+  page_titles:
+    dashboard: "لوحة التحكم"
+    products: "المنتجات"
+    product_registration: "تسجيل منتج جديد"
+    product_edit: "تعديل المنتج"
+    customers: "العملاء"
+    customer_new: "عميل جديد"
+    customer_edit: "تعديل العميل"
+    orders: "الطلبات"
+    order_new: "طلب جديد"
+    order_edit: "تعديل الطلب"
+    order_show: "الطلب %{number}"
+    returns: "المرتجعات والمبالغ المستردة"
+    return_new: "مرتجع للطلب %{number}"
+    return_show: "المرتجع %{number}"
+    employees: "الموظفون"
+    employee_new: "موظف جديد"
+    employee_edit: "تعديل %{name}"
+    invoice: "فاتورة %{number}"
+    invoice_summary: "ملخص الفاتورة %{number}"
+    sign_in: "تسجيل الدخول"
+    reset_password: "إعادة تعيين كلمة المرور"
+    choose_new_password: "اختيار كلمة مرور جديدة"
+
+  headings:
+    counter_open: "المتجر مفتوح."
+    recent_orders: "أحدث الطلبات"
+    quick_actions: "إجراءات سريعة"
+    low_stock: "مخزون منخفض"
+    employees: "الموظفون"
+    employee_directory: "دليل الموظفين"
+    new_employee: "موظف جديد"
+    edit_employee: "تعديل موظف"
+    employee_details: "بيانات الموظف"
+    password: "كلمة المرور"
+    change_password: "تغيير كلمة المرور"
+    recent_sales: "أحدث المبيعات"
+    recent_returns: "أحدث المرتجعات"
+    return_register: "سجل المرتجعات"
+    accept_return: "قبول مرتجع"
+    choose_items_to_return: "اختيار العناصر المرتجعة"
+    refund_details: "تفاصيل الاسترداد"
+    returned_items: "العناصر المرتجعة"
+    original_order: "الطلب الأصلي"
+    customer: "العميل"
+    processed_by: "تمت المعالجة بواسطة"
+    customers: "العملاء"
+    customer_directory: "دليل العملاء"
+    add_customer: "إضافة عميل"
+    edit_customer: "تعديل العميل"
+    personal_information: "المعلومات الشخصية"
+    contact_information: "معلومات الاتصال"
+    identification_documents: "الهوية والمستندات"
+    credit_opening_balance: "الائتمان والرصيد الافتتاحي"
+    customer_details: "بيانات العميل"
+    id_document: "مستند الهوية"
+    order_history: "سجل الطلبات"
+    products_inventory: "المنتجات والمخزون"
+    product_catalogue: "دليل المنتجات"
+    edit_product: "تعديل المنتج"
+    basic_information: "المعلومات الأساسية"
+    product_names_descriptions: "أسماء المنتجات وأوصافها"
+    units_prices_barcodes: "الوحدات والأسعار والباركود"
+    prices: "الأسعار"
+    barcodes: "الباركود"
+    inventory_balances: "أرصدة المخزون"
+    orders_sales: "الطلبات والمبيعات"
+    order_register: "سجل الطلبات"
+    order_information: "بيانات الطلب"
+    products: "المنتجات"
+    payment_settings: "إعدادات الدفع"
+    order_totals: "إجماليات الطلب"
+    new_order: "طلب جديد"
+    edit_order: "تعديل الطلب"
+    invoice: "الفاتورة"
+    invoice_summary: "ملخص الفاتورة"
+    payments: "المدفوعات"
+    record_payment: "تسجيل دفعة"
+    returns_refunds: "المرتجعات والمبالغ المستردة"
+    order_summary: "ملخص الطلب"
+    billed_to: "الفاتورة إلى"
+    invoice_details: "تفاصيل الفاتورة"
+    sign_in: "تسجيل الدخول"
+    reset_password: "إعادة تعيين كلمة المرور"
+    choose_new_password: "اختيار كلمة مرور جديدة"
 
   product_registration:
     title: "تسجيل منتج جديد"
+    subtitle: "أدخل أسماء المنتج ووحداته وأسعاره وباركوده."
     basic_information: "المعلومات الأساسية"
+    product_names: "أسماء المنتجات"
+    product_units: "وحدات المنتج"
     units: "الوحدات والتعبئة"
     pricing: "الأسعار"
     barcodes: "الباركود"
@@ -41,54 +652,144 @@ ar:
     next: "التالي"
     previous: "السابق"
     cancel: "إلغاء"
+    registration_failed: "فشل تسجيل المنتج:"
+    product_category: "تصنيف المنتج"
+    tax_rate: "الضريبة"
+    track_inventory: "تتبع المخزون"
+    internal_notes: "ملاحظات داخلية"
+    english_description: "الوصف بالإنجليزية"
+    arabic_description: "الوصف بالعربية"
+    unit: "الوحدة"
+    conversion_factor: "معامل التحويل"
+    base_unit: "الوحدة الأساسية"
+    prices: "الأسعار"
+    purchase_price: "سعر الشراء"
+    selling_price: "سعر البيع"
+    additional_unit: "وحدة إضافية"
+    unit_number: "الوحدة %{number}"
 
+  counter:
+    front_counter: "الصندوق الأمامي"
+    copy: "المنتجات والعملاء والائتمان والمخزون لهذا اليوم في دفتر واحد."
+    active_catalogue: "دليل نشط"
+    profiles_on_file: "ملفات مسجلة"
+    create_order: "إنشاء طلب جديد"
+    add_customer: "إضافة عميل"
+    register_product: "تسجيل منتج"
+    view_all_orders: "عرض كل الطلبات"
 
+  totals:
+    subtotal: "المجموع الفرعي"
+    discount: "الخصم"
+    tax: "الضريبة"
+    total: "الإجمالي"
+    refunds: "المبالغ المستردة"
+    net_total: "الإجمالي الصافي"
+    paid: "المدفوع"
+    balance_due: "الرصيد المستحق"
+    invoice_total: "إجمالي الفاتورة"
+    refund_total: "إجمالي الاسترداد"
+    items: "العناصر"
 
+  labels:
+    order_number: "رقم الطلب"
+    reference: "المرجع"
+    notes: "ملاحظات"
+    served_by: "تمت الخدمة بواسطة"
+    status: "الحالة"
+    payment: "الدفع"
+    currency: "العملة"
+    items: "العناصر"
+    refunded: "المسترد"
+    fulfilled: "منفّذ"
+    payment_type: "نوع الدفع"
+    paid: "المدفوع"
+    balance_due: "الرصيد المستحق"
+    credit_due_date: "تاريخ استحقاق الائتمان"
+    order_date: "تاريخ الطلب"
+    order_total: "إجمالي الطلب"
+    refunded_so_far: "المسترد حتى الآن"
+    return_number: "رقم المرتجع"
+    reason: "السبب"
+    refund_method: "طريقة الاسترداد"
+    customer_since: "عميل منذ"
+    internal_notes: "ملاحظات داخلية"
+    current_id_photo: "صورة الهوية الحالية"
+    conversion_factor: "معامل التحويل"
+    sellable: "قابل للبيع"
+    purchasable: "قابل للشراء"
+    base_unit: "الوحدة الأساسية"
+    uncategorized: "غير مصنف"
+    unnamed_product: "منتج بلا اسم"
+    payment_status: "حالة الدفع"
+    date_colon: "التاريخ:"
+    reference_colon: "المرجع:"
+    served_by_colon: "تمت الخدمة بواسطة:"
+    payment_status_colon: "حالة الدفع:"
+    notes_colon: "ملاحظات:"
+    return_order_line: "المرتجع %{return_number} / الطلب %{order_number}"
+    no_phone: "بدون هاتف"
+    units: "وحدات"
 
+  price_types:
+    purchase: "شراء"
+    selling: "بيع"
 
+  invoice:
+    thank_you: "شكراً لتسوقك من %{brand}."
+    printed: "طُبعت في %{date}"
 
+  language_names:
+    arabic: "العربية"
+    english: "الإنجليزية"
+    kurdish: "الكردية (السورانية)"
+    persian: "الفارسية"
 
+  confirm:
+    delete_product: "حذف هذا المنتج؟"
+    delete_product_permanent: "هل أنت متأكد من حذف هذا المنتج؟"
+    delete_customer: "حذف هذا العميل؟ لا يمكن التراجع عن هذا الإجراء."
+    delete_employee: "حذف أو تعطيل حساب هذا الموظف؟"
+    fulfill_order: "تنفيذ هذا الطلب وخصم المخزون من المستودع الرئيسي؟"
+    cancel_order: "إلغاء هذا الطلب؟"
+    remove_payment: "إزالة هذه الدفعة؟"
+    delete_order: "حذف هذا الطلب نهائياً؟"
 
+  filters:
+    all: "الكل"
+    all_statuses: "كل الحالات"
+    all_payments: "كل المدفوعات"
+    all_accounts: "كل الحسابات"
+    all_roles: "كل الأدوار"
+    all_categories: "كل التصنيفات"
+    tracked: "متتبع"
+    untracked: "غير متتبع"
+    outstanding: "مستحق"
+    clear: "مسدد"
+    paid: "مدفوع؟"
+    active: "نشط"
+    inactive: "غير نشط"
+    full_payment: "دفع كامل"
+    credit: "ائتمان"
 
+  counts:
+    products: "تم العثور على %{count} منتج"
+    orders: "تم العثور على %{count} طلب"
+    customers: "تم العثور على %{count} عميل"
+    employees: "تم العثور على %{count} موظف"
+    returns: "تم العثور على %{count} مرتجع"
+    units_returned: "%{count} وحدة مرتجعة"
+    unpaid_orders: "%{count} غير مدفوع أو جزئي"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  service_errors:
+    order_already_fulfilled: "تم تنفيذ الطلب مسبقاً."
+    order_cancelled_fulfill: "لا يمكن تنفيذ الطلبات الملغاة."
+    order_no_products: "أضف منتجاً واحداً على الأقل قبل تنفيذ الطلب."
+    no_active_warehouse: "أنشئ مستودعاً نشطاً قبل تنفيذ الطلبات."
+    not_enough_stock: "المخزون غير كافٍ للمنتج %{product}. المتاح: %{available}، المطلوب: %{required}."
+    return_no_items: "اختر عنصراً واحداً على الأقل للإرجاع."
+    refund_exceeds_balance: "لا يمكن أن يتجاوز الاسترداد الرصيد القابل للاسترداد المتبقي."
+    no_active_warehouse_restock: "أنشئ مستودعاً نشطاً قبل إعادة تخزين العناصر المرتجعة."
+    product_unit_required: "مطلوب وحدة منتج واحدة على الأقل"
+    duplicate_unit: "لا يمكن أن تتكرر الوحدة نفسها في المنتج"
+    exactly_one_base_unit: "مطلوب وحدة أساسية واحدة بالضبط"

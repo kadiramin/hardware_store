@@ -1,12 +1,12 @@
-<% content_for :title, "Edit Customer" %>
+<% content_for :title, t("page_titles.customer_edit") %>
 
 <div class="page-heading">
   <div>
-    <h1>Edit Customer</h1>
+    <h1><%= t("headings.edit_customer") %></h1>
     <p><%= @customer.full_name %> / <%= @customer.customer_number %></p>
   </div>
 
-  <%= link_to "← Back to Customer", customer_path(@customer), class: "btn-secondary" %>
+  <%= link_to t("common.back_to_customer"), customer_path(@customer), class: "btn-secondary" %>
 </div>
 
 <%= render "form", customer: @customer %>

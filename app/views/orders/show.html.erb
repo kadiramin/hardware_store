@@ -1,11 +1,11 @@
-<% content_for :title, "Order #{@order.order_number}" %>
+<% content_for :title, t("page_titles.order_show", number: @order.order_number) %>
 
 <div class="page-heading no-print">
   <div>
     <div class="flex flex-wrap items-center gap-2">
       <h1><%= @order.order_number %></h1>
-      <span class="badge <%= @order.status_badge_class %>"><%= @order.status.capitalize %></span>
-      <span class="badge <%= @order.payment_badge_class %>"><%= @order.payment_status.capitalize %></span>
+      <span class="badge <%= @order.status_badge_class %>"><%= @order.status_label %></span>
+      <span class="badge <%= @order.payment_badge_class %>"><%= @order.payment_status_label %></span>
     </div>
     <p>
       <%= l(@order.order_date, format: :long) %>
@@ -15,45 +15,45 @@
   </div>
 
   <div class="heading-actions">
-    <%= link_to "← Orders", orders_path, class: "btn-secondary" %>
-    <%= link_to "Print invoice", invoice_order_path(@order, print: 1),
+    <%= link_to t("common.back_orders"), orders_path, class: "btn-secondary" %>
+    <%= link_to t("common.print_invoice"), invoice_order_path(@order, print: 1),
         class: "btn-secondary",
         target: "_blank",
         rel: "noopener" %>
-    <%= link_to "Invoice summary", invoice_order_path(@order, summary: 1, print: 1),
+    <%= link_to t("common.invoice_summary"), invoice_order_path(@order, summary: 1, print: 1),
         class: "btn-secondary",
         target: "_blank",
         rel: "noopener" %>
 
     <% if current_user.manager_or_admin? %>
-      <%= link_to "Edit", edit_order_path(@order), class: "btn-secondary" %>
+      <%= link_to t("common.edit"), edit_order_path(@order), class: "btn-secondary" %>
     <% end %>
 
     <% if current_user.manager_or_admin? && !@order.cancelled? && @order.order_items.any?(&:returnable?) %>
-      <%= link_to "Return / refund", new_order_return_path(@order), class: "btn-secondary" %>
+      <%= link_to t("common.return_refund"), new_order_return_path(@order), class: "btn-secondary" %>
     <% end %>
 
     <% if @order.can_fulfill? %>
-      <%= button_to "Fulfill & deduct stock",
+      <%= button_to t("common.fulfill_stock"),
           fulfill_order_path(@order),
           method: :patch,
           class: "btn-primary",
-          form: { data: { turbo_confirm: "Fulfill this order and deduct stock from the main warehouse?" } } %>
+          form: { data: { turbo_confirm: t("confirm.fulfill_order") } } %>
     <% end %>
 
     <% if current_user.manager_or_admin? && !@order.cancelled? && !@order.fulfilled? %>
-      <%= button_to "Cancel order",
+      <%= button_to t("common.cancel_order"),
           cancel_order_path(@order),
           method: :patch,
           class: "btn-secondary",
-          form: { data: { turbo_confirm: "Cancel this order?" } } %>
+          form: { data: { turbo_confirm: t("confirm.cancel_order") } } %>
     <% end %>
   </div>
 </div>
 
 <div class="print-only mb-6">
   <h1><%= t("app_name") %></h1>
-  <p>Order <%= @order.order_number %> / <%= l(@order.order_date, format: :long) %></p>
+  <p><%= t("table.order") %> <%= @order.order_number %> / <%= l(@order.order_date, format: :long) %></p>
 </div>
 
 <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
@@ -61,16 +61,16 @@
     <section class="form-section">
       <div class="mb-5 flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
         <div>
-          <h2 class="mb-0 border-0 pb-0">Invoice</h2>
+          <h2 class="mb-0 border-0 pb-0"><%= t("headings.invoice") %></h2>
           <p class="help-text mt-1">
-            Created <%= l(@order.created_at, format: :long) %>
+            <%= t("help.order_created", date: l(@order.created_at, format: :long)) %>
           </p>
         </div>
 
         <div class="text-end">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Order number</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><%= t("labels.order_number") %></p>
           <p class="text-base font-bold text-slate-900"><%= @order.order_number %></p>
-          <p class="text-xs text-slate-500">Reference: <%= @order.reference_number %></p>
+          <p class="text-xs text-slate-500"><%= t("labels.reference_colon") %> <%= @order.reference_number %></p>
         </div>
       </div>
 
@@ -78,10 +78,10 @@
         <table>
           <thead>
             <tr>
-              <th>Product</th>
-              <th>Qty</th>
-              <th>Unit price</th>
-              <th>Line total</th>
+              <th><%= t("table.product") %></th>
+              <th><%= t("table.qty") %></th>
+              <th><%= t("table.unit_price") %></th>
+              <th><%= t("table.line_total") %></th>
             </tr>
           </thead>
 
@@ -98,7 +98,7 @@
                     <% end %>
                   </p>
                 </td>
-                <td><%= item.quantity.to_f %></td>
+                <td><%= localize_digits(item.quantity.to_f) %></td>
                 <td><%= money(item.unit_price, @order.currency) %></td>
                 <td class="font-semibold"><%= money(item.line_total, @order.currency) %></td>
               </tr>
@@ -109,36 +109,36 @@
 
       <div class="mt-5 ms-auto w-full max-w-sm">
         <div class="order-total-line">
-          <span class="text-slate-500">Subtotal</span>
+          <span class="text-slate-500"><%= t("totals.subtotal") %></span>
           <span class="font-semibold"><%= money(@order.subtotal, @order.currency) %></span>
         </div>
 
         <% if @order.discount_amount.positive? %>
           <div class="order-total-line">
-            <span class="text-slate-500">Discount</span>
+            <span class="text-slate-500"><%= t("totals.discount") %></span>
             <span class="font-semibold text-rose-600">−<%= money(@order.discount_amount, @order.currency) %></span>
           </div>
         <% end %>
 
         <% if @order.tax_amount.positive? %>
           <div class="order-total-line">
-            <span class="text-slate-500">Tax</span>
+            <span class="text-slate-500"><%= t("totals.tax") %></span>
             <span class="font-semibold"><%= money(@order.tax_amount, @order.currency) %></span>
           </div>
         <% end %>
 
         <div class="order-total-line grand">
-          <span>Total</span>
+          <span><%= t("totals.total") %></span>
           <span><%= money(@order.total, @order.currency) %></span>
         </div>
 
         <% if @order.refunded_amount.positive? %>
           <div class="order-total-line">
-            <span class="text-slate-500">Refunds</span>
+            <span class="text-slate-500"><%= t("totals.refunds") %></span>
             <span class="font-semibold text-rose-600">−<%= money(@order.refunded_amount, @order.currency) %></span>
           </div>
           <div class="order-total-line">
-            <span class="text-slate-500">Net total</span>
+            <span class="text-slate-500"><%= t("totals.net_total") %></span>
             <span class="font-semibold text-emerald-700"><%= money(@order.net_total, @order.currency) %></span>
           </div>
         <% end %>
@@ -146,30 +146,30 @@
 
       <% if @order.notes.present? %>
         <div class="mt-5 rounded-[2px] border border-slate-200 bg-slate-50/70 p-4">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Notes</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><%= t("labels.notes") %></p>
           <p class="mt-1 text-sm text-slate-700"><%= @order.notes %></p>
         </div>
       <% end %>
     </section>
 
     <section class="form-section no-print" id="record-payment">
-      <h2>Payments</h2>
+      <h2><%= t("headings.payments") %></h2>
 
       <div class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div class="rounded-[2px] border border-slate-200 bg-slate-50/70 p-4">
-          <p class="stat-label">Payment type</p>
+          <p class="stat-label"><%= t("labels.payment_type") %></p>
           <p class="mt-1 font-semibold text-slate-900">
-            <%= @order.full_payment? ? "Full payment" : "Credit account" %>
+            <%= @order.full_payment? ? t("status.full_payment") : t("status.credit_account") %>
           </p>
         </div>
 
         <div class="rounded-[2px] border border-slate-200 bg-slate-50/70 p-4">
-          <p class="stat-label">Paid</p>
+          <p class="stat-label"><%= t("labels.paid") %></p>
           <p class="mt-1 font-semibold text-emerald-700"><%= money(@order.amount_paid, @order.currency) %></p>
         </div>
 
         <div class="rounded-[2px] border border-slate-200 bg-slate-50/70 p-4">
-          <p class="stat-label">Balance due</p>
+          <p class="stat-label"><%= t("labels.balance_due") %></p>
           <p class="mt-1 font-semibold <%= @order.balance_due.positive? ? 'text-amber-700' : 'text-emerald-700' %>">
             <%= money(@order.balance_due, @order.currency) %>
           </p>
@@ -178,7 +178,7 @@
 
       <% if @order.due_date.present? %>
         <p class="help-text mb-4">
-          Credit due date: <strong><%= l(@order.due_date, format: :long) %></strong>
+          <%= t("labels.credit_due_date") %>: <strong><%= l(@order.due_date, format: :long) %></strong>
         </p>
       <% end %>
 
@@ -187,10 +187,10 @@
           <table>
             <thead>
               <tr>
-                <th>Date</th>
-                <th>Method</th>
-                <th>Reference</th>
-                <th>Amount</th>
+                <th><%= t("table.date") %></th>
+                <th><%= t("table.method") %></th>
+                <th><%= t("table.reference") %></th>
+                <th><%= t("table.amount") %></th>
                 <th></th>
               </tr>
             </thead>
@@ -204,11 +204,11 @@
                   <td class="font-semibold"><%= money(payment.amount, @order.currency) %></td>
                   <td>
                     <% if current_user.manager_or_admin? %>
-                      <%= button_to "Remove",
+                      <%= button_to t("common.remove"),
                           order_payment_path(@order, payment),
                           method: :delete,
                           class: "btn-remove",
-                          form: { data: { turbo_confirm: "Remove this payment?" } } %>
+                          form: { data: { turbo_confirm: t("confirm.remove_payment") } } %>
                     <% else %>
                       <span class="text-slate-400">—</span>
                     <% end %>
@@ -220,20 +220,20 @@
         </div>
       <% elsif @order.full_payment? %>
         <p class="mb-5 rounded-[2px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          This order was paid in full when it was created.
+          <%= t("help.payment_full") %>
         </p>
       <% else %>
-        <p class="mb-5 text-sm text-slate-500">No payments recorded yet.</p>
+        <p class="mb-5 text-sm text-slate-500"><%= t("help.no_payments") %></p>
       <% end %>
 
       <% if @order.credit? && @order.balance_due.positive? && !@order.cancelled? %>
         <div class="rounded-[2px] border border-slate-200 bg-slate-50/60 p-4">
-          <h3 class="mb-3 text-base">Record a payment</h3>
+          <h3 class="mb-3 text-base"><%= t("headings.record_payment") %></h3>
 
           <%= form_with model: [@order, @payment], local: true do |form| %>
             <div class="form-grid three">
               <div class="field">
-                <%= form.label :amount, "Amount" %>
+                <%= form.label :amount, t("fields.amount") %>
                 <%= form.number_field :amount,
                     value: @order.balance_due,
                     min: 0.01,
@@ -243,32 +243,32 @@
               </div>
 
               <div class="field">
-                <%= form.label :payment_method, "Method" %>
+                <%= form.label :payment_method, t("fields.method") %>
                 <%= form.select :payment_method,
                     order_payment_method_options,
                     {}, {} %>
               </div>
 
               <div class="field">
-                <%= form.label :paid_on, "Paid on" %>
+                <%= form.label :paid_on, t("fields.paid_on") %>
                 <%= form.date_field :paid_on, value: Date.current, required: true %>
               </div>
             </div>
 
             <div class="form-grid">
               <div class="field">
-                <%= form.label :reference, "Reference" %>
-                <%= form.text_field :reference, placeholder: "Receipt / transfer reference" %>
+                <%= form.label :reference, t("fields.reference") %>
+                <%= form.text_field :reference, placeholder: t("placeholders.payment_reference") %>
               </div>
 
               <div class="field">
-                <%= form.label :notes, "Notes" %>
-                <%= form.text_field :notes, placeholder: "Optional note" %>
+                <%= form.label :notes, t("fields.notes") %>
+                <%= form.text_field :notes, placeholder: t("placeholders.payment_notes") %>
               </div>
             </div>
 
             <div class="form-actions mb-0">
-              <%= form.submit "Record payment", class: "btn-primary" %>
+              <%= form.submit t("common.record_payment"), class: "btn-primary" %>
             </div>
           <% end %>
         </div>
@@ -279,12 +279,12 @@
       <section class="form-section no-print">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="mb-0 border-0 pb-0">Returns &amp; refunds</h2>
-            <p class="help-text mt-1">Returned items and refunds recorded against this invoice.</p>
+            <h2 class="mb-0 border-0 pb-0"><%= t("headings.returns_refunds") %></h2>
+            <p class="help-text mt-1"><%= t("help.invoice_returned") %></p>
           </div>
 
           <% if current_user.manager_or_admin? && !@order.cancelled? && @order.order_items.any?(&:returnable?) %>
-            <%= link_to "+ Accept return", new_order_return_path(@order), class: "btn-secondary btn-sm" %>
+            <%= link_to t("common.accept_return_short"), new_order_return_path(@order), class: "btn-secondary btn-sm" %>
           <% end %>
         </div>
 
@@ -292,11 +292,11 @@
           <table>
             <thead>
               <tr>
-                <th>Return</th>
-                <th>Date</th>
-                <th>Processed by</th>
-                <th>Method</th>
-                <th>Amount</th>
+                <th><%= t("table.return") %></th>
+                <th><%= t("table.date") %></th>
+                <th><%= t("table.processed_by") %></th>
+                <th><%= t("table.method") %></th>
+                <th><%= t("table.amount") %></th>
               </tr>
             </thead>
             <tbody>
@@ -323,7 +323,7 @@
 
   <div class="space-y-6">
     <section class="form-section">
-      <h2>Customer</h2>
+      <h2><%= t("headings.customer") %></h2>
 
       <div class="flex items-center gap-3">
         <span class="flex size-12 shrink-0 items-center justify-center rounded-[2px] bg-indigo-50 text-sm font-bold text-indigo-700">
@@ -337,19 +337,19 @@
 
       <dl class="mt-5 space-y-3 text-sm">
         <div>
-          <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Phone</dt>
+          <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><%= t("fields.phone") %></dt>
           <dd class="mt-0.5 font-medium text-slate-800"><%= @order.customer.phone %></dd>
         </div>
 
         <% if @order.customer.email.present? %>
           <div>
-            <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Email</dt>
+            <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><%= t("fields.email") %></dt>
             <dd class="mt-0.5 font-medium text-slate-800"><%= @order.customer.email %></dd>
           </div>
         <% end %>
 
         <div>
-          <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Address</dt>
+          <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-500"><%= t("fields.address") %></dt>
           <dd class="mt-0.5 font-medium text-slate-800">
             <%= @order.customer.address.presence || @order.customer.address_summary.presence || "—" %>
           </dd>
@@ -357,49 +357,49 @@
       </dl>
 
       <div class="mt-5 flex flex-wrap gap-2">
-        <%= link_to "Customer profile", customer_path(@order.customer), class: "btn-secondary btn-sm" %>
-        <%= link_to "+ New order", new_order_path(customer_id: @order.customer.id), class: "btn-secondary btn-sm" %>
+        <%= link_to t("common.customer_link"), customer_path(@order.customer), class: "btn-secondary btn-sm" %>
+        <%= link_to t("common.new_order_short"), new_order_path(customer_id: @order.customer.id), class: "btn-secondary btn-sm" %>
       </div>
     </section>
 
     <section class="form-section">
-      <h2>Order summary</h2>
+      <h2><%= t("headings.order_summary") %></h2>
 
       <dl class="space-y-3 text-sm">
         <div class="flex items-center justify-between gap-3">
-          <dt class="text-slate-500">Status</dt>
-          <dd><span class="badge <%= @order.status_badge_class %>"><%= @order.status.capitalize %></span></dd>
+          <dt class="text-slate-500"><%= t("labels.status") %></dt>
+          <dd><span class="badge <%= @order.status_badge_class %>"><%= @order.status_label %></span></dd>
         </div>
 
         <div class="flex items-center justify-between gap-3">
-          <dt class="text-slate-500">Payment</dt>
-          <dd><span class="badge <%= @order.payment_badge_class %>"><%= @order.payment_status.capitalize %></span></dd>
+          <dt class="text-slate-500"><%= t("labels.payment") %></dt>
+          <dd><span class="badge <%= @order.payment_badge_class %>"><%= @order.payment_status_label %></span></dd>
         </div>
 
         <div class="flex items-center justify-between gap-3">
-          <dt class="text-slate-500">Currency</dt>
+          <dt class="text-slate-500"><%= t("labels.currency") %></dt>
           <dd class="font-medium text-slate-800"><%= @order.currency.code %></dd>
         </div>
 
         <div class="flex items-center justify-between gap-3">
-          <dt class="text-slate-500">Items</dt>
-          <dd class="font-medium text-slate-800"><%= @order.order_items.size %></dd>
+          <dt class="text-slate-500"><%= t("labels.items") %></dt>
+          <dd class="font-medium text-slate-800"><%= localize_digits(@order.order_items.size) %></dd>
         </div>
 
         <div class="flex items-center justify-between gap-3">
-          <dt class="text-slate-500">Served by</dt>
+          <dt class="text-slate-500"><%= t("labels.served_by") %></dt>
           <dd class="font-medium text-slate-800"><%= @order.user&.full_name || "—" %></dd>
         </div>
 
         <% if @order.refunded_amount.positive? %>
           <div class="flex items-center justify-between gap-3">
-            <dt class="text-slate-500">Refunded</dt>
+            <dt class="text-slate-500"><%= t("labels.refunded") %></dt>
             <dd class="font-medium text-rose-600"><%= money(@order.refunded_amount, @order.currency) %></dd>
           </div>
         <% end %>
 
         <div class="flex items-center justify-between gap-3">
-          <dt class="text-slate-500">Fulfilled</dt>
+          <dt class="text-slate-500"><%= t("labels.fulfilled") %></dt>
           <dd class="font-medium text-slate-800">
             <%= @order.fulfilled_at.present? ? l(@order.fulfilled_at, format: :long) : "—" %>
           </dd>
@@ -408,11 +408,11 @@
 
       <% if current_user.manager_or_admin? %>
         <div class="mt-5 border-t border-slate-100 pt-4">
-          <%= button_to "Delete order",
+          <%= button_to t("common.delete_order"),
               order_path(@order),
               method: :delete,
               class: "btn-danger w-full",
-              form: { data: { turbo_confirm: "Delete this order permanently?" } } %>
+              form: { data: { turbo_confirm: t("confirm.delete_order") } } %>
         </div>
       <% end %>
     </section>

@@ -55,6 +55,10 @@ class Customer < ApplicationRecord
     end
   end
 
+  def id_type_label
+    I18n.t("id_types.#{id_type}", default: ID_TYPES[id_type] || id_type)
+  end
+
   def contact_summary
     [ phone, email ].compact_blank.join(" · ")
   end

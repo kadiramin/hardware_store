@@ -16,7 +16,7 @@
             <%= @user.role_label %>
           </span>
           <span class="badge <%= @user.active? ? 'badge-success' : 'badge-danger' %>">
-            <%= @user.active? ? "Active" : "Inactive" %>
+            <%= @user.active? ? t("status.active") : t("status.inactive") %>
           </span>
         </div>
         <p class="mt-1 text-sm text-slate-500">
@@ -26,16 +26,16 @@
     </div>
 
     <div class="flex flex-wrap items-center gap-2 pb-1">
-      <%= link_to "← Employees", employees_path, class: "btn-secondary" %>
+      <%= link_to t("common.back_employees"), employees_path, class: "btn-secondary" %>
       <% if current_user.admin? %>
-        <%= link_to "Edit", edit_employee_path(@user), class: "btn-secondary" %>
+        <%= link_to t("common.edit"), edit_employee_path(@user), class: "btn-secondary" %>
 
         <% unless @user == current_user %>
-          <%= button_to "Delete account",
+          <%= button_to t("common.delete_account"),
               employee_path(@user),
               method: :delete,
               class: "btn-danger",
-              form: { data: { turbo_confirm: "Delete or deactivate this employee account?" } } %>
+              form: { data: { turbo_confirm: t("confirm.delete_employee") } } %>
         <% end %>
       <% end %>
     </div>
@@ -46,9 +46,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Sales recorded</p>
+        <p class="stat-label"><%= t("stats.sales_recorded") %></p>
         <p class="stat-value text-xl"><%= money(@sales_total, @base_currency || "IQD") %></p>
-        <p class="stat-hint"><%= @user.orders.count %> orders</p>
+        <p class="stat-hint"><%= t("stats.orders_count", count: @user.orders.count) %></p>
       </div>
       <span class="stat-icon emerald">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -61,9 +61,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Returns handled</p>
-        <p class="stat-value"><%= @user.customer_returns.count %></p>
-        <p class="stat-hint"><%= money(@refunds_total, @base_currency || "IQD") %> refunded</p>
+        <p class="stat-label"><%= t("stats.returns_handled") %></p>
+        <p class="stat-value"><%= localize_digits(@user.customer_returns.count) %></p>
+        <p class="stat-hint"><%= t("stats.refunded_count", amount: money(@refunds_total, @base_currency || "IQD")) %></p>
       </div>
       <span class="stat-icon rose">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -76,9 +76,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Last sign in</p>
-        <p class="stat-value text-base"><%= @user.last_sign_in_at ? l(@user.last_sign_in_at, format: :long) : "Never" %></p>
-        <p class="stat-hint"><%= @user.sign_in_count %> total sign-ins</p>
+        <p class="stat-label"><%= t("stats.last_sign_in") %></p>
+        <p class="stat-value text-base"><%= @user.last_sign_in_at ? l(@user.last_sign_in_at, format: :long) : t("status.never") %></p>
+        <p class="stat-hint"><%= t("stats.total_sign_ins", count: @user.sign_in_count) %></p>
       </div>
       <span class="stat-icon sky">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -91,9 +91,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Phone</p>
+        <p class="stat-label"><%= t("stats.phone") %></p>
         <p class="stat-value text-base"><%= @user.phone.presence || "—" %></p>
-        <p class="stat-hint">Contact number</p>
+        <p class="stat-hint"><%= t("stats.contact_number") %></p>
       </div>
       <span class="stat-icon amber">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -107,8 +107,8 @@
 <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
   <section class="form-section">
     <div class="mb-4 flex items-center justify-between gap-3">
-      <h2 class="mb-0 border-0 pb-0">Recent sales</h2>
-      <%= link_to "All orders", orders_path, class: "btn-secondary btn-sm" %>
+      <h2 class="mb-0 border-0 pb-0"><%= t("headings.recent_sales") %></h2>
+      <%= link_to t("common.all_orders"), orders_path, class: "btn-secondary btn-sm" %>
     </div>
 
     <% if @orders.any? %>
@@ -116,10 +116,10 @@
         <table>
           <thead>
             <tr>
-              <th>Order</th>
-              <th>Customer</th>
-              <th>Date</th>
-              <th>Total</th>
+              <th><%= t("table.order") %></th>
+              <th><%= t("table.customer") %></th>
+              <th><%= t("table.date") %></th>
+              <th><%= t("table.total") %></th>
             </tr>
           </thead>
           <tbody>
@@ -135,14 +135,14 @@
         </table>
       </div>
     <% else %>
-      <p class="text-sm text-slate-500">No sales recorded by this employee yet.</p>
+      <p class="text-sm text-slate-500"><%= t("empty.no_sales") %></p>
     <% end %>
   </section>
 
   <section class="form-section">
     <div class="mb-4 flex items-center justify-between gap-3">
-      <h2 class="mb-0 border-0 pb-0">Recent returns</h2>
-      <%= link_to "All returns", returns_path, class: "btn-secondary btn-sm" %>
+      <h2 class="mb-0 border-0 pb-0"><%= t("headings.recent_returns") %></h2>
+      <%= link_to t("common.all_returns"), returns_path, class: "btn-secondary btn-sm" %>
     </div>
 
     <% if @returns.any? %>
@@ -150,10 +150,10 @@
         <table>
           <thead>
             <tr>
-              <th>Return</th>
-              <th>Order</th>
-              <th>Date</th>
-              <th>Refund</th>
+              <th><%= t("table.return") %></th>
+              <th><%= t("table.order") %></th>
+              <th><%= t("table.date") %></th>
+              <th><%= t("table.refund") %></th>
             </tr>
           </thead>
           <tbody>
@@ -169,7 +169,7 @@
         </table>
       </div>
     <% else %>
-      <p class="text-sm text-slate-500">No returns handled by this employee yet.</p>
+      <p class="text-sm text-slate-500"><%= t("empty.no_returns_employee") %></p>
     <% end %>
   </section>
 </div>

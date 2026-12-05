@@ -1,15 +1,15 @@
-<% content_for :title, "Customers" %>
+<% content_for :title, t("page_titles.customers") %>
 
 <div class="page-heading">
   <div>
-    <h1>Customers</h1>
-    <p>Customer profiles, identification records, credit limits and order history.</p>
+    <h1><%= t("headings.customers") %></h1>
+    <p><%= t("help.customers") %></p>
   </div>
 
   <div class="heading-actions">
-    <%= link_to "← Dashboard", root_path, class: "btn-secondary" %>
-    <button type="button" class="btn-secondary no-print" onclick="window.print()">Print list</button>
-    <%= link_to "+ Add Customer", new_customer_path, class: "btn-primary" %>
+    <%= link_to t("common.back_dashboard"), root_path, class: "btn-secondary" %>
+    <button type="button" class="btn-secondary no-print" onclick="window.print()"><%= t("common.print_list") %></button>
+    <%= link_to t("common.new_customer"), new_customer_path, class: "btn-primary" %>
   </div>
 </div>
 
@@ -17,9 +17,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Total customers</p>
+        <p class="stat-label"><%= t("stats.total_customers") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:total]) %></p>
-        <p class="stat-hint">Registered profiles</p>
+        <p class="stat-hint"><%= t("stats.registered_profiles") %></p>
       </div>
       <span class="stat-icon">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -32,9 +32,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Active</p>
+        <p class="stat-label"><%= t("stats.active") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:active]) %></p>
-        <p class="stat-hint">Available for new orders</p>
+        <p class="stat-hint"><%= t("stats.available_orders") %></p>
       </div>
       <span class="stat-icon emerald">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -47,9 +47,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Customers with balance</p>
+        <p class="stat-label"><%= t("stats.with_balance") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:with_balance]) %></p>
-        <p class="stat-hint">Open credit accounts</p>
+        <p class="stat-hint"><%= t("stats.open_credit") %></p>
       </div>
       <span class="stat-icon amber">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -62,9 +62,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Outstanding credit</p>
+        <p class="stat-label"><%= t("stats.outstanding_credit") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:outstanding].round(0)) %></p>
-        <p class="stat-hint">Unpaid customer balances</p>
+        <p class="stat-hint"><%= t("stats.unpaid_balances") %></p>
       </div>
       <span class="stat-icon rose">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -78,27 +78,27 @@
 <section class="form-section">
   <%= form_with url: customers_path, method: :get, local: true, class: "grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end" do %>
     <div class="field md:col-span-5">
-      <%= label_tag :q, "Search customers" %>
+      <%= label_tag :q, t("fields.search_customers") %>
       <%= search_field_tag :q, @query,
-          placeholder: "Name, phone, customer number, email or ID number",
+          placeholder: t("placeholders.customer_search"),
           class: "w-full" %>
     </div>
 
     <div class="field md:col-span-2">
-      <%= label_tag :status, "Status" %>
+      <%= label_tag :status, t("fields.status") %>
       <%= select_tag :status,
-          options_for_select([["All statuses", ""], ["Active", "active"], ["Inactive", "inactive"]], @status) %>
+          options_for_select([[t("filters.all_statuses"), ""], [t("filters.active"), "active"], [t("filters.inactive"), "inactive"]], @status) %>
     </div>
 
     <div class="field md:col-span-2">
-      <%= label_tag :balance, "Balance" %>
+      <%= label_tag :balance, t("fields.balance") %>
       <%= select_tag :balance,
-          options_for_select([["All accounts", ""], ["Outstanding", "outstanding"], ["Clear", "clear"]], @balance) %>
+          options_for_select([[t("filters.all_accounts"), ""], [t("filters.outstanding"), "outstanding"], [t("filters.clear"), "clear"]], @balance) %>
     </div>
 
     <div class="form-actions md:col-span-3 md:mb-4">
-      <%= link_to "Clear", customers_path, class: "btn-secondary" %>
-      <%= submit_tag "Apply filters", class: "btn-primary" %>
+      <%= link_to t("common.clear"), customers_path, class: "btn-secondary" %>
+      <%= submit_tag t("common.apply_filters"), class: "btn-primary" %>
     </div>
   <% end %>
 </section>
@@ -106,8 +106,8 @@
 <section class="form-section">
   <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h2 class="mb-0 border-0 pb-0">Customer directory</h2>
-      <p class="help-text mt-1"><%= @total_count %> customer<%= "s" unless @total_count == 1 %> found</p>
+      <h2 class="mb-0 border-0 pb-0"><%= t("headings.customer_directory") %></h2>
+      <p class="help-text mt-1"><%= t("counts.customers", count: @total_count) %></p>
     </div>
   </div>
 
@@ -116,13 +116,13 @@
       <table>
         <thead>
           <tr>
-            <th>Customer</th>
-            <th>Contact</th>
-            <th>Location</th>
-            <th>Orders</th>
-            <th>Outstanding</th>
-            <th>Status</th>
-            <th>Actions</th>
+            <th><%= t("table.customer") %></th>
+            <th><%= t("table.contact") %></th>
+            <th><%= t("table.location") %></th>
+            <th><%= t("table.orders") %></th>
+            <th><%= t("table.outstanding") %></th>
+            <th><%= t("table.status") %></th>
+            <th><%= t("table.actions") %></th>
           </tr>
         </thead>
 
@@ -163,7 +163,7 @@
               </td>
 
               <td>
-                <span class="font-semibold text-slate-800"><%= customer.orders.size %></span>
+                <span class="font-semibold text-slate-800"><%= localize_digits(customer.orders.size) %></span>
               </td>
 
               <td>
@@ -172,7 +172,7 @@
                     <%= number_with_delimiter(customer.outstanding_balance.round(0)) %>
                   </span>
                 <% else %>
-                  <span class="text-slate-400">Clear</span>
+                  <span class="text-slate-400"><%= t("status.clear") %></span>
                 <% end %>
               </td>
 
@@ -180,11 +180,11 @@
 
               <td>
                 <div class="table-actions">
-                  <%= link_to "View", customer_path(customer), class: "btn-secondary" %>
+                  <%= link_to t("common.view"), customer_path(customer), class: "btn-secondary" %>
                   <% if current_user.manager_or_admin? %>
-                    <%= link_to "Edit", edit_customer_path(customer), class: "btn-secondary" %>
+                    <%= link_to t("common.edit"), edit_customer_path(customer), class: "btn-secondary" %>
                   <% end %>
-                  <%= link_to "New order", new_order_path(customer_id: customer.id), class: "btn-secondary" %>
+                  <%= link_to t("new_order"), new_order_path(customer_id: customer.id), class: "btn-secondary" %>
                 </div>
               </td>
             </tr>
@@ -205,15 +205,15 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
         </svg>
       </span>
-      <h3>No customers found</h3>
+      <h3><%= t("empty.no_customers") %></h3>
       <p>
         <% if @query.present? || @status.present? || @balance.present? %>
-          Try changing the filters, or add a new customer profile.
+          <%= t("empty.no_customers_filter") %>
         <% else %>
-          Add your first customer to start recording orders and credit balances.
+          <%= t("empty.no_customers_first") %>
         <% end %>
       </p>
-      <%= link_to "+ Add Customer", new_customer_path, class: "btn-primary mt-2" %>
+      <%= link_to t("common.new_customer"), new_customer_path, class: "btn-primary mt-2" %>
     </div>
   <% end %>
 </section>

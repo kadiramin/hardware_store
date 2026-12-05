@@ -58,7 +58,7 @@ class OrdersController < ApplicationController
       record_initial_payment
 
       redirect_to order_path(@order),
-                  notice: "Order #{@order.order_number} was created successfully."
+                  notice: helpers.t("flash.order_created", number: @order.order_number)
     else
       @order.order_items.build if @order.order_items.empty?
       render :new, status: :unprocessable_entity
@@ -71,7 +71,7 @@ class OrdersController < ApplicationController
 
   def update
     if @order.update(order_params)
-      redirect_to order_path(@order), notice: "Order was updated successfully."
+      redirect_to order_path(@order), notice: helpers.t("flash.order_updated")
     else
       @order.order_items.build if @order.order_items.empty?
       render :edit, status: :unprocessable_entity
@@ -80,7 +80,7 @@ class OrdersController < ApplicationController
 
   def destroy
     if @order.destroy
-      redirect_to orders_path, notice: "Order was deleted."
+      redirect_to orders_path, notice: helpers.t("flash.order_deleted")
     else
       redirect_to order_path(@order),
                   alert: @order.errors.full_messages.to_sentence
@@ -91,7 +91,7 @@ class OrdersController < ApplicationController
     OrderFulfillment.new(@order).call
 
     redirect_to order_path(@order),
-                notice: "Order marked as fulfilled and stock was updated."
+                notice: helpers.t("flash.order_fulfilled")
   rescue OrderFulfillment::Error => e
     redirect_to order_path(@order), alert: e.message
   end
@@ -99,10 +99,10 @@ class OrdersController < ApplicationController
   def cancel
     if @order.fulfilled?
       redirect_to order_path(@order),
-                  alert: "Fulfilled orders cannot be cancelled."
+                  alert: helpers.t("flash.fulfilled_cannot_cancel")
     else
       @order.update(status: "cancelled")
-      redirect_to order_path(@order), notice: "Order was cancelled."
+      redirect_to order_path(@order), notice: helpers.t("flash.order_cancelled")
     end
   end
 
@@ -166,7 +166,7 @@ class OrdersController < ApplicationController
     @order.recalculate_payments!
     payment
   rescue ActiveRecord::RecordInvalid => e
-    flash[:alert] = "The order was saved, but the initial payment was not recorded: " \
-                    "#{e.record.errors.full_messages.to_sentence}"
+    flash[:alert] = helpers.t("flash.initial_payment_failed",
+                              errors: e.record.errors.full_messages.to_sentence)
   end
 end

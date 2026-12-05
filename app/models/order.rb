@@ -64,6 +64,18 @@ class Order < ApplicationRecord
     payment_type == "full"
   end
 
+  def payment_type_label
+    full_payment? ? I18n.t("status.full_payment") : I18n.t("status.credit")
+  end
+
+  def status_label
+    I18n.t("order_statuses.#{status}", default: status.humanize)
+  end
+
+  def payment_status_label
+    I18n.t("payment_statuses.#{payment_status}", default: payment_status.humanize)
+  end
+
   def credit?
     payment_type == "credit"
   end

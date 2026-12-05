@@ -1,16 +1,16 @@
-<% content_for :title, "Products" %>
+<% content_for :title, t("page_titles.products") %>
 
 <div class="page-heading">
   <div>
-    <h1>Products &amp; Inventory</h1>
-    <p>Search the catalogue, filter by category and review stock settings.</p>
+    <h1><%= t("headings.products_inventory") %></h1>
+    <p><%= t("help.products") %></p>
   </div>
 
   <div class="heading-actions">
-    <%= link_to "← Dashboard", root_path, class: "btn-secondary" %>
-    <button type="button" class="btn-secondary no-print" onclick="window.print()">Print list</button>
+    <%= link_to t("common.back_dashboard"), root_path, class: "btn-secondary" %>
+    <button type="button" class="btn-secondary no-print" onclick="window.print()"><%= t("common.print_list") %></button>
     <% if current_user.manager_or_admin? %>
-      <%= link_to "+ Register New Product", new_product_registration_path, class: "btn-primary" %>
+      <%= link_to t("common.register_new_product"), new_product_registration_path, class: "btn-primary" %>
     <% end %>
   </div>
 </div>
@@ -19,9 +19,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Total products</p>
+        <p class="stat-label"><%= t("stats.total_products") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:total]) %></p>
-        <p class="stat-hint">Catalogue items</p>
+        <p class="stat-hint"><%= t("stats.catalogue_items") %></p>
       </div>
       <span class="stat-icon">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -34,9 +34,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Active</p>
+        <p class="stat-label"><%= t("stats.active") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:active]) %></p>
-        <p class="stat-hint">Available for sale</p>
+        <p class="stat-hint"><%= t("stats.available_for_sale") %></p>
       </div>
       <span class="stat-icon emerald">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -49,9 +49,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Tracked inventory</p>
+        <p class="stat-label"><%= t("stats.tracked_inventory") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:tracked]) %></p>
-        <p class="stat-hint">Stock-controlled products</p>
+        <p class="stat-hint"><%= t("stats.stock_controlled") %></p>
       </div>
       <span class="stat-icon sky">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -64,9 +64,9 @@
   <div class="stat-card">
     <div class="stat-top">
       <div>
-        <p class="stat-label">Filtered results</p>
+        <p class="stat-label"><%= t("stats.filtered_results") %></p>
         <p class="stat-value"><%= number_with_delimiter(@stats[:filtered]) %></p>
-        <p class="stat-hint">Matching current filters</p>
+        <p class="stat-hint"><%= t("stats.matching_filters") %></p>
       </div>
       <span class="stat-icon amber">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -80,42 +80,42 @@
 <section class="form-section">
   <%= form_with url: products_path, method: :get, local: true, class: "grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end" do %>
     <div class="field md:col-span-4">
-      <%= label_tag :q, "Search products" %>
+      <%= label_tag :q, t("fields.search_products") %>
       <%= search_field_tag :q, @query,
-          placeholder: "English/Arabic name, SKU or barcode",
+          placeholder: t("placeholders.product_search"),
           class: "w-full" %>
     </div>
 
     <div class="field md:col-span-3">
-      <%= label_tag :category_id, "Category" %>
+      <%= label_tag :category_id, t("fields.category") %>
       <%= select_tag :category_id,
           options_from_collection_for_select(
             @categories, :id, :name_for, @category_id
           ),
-          include_blank: "All categories" %>
+          include_blank: t("filters.all_categories") %>
     </div>
 
     <div class="field md:col-span-2">
-      <%= label_tag :status, "Status" %>
+      <%= label_tag :status, t("fields.status") %>
       <%= select_tag :status,
           options_for_select(
-            [["All", ""], ["Active", "active"], ["Inactive", "inactive"]],
+            [[t("filters.all"), ""], [t("filters.active"), "active"], [t("filters.inactive"), "inactive"]],
             @status
           ) %>
     </div>
 
     <div class="field md:col-span-1">
-      <%= label_tag :inventory, "Stock" %>
+      <%= label_tag :inventory, t("fields.stock") %>
       <%= select_tag :inventory,
           options_for_select(
-            [["All", ""], ["Tracked", "tracked"], ["Untracked", "untracked"]],
+            [[t("filters.all"), ""], [t("filters.tracked"), "tracked"], [t("filters.untracked"), "untracked"]],
             @inventory
           ) %>
     </div>
 
     <div class="form-actions md:col-span-2 md:mb-4">
-      <%= link_to "Clear", products_path, class: "btn-secondary" %>
-      <%= submit_tag "Filter", class: "btn-primary" %>
+      <%= link_to t("common.clear"), products_path, class: "btn-secondary" %>
+      <%= submit_tag t("common.filter"), class: "btn-primary" %>
     </div>
   <% end %>
 </section>
@@ -123,8 +123,8 @@
 <section class="form-section">
   <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h2 class="mb-0 border-0 pb-0">Product catalogue</h2>
-      <p class="help-text mt-1"><%= @total_count %> product<%= "s" unless @total_count == 1 %> found</p>
+      <h2 class="mb-0 border-0 pb-0"><%= t("headings.product_catalogue") %></h2>
+      <p class="help-text mt-1"><%= t("counts.products", count: @total_count) %></p>
     </div>
   </div>
 
@@ -133,15 +133,15 @@
       <table>
         <thead>
           <tr>
-            <th>Product</th>
-            <th>Category</th>
-            <th>Base unit</th>
-            <th>Purchase price</th>
-            <th>Selling price</th>
-            <th>Barcode</th>
-            <th>Inventory</th>
-            <th>Status</th>
-            <th>Actions</th>
+            <th><%= t("table.product") %></th>
+            <th><%= t("table.category") %></th>
+            <th><%= t("table.base_unit") %></th>
+            <th><%= t("table.purchase_price") %></th>
+            <th><%= t("table.selling_price") %></th>
+            <th><%= t("table.barcode") %></th>
+            <th><%= t("table.inventory") %></th>
+            <th><%= t("table.status") %></th>
+            <th><%= t("table.actions") %></th>
           </tr>
         </thead>
 
@@ -154,7 +154,7 @@
 
             <tr>
               <td>
-                <p class="table-title"><%= english&.name || "Unnamed product" %></p>
+                <p class="table-title"><%= english&.name || t("labels.unnamed_product") %></p>
                 <p class="table-subtitle">
                   <span class="font-mono"><%= product.sku %></span>
                   <% if arabic.present? %>
@@ -192,30 +192,30 @@
 
               <td>
                 <% if product.track_inventory? %>
-                  <span class="badge badge-info">Tracked</span>
+                  <span class="badge badge-info"><%= t("status.tracked") %></span>
                 <% else %>
-                  <span class="badge badge-neutral">Not tracked</span>
+                  <span class="badge badge-neutral"><%= t("status.not_tracked") %></span>
                 <% end %>
               </td>
 
               <td>
                 <% if product.active? %>
-                  <span class="badge badge-success">Active</span>
+                  <span class="badge badge-success"><%= t("status.active") %></span>
                 <% else %>
-                  <span class="badge badge-neutral">Inactive</span>
+                  <span class="badge badge-neutral"><%= t("status.inactive") %></span>
                 <% end %>
               </td>
 
               <td>
                 <div class="table-actions">
-                  <%= link_to "View", product_path(product), class: "btn-secondary" %>
+                  <%= link_to t("common.view"), product_path(product), class: "btn-secondary" %>
                   <% if current_user.manager_or_admin? %>
-                    <%= link_to "Edit", edit_product_path(product), class: "btn-secondary" %>
-                    <%= button_to "Delete",
+                    <%= link_to t("common.edit"), edit_product_path(product), class: "btn-secondary" %>
+                    <%= button_to t("common.delete"),
                         product_path(product),
                         method: :delete,
                         class: "btn-danger",
-                        form: { data: { turbo_confirm: "Delete this product?" } } %>
+                        form: { data: { turbo_confirm: t("confirm.delete_product") } } %>
                   <% end %>
                 </div>
               </td>
@@ -237,15 +237,15 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
         </svg>
       </span>
-      <h3>No products found</h3>
+      <h3><%= t("empty.no_products") %></h3>
       <p>
         <% if @query.present? || @category_id.present? || @status.present? || @inventory.present? %>
-          Try changing the filters, or register a new product.
+          <%= t("empty.no_products_filter") %>
         <% else %>
-          Register your first product to start managing inventory.
+          <%= t("empty.no_products_first") %>
         <% end %>
       </p>
-      <%= link_to "+ Register New Product", new_product_registration_path, class: "btn-primary mt-2" %>
+      <%= link_to t("common.register_new_product"), new_product_registration_path, class: "btn-primary mt-2" %>
     </div>
   <% end %>
 </section>

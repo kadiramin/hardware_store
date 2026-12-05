@@ -1,13 +1,13 @@
-<% content_for :title, "New Employee" %>
+<% content_for :title, t("page_titles.employee_new") %>
 
 <div class="page-heading">
   <div>
-    <h1>New employee</h1>
-    <p>Create a sign-in account for a cashier, manager or admin.</p>
+    <h1><%= t("headings.new_employee") %></h1>
+    <p><%= t("help.new_employee") %></p>
   </div>
 
   <div class="heading-actions">
-    <%= link_to "← Employees", employees_path, class: "btn-secondary" %>
+    <%= link_to t("common.back_employees"), employees_path, class: "btn-secondary" %>
   </div>
 </div>
 

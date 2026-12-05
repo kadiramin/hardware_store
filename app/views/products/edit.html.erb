@@ -1,14 +1,14 @@
-<% content_for :title, "Edit Product" %>
+<% content_for :title, t("page_titles.product_edit") %>
 
 <div class="page-heading">
   <div>
-    <h1>Edit Product</h1>
+    <h1><%= t("headings.edit_product") %></h1>
     <p><%= @product.name_for %> / <%= @product.sku %></p>
   </div>
 
   <div class="heading-actions">
-    <%= link_to "← View product", product_path(@product), class: "btn-secondary" %>
-    <%= link_to "All products", products_path, class: "btn-secondary" %>
+    <%= link_to t("common.back_product"), product_path(@product), class: "btn-secondary" %>
+    <%= link_to t("common.all_products"), products_path, class: "btn-secondary" %>
   </div>
 </div>
 
@@ -16,31 +16,31 @@
   <%= render "shared/form_errors", object: @product %>
 
   <section class="form-section">
-    <h2>Basic information</h2>
+    <h2><%= t("headings.basic_information") %></h2>
 
     <div class="form-grid">
       <div class="field">
-        <%= form.label :sku, "SKU" %>
+        <%= form.label :sku, t("fields.sku") %>
         <%= form.text_field :sku, readonly: true, disabled: true %>
-        <p class="help-text">SKUs are generated automatically and cannot be changed.</p>
+        <p class="help-text"><%= t("help.sku") %></p>
       </div>
 
       <div class="field">
-        <label>Category</label>
+        <label><%= t("fields.category") %></label>
         <strong class="rounded-[2px] border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm">
           <%= @product.category&.name_for %>
         </strong>
       </div>
 
       <div class="field">
-        <label>Tax rate</label>
+        <label><%= t("fields.tax_rate") %></label>
         <strong class="rounded-[2px] border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm">
-          <%= @product.tax_rate&.name || "No tax" %>
+          <%= @product.tax_rate&.name || t("stats.no_tax") %>
         </strong>
       </div>
 
       <div class="field">
-        <label>Created</label>
+        <label><%= t("fields.created") %></label>
         <strong class="rounded-[2px] border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm">
           <%= l(@product.created_at, format: :long) %>
         </strong>
@@ -50,23 +50,23 @@
     <div class="form-grid mt-2">
       <div class="field checkbox-field">
         <%= form.check_box :active %>
-        <%= form.label :active, "Active product" %>
+        <%= form.label :active, t("fields.active_product") %>
       </div>
 
       <div class="field checkbox-field">
         <%= form.check_box :track_inventory %>
-        <%= form.label :track_inventory, "Track inventory" %>
+        <%= form.label :track_inventory, t("fields.track_inventory") %>
       </div>
     </div>
 
     <div class="field">
-      <%= form.label :notes, "Internal notes" %>
+      <%= form.label :notes, t("fields.internal_notes") %>
       <%= form.text_area :notes, rows: 3 %>
     </div>
   </section>
 
   <section class="form-section">
-    <h2>Product names &amp; descriptions</h2>
+    <h2><%= t("headings.product_names_descriptions") %></h2>
 
     <div class="form-grid">
       <% @product.product_translations.sort_by(&:locale).each do |translation| %>
@@ -75,16 +75,16 @@
 
           <div class="rounded-[2px] border border-slate-200 bg-slate-50/60 p-4" dir="<%= translation.locale == 'ar' ? 'rtl' : 'ltr' %>">
             <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
-              <%= translation.locale == "ar" ? "Arabic" : "English" %>
+              <%= translation.locale == "ar" ? t("language_names.arabic") : t("language_names.english") %>
             </p>
 
             <div class="field">
-              <%= translation_form.label :name, "Name" %>
+              <%= translation_form.label :name, t("fields.name") %>
               <%= translation_form.text_field :name, required: true %>
             </div>
 
             <div class="field">
-              <%= translation_form.label :description, "Description" %>
+              <%= translation_form.label :description, t("fields.description") %>
               <%= translation_form.text_area :description, rows: 3 %>
             </div>
           </div>
@@ -93,13 +93,12 @@
     </div>
 
     <p class="help-text mt-4">
-      Units, conversion factors, selling prices and barcodes are managed from the
-      product details page during registration.
+      <%= t("help.product_units_manage") %>
     </p>
   </section>
 
   <div class="form-actions">
-    <%= link_to "Cancel", product_path(@product), class: "btn-secondary" %>
-    <%= form.submit "Save changes", class: "btn-primary" %>
+    <%= link_to t("common.cancel"), product_path(@product), class: "btn-secondary" %>
+    <%= form.submit t("common.save_changes"), class: "btn-primary" %>
   </div>
 <% end %>

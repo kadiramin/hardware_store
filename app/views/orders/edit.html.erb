@@ -1,12 +1,12 @@
-<% content_for :title, "Edit Order" %>
+<% content_for :title, t("page_titles.order_edit") %>
 
 <div class="page-heading">
   <div>
-    <h1>Edit Order</h1>
+    <h1><%= t("headings.edit_order") %></h1>
     <p><%= @order.order_number %> / <%= @order.customer.name_for %></p>
   </div>
 
-  <%= link_to "← Back to Order", order_path(@order), class: "btn-secondary" %>
+  <%= link_to t("common.back_to_order"), order_path(@order), class: "btn-secondary" %>
 </div>
 
 <%= render "form", order: @order %>

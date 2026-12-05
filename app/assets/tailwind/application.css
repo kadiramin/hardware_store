@@ -6,7 +6,43 @@
    Display type: Barlow Condensed (signage)
    Body type:    Barlow (workshop paperwork)
    Arabic:       IBM Plex Sans Arabic
+   Kurdish:      Kurdit (local, files in app/assets/fonts)
+   Farsi:        Vazirmatn (local, files in app/assets/fonts)
 ------------------------------------------------------------------- */
+
+/* Local script fonts. Propshaft rewrites these relative urls to the
+   digested asset paths; see app/assets/fonts/README.md for file names. */
+@font-face {
+  font-family: "Kurdit";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/kurdit-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Kurdit";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/kurdit-bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/vazirmatn-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/vazirmatn-bold.woff2") format("woff2");
+}
 
 @theme {
   /* Shop neutrals replace the old slate scale */
@@ -74,6 +110,10 @@
     BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Barlow Condensed", "Barlow", ui-sans-serif, sans-serif;
   --font-arabic: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", sans-serif;
+  --font-kurdish: "Kurdit", "Vazirmatn", "IBM Plex Sans Arabic", "Noto Sans Arabic",
+    "Segoe UI", sans-serif;
+  --font-persian: "Vazirmatn", "Kurdit", "IBM Plex Sans Arabic", "Noto Sans Arabic",
+    "Segoe UI", sans-serif;
 }
 
 @layer base {
@@ -91,6 +131,18 @@
   html[dir="rtl"] body {
     font-family: var(--font-arabic);
     line-height: 1.7;
+  }
+
+  /* Kurdish (Sorani) and Farsi use their own local fonts. */
+  html[lang="ckb"] body,
+  html[lang="ku"] body {
+    font-family: var(--font-kurdish);
+    line-height: 1.8;
+  }
+
+  html[lang="fa"] body {
+    font-family: var(--font-persian);
+    line-height: 1.8;
   }
 
   h1,
@@ -129,6 +181,24 @@
     font-family: var(--font-arabic);
     letter-spacing: 0;
     line-height: 1.35;
+  }
+
+  html[lang="ckb"] h1,
+  html[lang="ckb"] h2,
+  html[lang="ckb"] h3,
+  html[lang="ckb"] h4,
+  html[lang="ku"] h1,
+  html[lang="ku"] h2,
+  html[lang="ku"] h3,
+  html[lang="ku"] h4 {
+    font-family: var(--font-kurdish);
+  }
+
+  html[lang="fa"] h1,
+  html[lang="fa"] h2,
+  html[lang="fa"] h3,
+  html[lang="fa"] h4 {
+    font-family: var(--font-persian);
   }
 
   a {
@@ -282,6 +352,50 @@
     background-size: 32px 32px;
     border-inline-end: 1px solid #2c3931;
     box-shadow: inset 0 4px 0 var(--color-signal);
+  }
+
+  .sidebar-backdrop {
+    display: none;
+  }
+
+  .topbar-sidebar-toggle {
+    @apply inline-flex size-9 shrink-0 items-center justify-center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 2px;
+    color: var(--color-ink);
+  }
+
+  .topbar-sidebar-toggle:hover {
+    background: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+
+  @media (max-width: 1023px) {
+    .app-shell.sidebar-open .sidebar {
+      display: flex;
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      z-index: 50;
+      width: 18rem;
+      max-width: 85vw;
+      overflow-y: auto;
+    }
+
+    .app-shell.sidebar-open .sidebar-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(17, 24, 19, 0.55);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .app-shell.sidebar-collapsed .sidebar {
+      display: none;
+    }
   }
 
   .sidebar-inner {

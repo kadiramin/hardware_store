@@ -60,18 +60,18 @@ end
 def create_product_units!
   units = normalize_units(@attributes.fetch(:units))
 
-  raise ArgumentError, "At least one product unit is required" if units.empty?
+  raise ArgumentError, I18n.t("service_errors.product_unit_required") if units.empty?
 
   unit_codes = units.map { |unit| unit[:unit_code].to_s }
 
   if unit_codes.uniq.size != unit_codes.size
-    raise ArgumentError, "A product cannot have the same unit more than once"
+    raise ArgumentError, I18n.t("service_errors.duplicate_unit")
   end
 
   base_units = units.select { |unit| unit[:is_base_unit] }
 
   unless base_units.size == 1
-    raise ArgumentError, "Exactly one base unit is required"
+    raise ArgumentError, I18n.t("service_errors.exactly_one_base_unit")
   end
 
   units.each do |unit_data|

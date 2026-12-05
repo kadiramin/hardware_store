@@ -2,7 +2,7 @@
   <div class="flash alert">
     <div>
       <p class="font-semibold">
-        Please fix <%= pluralize(object.errors.count, "issue") %> before continuing:
+        <%= t("errors.form", count: object.errors.count) %>
       </p>
       <ul>
         <% object.errors.full_messages.each do |message| %>

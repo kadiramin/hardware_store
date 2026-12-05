@@ -65,7 +65,7 @@ class ProductsController < ApplicationController
   def update
     if @product.update(product_params)
       redirect_to product_path(@product),
-                  notice: "Product updated successfully."
+                  notice: helpers.t("flash.product_updated")
     else
       ensure_translations
       render :edit, status: :unprocessable_entity
@@ -75,7 +75,7 @@ class ProductsController < ApplicationController
   def destroy
     if @product.destroy
       redirect_to products_path,
-                  notice: "Product deleted successfully."
+                  notice: helpers.t("flash.product_deleted")
     else
       redirect_to product_path(@product),
                   alert: @product.errors.full_messages.to_sentence

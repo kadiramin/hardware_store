@@ -7,10 +7,10 @@ class OrderFulfillment
   end
 
   def call
-    raise Error, "Order is already fulfilled." if @order.fulfilled?
-    raise Error, "Cancelled orders cannot be fulfilled." if @order.cancelled?
-    raise Error, "Add at least one product before fulfilling the order." if @order.order_items.empty?
-    raise Error, "Create an active warehouse before fulfilling orders." unless @warehouse
+    raise Error, I18n.t("service_errors.order_already_fulfilled") if @order.fulfilled?
+    raise Error, I18n.t("service_errors.order_cancelled_fulfill") if @order.cancelled?
+    raise Error, I18n.t("service_errors.order_no_products") if @order.order_items.empty?
+    raise Error, I18n.t("service_errors.no_active_warehouse") unless @warehouse
 
     Order.transaction do
       @order.order_items.includes(product_unit: :product).each do |item|
@@ -38,9 +38,10 @@ class OrderFulfillment
     balance.average_cost ||= 0
 
     if balance.quantity.negative?
-      raise Error, "Not enough stock for #{item.product_name}. " \
-                   "Available: #{format_quantity(balance.quantity + item.base_quantity)}, " \
-                   "required: #{format_quantity(item.base_quantity)}."
+      raise Error, I18n.t("service_errors.not_enough_stock",
+                          product: item.product_name,
+                          available: format_quantity(balance.quantity + item.base_quantity),
+                          required: format_quantity(item.base_quantity))
     end
 
     balance.save!
