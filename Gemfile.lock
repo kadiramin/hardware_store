@@ -396,7 +396,7 @@ DEPENDENCIES
   bundler-audit
   capybara
   debug
-  image_processing (>= 2.0.3)
+  image_processing (>= 2.0.1)
   importmap-rails
   jbuilder
   kamal
