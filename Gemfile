@@ -11,7 +11,7 @@ gem "jbuilder"
 
 # gem "bcrypt", "~> 3.1.7"
 
-gem "tzinfo-data", platforms: %i[ windows jruby ]
+gem "tzinfo-data", platforms: %i[windows jruby]
 
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
 gem "solid_cache"
@@ -31,10 +31,10 @@ gem "thruster", require: false
 gem "image_processing", ">= 2.0.1"
 
 group :development, :test do
-gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
-gem "bundler-audit", require: false
-gem "brakeman", require: false
-gem "rubocop-rails-omakase", require: false
+  gem "debug", platforms: %i[mri windows], require: "debug/prelude"
+  gem "bundler-audit", require: false
+  gem "brakeman", require: false
+  gem "rubocop-rails-omakase", require: false
 end
 
 group :development do
@@ -46,4 +46,4 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "tailwindcss-rails", ">= 4.7"
+gem "tailwindcss-rails", ">= 4.7"   
