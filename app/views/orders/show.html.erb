@@ -16,8 +16,22 @@
 
   <div class="heading-actions">
     <%= link_to "← Orders", orders_path, class: "btn-secondary" %>
-    <%= link_to "Edit", edit_order_path(@order), class: "btn-secondary" %>
-    <button type="button" class="btn-secondary" onclick="window.print()">Print</button>
+    <%= link_to "Print invoice", invoice_order_path(@order, print: 1),
+        class: "btn-secondary",
+        target: "_blank",
+        rel: "noopener" %>
+    <%= link_to "Invoice summary", invoice_order_path(@order, summary: 1, print: 1),
+        class: "btn-secondary",
+        target: "_blank",
+        rel: "noopener" %>
+
+    <% if current_user.manager_or_admin? %>
+      <%= link_to "Edit", edit_order_path(@order), class: "btn-secondary" %>
+    <% end %>
+
+    <% if current_user.manager_or_admin? && !@order.cancelled? && @order.order_items.any?(&:returnable?) %>
+      <%= link_to "Return / refund", new_order_return_path(@order), class: "btn-secondary" %>
+    <% end %>
 
     <% if @order.can_fulfill? %>
       <%= button_to "Fulfill & deduct stock",
@@ -27,7 +41,7 @@
           form: { data: { turbo_confirm: "Fulfill this order and deduct stock from the main warehouse?" } } %>
     <% end %>
 
-    <% unless @order.cancelled? || @order.fulfilled? %>
+    <% if current_user.manager_or_admin? && !@order.cancelled? && !@order.fulfilled? %>
       <%= button_to "Cancel order",
           cancel_order_path(@order),
           method: :patch,
@@ -117,6 +131,17 @@
           <span>Total</span>
           <span><%= money(@order.total, @order.currency) %></span>
         </div>
+
+        <% if @order.refunded_amount.positive? %>
+          <div class="order-total-line">
+            <span class="text-slate-500">Refunds</span>
+            <span class="font-semibold text-rose-600">−<%= money(@order.refunded_amount, @order.currency) %></span>
+          </div>
+          <div class="order-total-line">
+            <span class="text-slate-500">Net total</span>
+            <span class="font-semibold text-emerald-700"><%= money(@order.net_total, @order.currency) %></span>
+          </div>
+        <% end %>
       </div>
 
       <% if @order.notes.present? %>
@@ -178,11 +203,15 @@
                   <td><%= payment.reference.presence || "—" %></td>
                   <td class="font-semibold"><%= money(payment.amount, @order.currency) %></td>
                   <td>
-                    <%= button_to "Remove",
-                        order_payment_path(@order, payment),
-                        method: :delete,
-                        class: "btn-remove",
-                        form: { data: { turbo_confirm: "Remove this payment?" } } %>
+                    <% if current_user.manager_or_admin? %>
+                      <%= button_to "Remove",
+                          order_payment_path(@order, payment),
+                          method: :delete,
+                          class: "btn-remove",
+                          form: { data: { turbo_confirm: "Remove this payment?" } } %>
+                    <% else %>
+                      <span class="text-slate-400">—</span>
+                    <% end %>
                   </td>
                 </tr>
               <% end %>
@@ -245,6 +274,51 @@
         </div>
       <% end %>
     </section>
+
+    <% if @customer_returns.any? %>
+      <section class="form-section no-print">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="mb-0 border-0 pb-0">Returns &amp; refunds</h2>
+            <p class="help-text mt-1">Returned items and refunds recorded against this invoice.</p>
+          </div>
+
+          <% if current_user.manager_or_admin? && !@order.cancelled? && @order.order_items.any?(&:returnable?) %>
+            <%= link_to "+ Accept return", new_order_return_path(@order), class: "btn-secondary btn-sm" %>
+          <% end %>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Return</th>
+                <th>Date</th>
+                <th>Processed by</th>
+                <th>Method</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @customer_returns.each do |customer_return| %>
+                <tr>
+                  <td>
+                    <%= link_to customer_return.return_number, return_path(customer_return),
+                        class: "font-semibold text-indigo-700" %>
+                  </td>
+                  <td><%= l(customer_return.processed_at, format: :short) %></td>
+                  <td><%= customer_return.user.full_name %></td>
+                  <td><%= customer_return.refund_method_label %></td>
+                  <td class="font-semibold text-rose-600">
+                    <%= money(customer_return.refund_amount, @order.currency) %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    <% end %>
   </div>
 
   <div class="space-y-6">
@@ -313,6 +387,18 @@
         </div>
 
         <div class="flex items-center justify-between gap-3">
+          <dt class="text-slate-500">Served by</dt>
+          <dd class="font-medium text-slate-800"><%= @order.user&.full_name || "—" %></dd>
+        </div>
+
+        <% if @order.refunded_amount.positive? %>
+          <div class="flex items-center justify-between gap-3">
+            <dt class="text-slate-500">Refunded</dt>
+            <dd class="font-medium text-rose-600"><%= money(@order.refunded_amount, @order.currency) %></dd>
+          </div>
+        <% end %>
+
+        <div class="flex items-center justify-between gap-3">
           <dt class="text-slate-500">Fulfilled</dt>
           <dd class="font-medium text-slate-800">
             <%= @order.fulfilled_at.present? ? l(@order.fulfilled_at, format: :long) : "—" %>
@@ -320,13 +406,15 @@
         </div>
       </dl>
 
-      <div class="mt-5 border-t border-slate-100 pt-4">
-        <%= button_to "Delete order",
-            order_path(@order),
-            method: :delete,
-            class: "btn-danger w-full",
-            form: { data: { turbo_confirm: "Delete this order permanently?" } } %>
-      </div>
+      <% if current_user.manager_or_admin? %>
+        <div class="mt-5 border-t border-slate-100 pt-4">
+          <%= button_to "Delete order",
+              order_path(@order),
+              method: :delete,
+              class: "btn-danger w-full",
+              form: { data: { turbo_confirm: "Delete this order permanently?" } } %>
+        </div>
+      <% end %>
     </section>
   </div>
 </div>

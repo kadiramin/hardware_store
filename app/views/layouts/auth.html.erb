@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>" dir="<%= I18n.locale == :ar ? 'rtl' : 'ltr' %>">
+  <head>
+    <title><%= content_for(:title) || t("app_name") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#17211b">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag "tailwind", "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-slate-100">
+    <div class="flex min-h-screen items-center justify-center px-4 py-10">
+      <div class="w-full max-w-md">
+        <div class="mb-5 flex items-center gap-3">
+          <span class="flex size-11 items-center justify-center bg-[var(--color-signal)] text-lg font-extrabold text-[var(--color-ink)]">
+            HS
+          </span>
+          <div>
+            <p class="text-base font-bold text-slate-900"><%= t("brand_name") %></p>
+            <p class="text-xs text-slate-500"><%= t("brand_tagline") %></p>
+          </div>
+        </div>
+
+        <% flash.each do |type, message| %>
+          <div class="flash <%= type %> mb-4">
+            <span><%= message %></span>
+          </div>
+        <% end %>
+
+        <div class="border border-slate-300 bg-white p-6 shadow-sm sm:p-8">
+          <%= yield %>
+        </div>
+
+        <p class="mt-5 text-center text-xs text-slate-500">
+          Accounts are created by a store admin. Contact your manager if you cannot sign in.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

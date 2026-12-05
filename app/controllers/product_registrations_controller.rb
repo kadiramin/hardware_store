@@ -1,4 +1,5 @@
 class ProductRegistrationsController < ApplicationController
+  before_action :require_manager!
   before_action :load_form_data, only: [ :new, :create ]
 
   def new

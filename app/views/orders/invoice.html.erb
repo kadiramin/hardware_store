@@ -1,0 +1,193 @@
+<% content_for :title, "#{@summary ? 'Invoice summary' : 'Invoice'} #{@order.order_number}" %>
+
+<div class="invoice-toolbar">
+  <%= link_to "Back to order", order_path(@order), class: "invoice-btn" %>
+  <% unless @summary %>
+    <%= link_to "Summary", invoice_order_path(@order, summary: 1), class: "invoice-btn" %>
+  <% else %>
+    <%= link_to "Full invoice", invoice_order_path(@order), class: "invoice-btn" %>
+  <% end %>
+  <button type="button" class="invoice-btn primary" onclick="window.print()">Print</button>
+</div>
+
+<main class="invoice-sheet">
+  <header class="invoice-header">
+    <div class="invoice-brand">
+      <span class="invoice-brand-mark">HS</span>
+      <div>
+        <h1><%= t("brand_name") %></h1>
+        <p><%= t("brand_tagline") %> / IQD &amp; USD</p>
+      </div>
+    </div>
+
+    <div class="invoice-title">
+      <h2><%= @summary ? "Invoice summary" : "Invoice" %></h2>
+      <p><%= @order.order_number %></p>
+    </div>
+  </header>
+
+  <section class="invoice-meta">
+    <div>
+      <h3>Billed to</h3>
+      <p><strong><%= @order.customer.full_name %></strong></p>
+      <% if @order.customer.full_name_ar.present? %>
+        <p dir="rtl"><%= @order.customer.full_name_ar %></p>
+      <% end %>
+      <p><%= @order.customer.customer_number %></p>
+      <p><%= @order.customer.phone %></p>
+      <% if @order.customer.address_summary.present? %>
+        <p><%= @order.customer.address_summary %></p>
+      <% end %>
+    </div>
+
+    <div>
+      <h3>Invoice details</h3>
+      <p><strong><%= @order.order_number %></strong></p>
+      <p>Date: <%= l(@order.order_date, format: :long) %></p>
+      <p>Reference: <%= @order.reference_number %></p>
+      <p>Served by: <%= @order.user&.full_name || "—" %></p>
+      <p>
+        Payment status:
+        <span class="invoice-badge <%= @order.payment_status == 'paid' ? 'paid' : 'due' %>">
+          <%= @order.payment_status.capitalize %>
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <% unless @summary %>
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th class="num">Qty</th>
+          <th class="num">Unit price</th>
+          <th class="num">Line total</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @order.order_items.each do |item| %>
+          <tr>
+            <td>
+              <div class="invoice-item-title"><%= item.product_name %></div>
+              <div class="invoice-item-sub">
+                <%= item.unit_name %> / SKU <%= item.product.sku %>
+                <% if item.description.present? %>
+                  / <%= item.description %>
+                <% end %>
+              </div>
+            </td>
+            <td class="num"><%= item.quantity.to_f %></td>
+            <td class="num"><%= money(item.unit_price, @order.currency) %></td>
+            <td class="num"><%= money(item.line_total, @order.currency) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+
+  <div class="invoice-totals">
+    <div class="invoice-total-line">
+      <span><%= @summary ? "Items" : "Subtotal" %></span>
+      <span><%= @summary ? @order.order_items.size : money(@order.subtotal, @order.currency) %></span>
+    </div>
+
+    <% if @order.discount_amount.positive? %>
+      <div class="invoice-total-line">
+        <span>Discount</span>
+        <span>−<%= money(@order.discount_amount, @order.currency) %></span>
+      </div>
+    <% end %>
+
+    <% if @order.tax_amount.positive? %>
+      <div class="invoice-total-line">
+        <span>Tax</span>
+        <span><%= money(@order.tax_amount, @order.currency) %></span>
+      </div>
+    <% end %>
+
+    <div class="invoice-total-line grand">
+      <span>Invoice total</span>
+      <span><%= money(@order.total, @order.currency) %></span>
+    </div>
+
+    <% if @order.refunded_amount.positive? %>
+      <div class="invoice-total-line refund">
+        <span>Refunds</span>
+        <span>−<%= money(@order.refunded_amount, @order.currency) %></span>
+      </div>
+      <div class="invoice-total-line">
+        <span>Net total</span>
+        <span><%= money(@order.net_total, @order.currency) %></span>
+      </div>
+    <% end %>
+
+    <div class="invoice-total-line">
+      <span>Paid</span>
+      <span><%= money(@order.amount_paid, @order.currency) %></span>
+    </div>
+
+    <div class="invoice-total-line">
+      <span>Balance due</span>
+      <span><%= money(@order.balance_due, @order.currency) %></span>
+    </div>
+  </div>
+
+  <% if @order.payments.any? %>
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>Payment date</th>
+          <th>Method</th>
+          <th>Reference</th>
+          <th class="num">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @order.payments.recent.each do |payment| %>
+          <tr>
+            <td><%= l(payment.paid_on, format: :short) %></td>
+            <td><%= payment.method_label %></td>
+            <td><%= payment.reference.presence || "—" %></td>
+            <td class="num"><%= money(payment.amount, @order.currency) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+
+  <% if @order.customer_returns.any? %>
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>Return</th>
+          <th>Date</th>
+          <th>Method</th>
+          <th class="num">Refund</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @order.customer_returns.recent.each do |customer_return| %>
+          <tr>
+            <td><%= customer_return.return_number %></td>
+            <td><%= l(customer_return.processed_at, format: :short) %></td>
+            <td><%= customer_return.refund_method_label %></td>
+            <td class="num"><%= money(customer_return.refund_amount, @order.currency) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+
+  <% if @order.notes.present? %>
+    <div class="invoice-note">
+      <strong>Notes:</strong> <%= @order.notes %>
+    </div>
+  <% end %>
+
+  <footer class="invoice-footer">
+    <span>Thank you for shopping with <%= t("brand_name") %>.</span>
+    <span>Printed <%= l(Time.current, format: :long) %></span>
+  </footer>
+</main>

@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  devise_for :users, skip: [ :registrations ]
+
   scope "(:locale)", locale: /en|ar/ do
     root "dashboard#index"
 
@@ -9,13 +11,19 @@ Rails.application.routes.draw do
 
     resources :customers
 
+    resources :employees, controller: "users"
+
     resources :orders do
       member do
         patch :fulfill
         patch :cancel
+        get :invoice
       end
 
       resources :payments, only: [ :create, :destroy ]
+      resources :returns, controller: "customer_returns", only: [ :new, :create ]
     end
+
+    resources :returns, controller: "customer_returns", only: [ :index, :show ]
   end
 end

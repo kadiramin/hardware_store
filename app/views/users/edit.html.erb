@@ -1,0 +1,14 @@
+<% content_for :title, "Edit #{@user.full_name}" %>
+
+<div class="page-heading">
+  <div>
+    <h1>Edit employee</h1>
+    <p><%= @user.full_name %> / <%= @user.employee_number %></p>
+  </div>
+
+  <div class="heading-actions">
+    <%= link_to "← Employee", employee_path(@user), class: "btn-secondary" %>
+  </div>
+</div>
+
+<%= render "form", user: @user %>

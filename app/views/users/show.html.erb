@@ -1,0 +1,175 @@
+<% content_for :title, @user.full_name %>
+
+<div class="customer-hero">
+  <div class="customer-hero-banner"></div>
+
+  <div class="customer-hero-body">
+    <div class="flex min-w-0 items-end gap-4">
+      <div class="customer-avatar">
+        <%= @user.initials %>
+      </div>
+
+      <div class="min-w-0 pb-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="truncate text-xl sm:text-2xl"><%= @user.full_name %></h1>
+          <span class="badge <%= @user.admin? ? 'badge-danger' : @user.manager? ? 'badge-info' : 'badge-neutral' %>">
+            <%= @user.role_label %>
+          </span>
+          <span class="badge <%= @user.active? ? 'badge-success' : 'badge-danger' %>">
+            <%= @user.active? ? "Active" : "Inactive" %>
+          </span>
+        </div>
+        <p class="mt-1 text-sm text-slate-500">
+          <%= @user.employee_number %> / <%= @user.email %>
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 pb-1">
+      <%= link_to "← Employees", employees_path, class: "btn-secondary" %>
+      <% if current_user.admin? %>
+        <%= link_to "Edit", edit_employee_path(@user), class: "btn-secondary" %>
+
+        <% unless @user == current_user %>
+          <%= button_to "Delete account",
+              employee_path(@user),
+              method: :delete,
+              class: "btn-danger",
+              form: { data: { turbo_confirm: "Delete or deactivate this employee account?" } } %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="dashboard-grid mb-6">
+  <div class="stat-card">
+    <div class="stat-top">
+      <div>
+        <p class="stat-label">Sales recorded</p>
+        <p class="stat-value text-xl"><%= money(@sales_total, @base_currency || "IQD") %></p>
+        <p class="stat-hint"><%= @user.orders.count %> orders</p>
+      </div>
+      <span class="stat-icon emerald">
+        <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-top">
+      <div>
+        <p class="stat-label">Returns handled</p>
+        <p class="stat-value"><%= @user.customer_returns.count %></p>
+        <p class="stat-hint"><%= money(@refunds_total, @base_currency || "IQD") %> refunded</p>
+      </div>
+      <span class="stat-icon rose">
+        <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3" />
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-top">
+      <div>
+        <p class="stat-label">Last sign in</p>
+        <p class="stat-value text-base"><%= @user.last_sign_in_at ? l(@user.last_sign_in_at, format: :long) : "Never" %></p>
+        <p class="stat-hint"><%= @user.sign_in_count %> total sign-ins</p>
+      </div>
+      <span class="stat-icon sky">
+        <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-top">
+      <div>
+        <p class="stat-label">Phone</p>
+        <p class="stat-value text-base"><%= @user.phone.presence || "—" %></p>
+        <p class="stat-hint">Contact number</p>
+      </div>
+      <span class="stat-icon amber">
+        <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+        </svg>
+      </span>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+  <section class="form-section">
+    <div class="mb-4 flex items-center justify-between gap-3">
+      <h2 class="mb-0 border-0 pb-0">Recent sales</h2>
+      <%= link_to "All orders", orders_path, class: "btn-secondary btn-sm" %>
+    </div>
+
+    <% if @orders.any? %>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @orders.each do |order| %>
+              <tr>
+                <td><%= link_to order.order_number, order_path(order), class: "font-semibold text-indigo-700" %></td>
+                <td><%= order.customer.name_for %></td>
+                <td><%= l(order.order_date, format: :short) %></td>
+                <td class="font-semibold"><%= money(order.total, order.currency) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-sm text-slate-500">No sales recorded by this employee yet.</p>
+    <% end %>
+  </section>
+
+  <section class="form-section">
+    <div class="mb-4 flex items-center justify-between gap-3">
+      <h2 class="mb-0 border-0 pb-0">Recent returns</h2>
+      <%= link_to "All returns", returns_path, class: "btn-secondary btn-sm" %>
+    </div>
+
+    <% if @returns.any? %>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Return</th>
+              <th>Order</th>
+              <th>Date</th>
+              <th>Refund</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @returns.each do |customer_return| %>
+              <tr>
+                <td><%= link_to customer_return.return_number, return_path(customer_return), class: "font-semibold text-indigo-700" %></td>
+                <td><%= customer_return.order.order_number %></td>
+                <td><%= l(customer_return.processed_at.to_date, format: :short) %></td>
+                <td class="font-semibold"><%= money(customer_return.refund_amount, customer_return.order.currency) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="text-sm text-slate-500">No returns handled by this employee yet.</p>
+    <% end %>
+  </section>
+</div>

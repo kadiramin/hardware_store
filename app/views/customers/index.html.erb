@@ -8,6 +8,7 @@
 
   <div class="heading-actions">
     <%= link_to "← Dashboard", root_path, class: "btn-secondary" %>
+    <button type="button" class="btn-secondary no-print" onclick="window.print()">Print list</button>
     <%= link_to "+ Add Customer", new_customer_path, class: "btn-primary" %>
   </div>
 </div>
@@ -180,7 +181,9 @@
               <td>
                 <div class="table-actions">
                   <%= link_to "View", customer_path(customer), class: "btn-secondary" %>
-                  <%= link_to "Edit", edit_customer_path(customer), class: "btn-secondary" %>
+                  <% if current_user.manager_or_admin? %>
+                    <%= link_to "Edit", edit_customer_path(customer), class: "btn-secondary" %>
+                  <% end %>
                   <%= link_to "New order", new_order_path(customer_id: customer.id), class: "btn-secondary" %>
                 </div>
               </td>

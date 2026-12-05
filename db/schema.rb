@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_133300) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -93,6 +93,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_133300) do
     t.index ["code"], name: "index_currencies_on_code", unique: true
     t.index ["is_base"], name: "index_currencies_on_one_base_currency", unique: true, where: "(is_base = true)"
     t.check_constraint "decimal_places >= 0 AND decimal_places <= 6", name: "currencies_decimal_places_valid"
+  end
+
+  create_table "customer_returns", force: :cascade do |t|
+    t.bigint "order_id", null: false
+    t.bigint "user_id", null: false
+    t.string "return_number", null: false
+    t.string "refund_method", default: "cash", null: false
+    t.decimal "refund_amount", precision: 16, scale: 2, default: "0.0", null: false
+    t.text "reason", null: false
+    t.text "notes"
+    t.datetime "processed_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_customer_returns_on_order_id"
+    t.index ["return_number"], name: "index_customer_returns_on_return_number", unique: true
+    t.index ["user_id"], name: "index_customer_returns_on_user_id"
+    t.check_constraint "refund_amount >= 0::numeric", name: "customer_returns_refund_amount_nonnegative"
+    t.check_constraint "refund_method::text = ANY (ARRAY['cash'::character varying, 'card'::character varying, 'bank_transfer'::character varying, 'store_credit'::character varying]::text[])", name: "customer_returns_valid_refund_method"
   end
 
   create_table "customers", force: :cascade do |t|
@@ -225,6 +243,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_133300) do
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "user_id"
+    t.decimal "refunded_amount", precision: 16, scale: 2, default: "0.0", null: false
     t.index ["currency_id"], name: "index_orders_on_currency_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["order_date"], name: "index_orders_on_order_date"
@@ -233,9 +253,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_133300) do
     t.index ["payment_type"], name: "index_orders_on_payment_type"
     t.index ["reference_number"], name: "index_orders_on_reference_number"
     t.index ["status"], name: "index_orders_on_status"
+    t.index ["user_id"], name: "index_orders_on_user_id"
     t.check_constraint "amount_paid >= 0::numeric AND balance_due >= 0::numeric", name: "orders_nonnegative_payments"
     t.check_constraint "payment_status::text = ANY (ARRAY['unpaid'::character varying, 'partial'::character varying, 'paid'::character varying]::text[])", name: "orders_valid_payment_status"
     t.check_constraint "payment_type::text = ANY (ARRAY['full'::character varying, 'credit'::character varying]::text[])", name: "orders_valid_payment_type"
+    t.check_constraint "refunded_amount >= 0::numeric", name: "orders_refunded_amount_nonnegative"
     t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'confirmed'::character varying, 'fulfilled'::character varying, 'cancelled'::character varying]::text[])", name: "orders_valid_status"
     t.check_constraint "subtotal >= 0::numeric AND discount_amount >= 0::numeric AND tax_amount >= 0::numeric AND total >= 0::numeric", name: "orders_nonnegative_amounts"
   end
@@ -316,6 +338,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_133300) do
     t.index ["tax_rate_id"], name: "index_products_on_tax_rate_id"
   end
 
+  create_table "return_items", force: :cascade do |t|
+    t.bigint "customer_return_id", null: false
+    t.bigint "order_item_id", null: false
+    t.decimal "quantity", precision: 16, scale: 3, null: false
+    t.decimal "unit_price", precision: 16, scale: 2, null: false
+    t.decimal "line_total", precision: 16, scale: 2, default: "0.0", null: false
+    t.boolean "restock", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["customer_return_id"], name: "index_return_items_on_customer_return_id"
+    t.index ["order_item_id"], name: "index_return_items_on_order_item_id"
+    t.check_constraint "quantity > 0::numeric", name: "return_items_positive_quantity"
+    t.check_constraint "unit_price >= 0::numeric AND line_total >= 0::numeric", name: "return_items_nonnegative_amounts"
+  end
+
   create_table "tax_rates", force: :cascade do |t|
     t.string "code", null: false
     t.string "name", null: false
@@ -353,6 +390,31 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_133300) do
     t.check_constraint "dimension::text = ANY (ARRAY['count'::character varying, 'length'::character varying, 'mass'::character varying, 'volume'::character varying, 'area'::character varying, 'other'::character varying]::text[])", name: "units_dimension_valid"
   end
 
+  create_table "users", force: :cascade do |t|
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.integer "sign_in_count", default: 0, null: false
+    t.datetime "current_sign_in_at"
+    t.datetime "last_sign_in_at"
+    t.string "current_sign_in_ip"
+    t.string "last_sign_in_ip"
+    t.string "full_name", null: false
+    t.string "role", default: "cashier", null: false
+    t.boolean "active", default: true, null: false
+    t.string "phone"
+    t.string "employee_number"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["employee_number"], name: "index_users_on_employee_number", unique: true
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["role"], name: "index_users_on_role"
+    t.check_constraint "role::text = ANY (ARRAY['admin'::character varying, 'manager'::character varying, 'cashier'::character varying]::text[])", name: "users_valid_role"
+  end
+
   create_table "warehouses", force: :cascade do |t|
     t.string "code", null: false
     t.string "name", null: false
@@ -369,6 +431,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_133300) do
   add_foreign_key "barcodes", "products"
   add_foreign_key "categories", "categories", column: "parent_id"
   add_foreign_key "category_translations", "categories"
+  add_foreign_key "customer_returns", "orders"
+  add_foreign_key "customer_returns", "users"
   add_foreign_key "exchange_rates", "currencies", column: "from_currency_id"
   add_foreign_key "exchange_rates", "currencies", column: "to_currency_id"
   add_foreign_key "inventory_balances", "products"
@@ -381,6 +445,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_133300) do
   add_foreign_key "order_items", "product_units"
   add_foreign_key "orders", "currencies"
   add_foreign_key "orders", "customers"
+  add_foreign_key "orders", "users"
   add_foreign_key "payments", "orders"
   add_foreign_key "product_translations", "products"
   add_foreign_key "product_unit_prices", "currencies"
@@ -389,5 +454,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_133300) do
   add_foreign_key "product_units", "units"
   add_foreign_key "products", "categories"
   add_foreign_key "products", "tax_rates"
+  add_foreign_key "return_items", "customer_returns"
+  add_foreign_key "return_items", "order_items"
   add_foreign_key "unit_translations", "units"
 end

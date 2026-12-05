@@ -117,28 +117,46 @@ Clone the repository:
 
 ```bash
 git clone YOUR_REPOSITORY_URL
-cd hardware-store   
-
-
-
+cd hardware-store
 ```
+
 Install dependencies:
 
 ```bash
 bundle install
 ```
 
-Configure the PostgreSQL database credentials using your local Rails database configuration or environment variables.
-
-Create and prepare the database:
+Create your local environment file and set the database password plus the
+employee accounts that `db/seeds.rb` will create:
 
 ```bash
-bin/rails db:prepare   
+cp .env.example .env
+# edit .env with real passwords
 ```
+
+Prepare the database and seed the default data, currencies and employee
+accounts:
+
+```bash
+bin/rails db:prepare
+bin/rails db:seed
+```
+
 Start the Rails server:
 
 ```bash
 bin/rails server
 ```
-Visit: http://localhost:3000
-ZZ
+
+Visit http://localhost:3000 and sign in with one of the accounts from `.env`.
+
+### Employee roles
+
+| Role | Can do |
+| --- | --- |
+| `cashier` | Create sales, add customers, record payments, view/print invoices |
+| `manager` | Everything a cashier can do, plus returns/refunds, employee list, product and order management |
+| `admin` | Everything a manager can do, plus creating/editing/deleting employee accounts |
+
+Accounts cannot be self-registered; an admin creates them from **Employees**.
+

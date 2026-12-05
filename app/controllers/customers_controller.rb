@@ -2,6 +2,7 @@ class CustomersController < ApplicationController
   include Pagination
 
   before_action :set_customer, only: %i[show edit update destroy]
+  before_action :require_manager!, only: %i[edit update destroy]
 
   def index
     @query = params[:q].to_s.strip

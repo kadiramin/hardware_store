@@ -29,12 +29,16 @@
 
     <div class="flex flex-wrap items-center gap-2 pb-1">
       <%= link_to "← Customers", customers_path, class: "btn-secondary" %>
-      <%= link_to "Edit", edit_customer_path(@customer), class: "btn-secondary" %>
+      <% if current_user.manager_or_admin? %>
+        <%= link_to "Edit", edit_customer_path(@customer), class: "btn-secondary" %>
+      <% end %>
       <%= link_to "+ New Order", new_order_path(customer_id: @customer.id), class: "btn-primary" %>
-      <%= button_to "Delete", customer_path(@customer),
-          method: :delete,
-          class: "btn-danger",
-          form: { data: { turbo_confirm: "Delete this customer? This cannot be undone." } } %>
+      <% if current_user.manager_or_admin? %>
+        <%= button_to "Delete", customer_path(@customer),
+            method: :delete,
+            class: "btn-danger",
+            form: { data: { turbo_confirm: "Delete this customer? This cannot be undone." } } %>
+      <% end %>
     </div>
   </div>
 </div>

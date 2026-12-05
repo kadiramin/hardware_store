@@ -5,9 +5,12 @@ class Order < ApplicationRecord
 
   belongs_to :customer
   belongs_to :currency
+  belongs_to :user, optional: true
 
   has_many :order_items, dependent: :destroy
   has_many :payments, dependent: :destroy
+  has_many :customer_returns, dependent: :restrict_with_error
+  has_many :return_items, through: :customer_returns
 
   accepts_nested_attributes_for :order_items,
                                 allow_destroy: true,
@@ -26,6 +29,8 @@ class Order < ApplicationRecord
   validates :tax_amount,
             numericality: { greater_than_or_equal_to: 0 }
   validates :amount_paid,
+            numericality: { greater_than_or_equal_to: 0 }
+  validates :refunded_amount,
             numericality: { greater_than_or_equal_to: 0 }
 
   validate :due_date_must_be_valid
@@ -96,6 +101,22 @@ class Order < ApplicationRecord
 
   def items_quantity
     order_items.sum(:quantity)
+  end
+
+  def net_total
+    [ total.to_d - refunded_amount.to_d, 0 ].max
+  end
+
+  def net_paid
+    [ amount_paid.to_d - refunded_amount.to_d, 0 ].max
+  end
+
+  def refundable_total
+    [ total.to_d - refunded_amount.to_d, 0 ].max
+  end
+
+  def refunded?
+    refunded_amount.to_d.positive?
   end
 
   def recalculate_payments!

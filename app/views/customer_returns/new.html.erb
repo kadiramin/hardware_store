@@ -1,0 +1,132 @@
+<% content_for :title, "Return for #{@order.order_number}" %>
+
+<div class="page-heading">
+  <div>
+    <h1>Accept a return</h1>
+    <p>
+      Order <%= @order.order_number %> / <%= @order.customer.name_for %> /
+      <%= l(@order.order_date, format: :long) %>
+    </p>
+  </div>
+
+  <div class="heading-actions">
+    <%= link_to "← Order", order_path(@order), class: "btn-secondary" %>
+  </div>
+</div>
+
+<%= form_with model: [@order, @customer_return],
+    url: order_returns_path(@order),
+    local: true,
+    class: "registration-form",
+    data: {
+      controller: "return-form",
+      return_form_currency_value: @order.currency.code
+    } do |form| %>
+  <%= render "shared/form_errors", object: @customer_return %>
+
+  <section class="form-section">
+    <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h2 class="mb-0 border-0 pb-0">Choose items to return</h2>
+        <p class="help-text mt-1">Enter the quantity returned. Only returnable quantities are accepted.</p>
+      </div>
+
+      <div class="text-end">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Refund total</p>
+        <p class="text-xl font-bold text-slate-900" data-return-form-target="total">0.00 <%= @order.currency.code %></p>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Sold</th>
+            <th>Already returned</th>
+            <th>Returnable</th>
+            <th>Unit price</th>
+            <th>Return qty</th>
+            <th>Restock</th>
+            <th>Line refund</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <%= form.fields_for :return_items do |item_form| %>
+            <% order_item = item_form.object.order_item %>
+            <tr data-return-form-target="row" data-unit-price="<%= order_item.unit_price %>">
+              <td>
+                <p class="table-title"><%= order_item.product_name %></p>
+                <p class="table-subtitle"><%= order_item.unit_name %> / SKU <%= order_item.product.sku %></p>
+                <%= item_form.hidden_field :order_item_id %>
+              </td>
+              <td><%= order_item.quantity.to_f %></td>
+              <td><%= order_item.returned_quantity.to_f %></td>
+              <td class="font-semibold"><%= order_item.returnable_quantity.to_f %></td>
+              <td><%= money(order_item.unit_price, @order.currency) %></td>
+              <td class="w-32">
+                <%= item_form.number_field :quantity,
+                    min: 0,
+                    max: order_item.returnable_quantity,
+                    step: "0.001",
+                    class: "w-full",
+                    data: {
+                      return_form_target: "quantity",
+                      action: "input->return-form#recalculate"
+                    } %>
+              </td>
+              <td>
+                <label class="inline-flex items-center gap-2 text-sm">
+                  <%= item_form.check_box :restock %>
+                  <span>Restock</span>
+                </label>
+              </td>
+              <td class="font-semibold" data-return-form-target="lineTotal">0.00</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <% unless @order.fulfilled? %>
+      <p class="help-text mt-3">
+        This order is not marked as fulfilled, so returned items will not be added back to stock.
+      </p>
+    <% end %>
+  </section>
+
+  <section class="form-section">
+    <h2>Refund details</h2>
+
+    <div class="form-grid">
+      <div class="field">
+        <%= form.label :refund_method, "Refund method" %>
+        <%= form.select :refund_method,
+            CustomerReturn.refund_method_options,
+            {},
+            class: "w-full" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :reason, "Reason for return" %>
+        <%= form.text_area :reason, rows: 3, required: true, placeholder: "Why is the customer returning these items?" %>
+      </div>
+    </div>
+
+    <div class="field">
+      <%= form.label :notes, "Internal notes" %>
+      <%= form.text_area :notes, rows: 2, placeholder: "Optional note for the return record" %>
+    </div>
+
+    <div class="rounded-[2px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+      The refund is calculated from the returned quantities. The order can be refunded up to
+      <strong><%= money(@order.refundable_total, @order.currency) %></strong> in total.
+    </div>
+  </section>
+
+  <div class="form-actions">
+    <%= link_to "Cancel", order_path(@order), class: "btn-secondary" %>
+    <%= form.submit "Accept return & record refund", class: "btn-primary" %>
+  </div>
+<% end %>

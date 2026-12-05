@@ -20,6 +20,8 @@ en:
   suppliers: "Suppliers"
   settings: "Settings"
   logout: "Logout"
+  employees: "Employees"
+  returns_refunds: "Returns & refunds"
   language: "Language"
   new_product: "New Product"
   search: "Search"

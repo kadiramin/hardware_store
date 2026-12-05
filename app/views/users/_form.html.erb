@@ -1,0 +1,71 @@
+<%= form_with model: user, local: true, class: "registration-form" do |form| %>
+  <%= render "shared/form_errors", object: user %>
+
+  <section class="form-section">
+    <h2>Employee details</h2>
+
+    <div class="form-grid">
+      <div class="field">
+        <%= form.label :full_name, "Full name" %>
+        <%= form.text_field :full_name, required: true, placeholder: "e.g. Sara Hassan" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :email, "Sign-in email" %>
+        <%= form.email_field :email, required: true, placeholder: "name@hardware.local", autocomplete: "off" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :phone, "Phone" %>
+        <%= form.telephone_field :phone, placeholder: "07XX XXX XXXX" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :employee_number, "Employee number" %>
+        <%= form.text_field :employee_number, placeholder: "Generated if left blank" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :role, "Role" %>
+        <%= form.select :role,
+            User::ROLES.map { |role| [role.capitalize, role] },
+            {},
+            class: "w-full" %>
+        <p class="help-text">
+          Cashiers can create sales only. Managers can handle returns and refunds. Admins can also manage employees.
+        </p>
+      </div>
+
+      <div class="field checkbox-field">
+        <%= form.check_box :active %>
+        <%= form.label :active, "Account is active and can sign in" %>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2><%= user.new_record? ? "Password" : "Change password" %></h2>
+
+    <div class="form-grid">
+      <div class="field">
+        <%= form.label :password, user.new_record? ? "Password" : "New password" %>
+        <%= form.password_field :password,
+            required: user.new_record?,
+            autocomplete: "new-password",
+            placeholder: user.new_record? ? "At least 8 characters" : "Leave blank to keep current password" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :password_confirmation, "Confirm password" %>
+        <%= form.password_field :password_confirmation,
+            required: user.new_record?,
+            autocomplete: "new-password" %>
+      </div>
+    </div>
+  </section>
+
+  <div class="form-actions">
+    <%= link_to "Cancel", user.new_record? ? employees_path : employee_path(user), class: "btn-secondary" %>
+    <%= form.submit user.new_record? ? "Create employee" : "Save changes", class: "btn-primary" %>
+  </div>
+<% end %>

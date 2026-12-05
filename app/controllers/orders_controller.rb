@@ -1,8 +1,9 @@
 class OrdersController < ApplicationController
   include Pagination
 
-  before_action :set_order, only: %i[show edit update destroy fulfill cancel]
+  before_action :set_order, only: %i[show edit update destroy fulfill cancel invoice]
   before_action :load_form_data, only: %i[new create edit update]
+  before_action :require_manager!, only: %i[edit update destroy cancel]
 
   def index
     @query = params[:q].to_s.strip
@@ -21,6 +22,7 @@ class OrdersController < ApplicationController
     @stats = {
       total: Order.count,
       sales: Order.where.not(status: "cancelled").sum(:total),
+      refunds: Order.sum(:refunded_amount),
       credit_outstanding: Order.open_credit.sum(:balance_due),
       unpaid_count: Order.where(payment_status: %w[unpaid partial]).where.not(status: "cancelled").count
     }
@@ -28,6 +30,12 @@ class OrdersController < ApplicationController
 
   def show
     @payment = Payment.new(order: @order, paid_on: Date.current)
+    @customer_returns = @order.customer_returns.includes(:user, :return_items).recent
+  end
+
+  def invoice
+    @summary = params[:summary].present?
+    render :invoice, layout: "invoice"
   end
 
   def new
@@ -44,6 +52,7 @@ class OrdersController < ApplicationController
 
   def create
     @order = Order.new(order_params)
+    @order.user = current_user
 
     if @order.save
       record_initial_payment

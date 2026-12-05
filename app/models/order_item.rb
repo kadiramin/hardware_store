@@ -1,6 +1,7 @@
 class OrderItem < ApplicationRecord
   belongs_to :order
   belongs_to :product_unit
+  has_many :return_items, dependent: :restrict_with_error
 
   before_validation :calculate_line_total
 
@@ -30,6 +31,18 @@ class OrderItem < ApplicationRecord
 
   def base_quantity
     quantity.to_d * product_unit.conversion_factor.to_d
+  end
+
+  def returned_quantity
+    return_items.sum(:quantity)
+  end
+
+  def returnable_quantity
+    [ quantity.to_d - returned_quantity, 0 ].max
+  end
+
+  def returnable?
+    returnable_quantity.positive?
   end
 
   private

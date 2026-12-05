@@ -62,3 +62,26 @@ ActiveRecord.verify_foreign_keys_for_fixtures = false
 
 # Localized routes need a locale when called from tests rather than controllers.
 Rails.application.routes.default_url_options[:locale] = I18n.default_locale
+
+# Sign integration tests in as an admin so role-protected actions can be tested.
+module AuthenticatedIntegrationTest
+  extend ActiveSupport::Concern
+
+  included do
+    include Devise::Test::IntegrationHelpers
+
+    setup do
+      @signed_in_user = User.find_or_create_by!(email: "admin@test.local") do |user|
+        user.full_name = "Test Admin"
+        user.role = "admin"
+        user.active = true
+        user.password = "password123"
+        user.password_confirmation = "password123"
+      end
+
+      sign_in @signed_in_user
+    end
+  end
+end
+
+ActionDispatch::IntegrationTest.include(AuthenticatedIntegrationTest)

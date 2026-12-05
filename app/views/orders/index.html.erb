@@ -8,6 +8,7 @@
 
   <div class="heading-actions">
     <%= link_to "← Dashboard", root_path, class: "btn-secondary" %>
+    <button type="button" class="btn-secondary no-print" onclick="window.print()">Print list</button>
     <%= link_to "+ New Order", new_order_path, class: "btn-primary" %>
   </div>
 </div>
@@ -33,7 +34,7 @@
       <div>
         <p class="stat-label">Sales value</p>
         <p class="stat-value text-xl"><%= money(@stats[:sales], @base_currency || "IQD") %></p>
-        <p class="stat-hint">Excluding cancelled orders</p>
+        <p class="stat-hint">Excluding cancelled / <%= money(@stats[:refunds], @base_currency || "IQD") %> refunded</p>
       </div>
       <span class="stat-icon emerald">
         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -180,7 +181,13 @@
               <td>
                 <div class="table-actions">
                   <%= link_to "View", order_path(order), class: "btn-secondary" %>
-                  <%= link_to "Edit", edit_order_path(order), class: "btn-secondary" %>
+                  <%= link_to "Invoice", invoice_order_path(order, print: 1),
+                      class: "btn-secondary",
+                      target: "_blank",
+                      rel: "noopener" %>
+                  <% if current_user.manager_or_admin? %>
+                    <%= link_to "Edit", edit_order_path(order), class: "btn-secondary" %>
+                  <% end %>
                 </div>
               </td>
             </tr>

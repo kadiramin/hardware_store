@@ -9,7 +9,12 @@ gem "turbo-rails"
 gem "stimulus-rails"
 gem "jbuilder"
 
-# gem "bcrypt", "~> 3.1.7"
+# Authentication and role-based access.
+gem "devise", "~> 5.0"
+gem "bcrypt", "~> 3.1"
+
+# Load local environment variables (database and seeded account passwords).
+gem "dotenv-rails"
 
 gem "tzinfo-data", platforms: %i[windows jruby]
 
@@ -46,4 +51,4 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "tailwindcss-rails", ">= 4.7"   
+gem "tailwindcss-rails", ">= 4.7"

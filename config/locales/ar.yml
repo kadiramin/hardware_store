@@ -20,6 +20,8 @@ ar:
   suppliers: "الموردون"
   settings: "الإعدادات"
   logout: "تسجيل الخروج"
+  employees: "الموظفون"
+  returns_refunds: "المرتجعات والمبالغ المستردة"
   language: "اللغة"
   new_product: "إضافة منتج جديد"
   search: "بحث"

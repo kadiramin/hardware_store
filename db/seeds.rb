@@ -179,3 +179,47 @@ ActiveRecord::Base.transaction do
 end
 
 puts "Default currencies, warehouse and tax rate are ready!"
+
+# ==========================================
+# EMPLOYEE ACCOUNTS
+# ==========================================
+# Credentials live in .env (git-ignored). Copy .env.example to .env and
+# change the passwords before using the app anywhere but a local machine.
+
+accounts = [
+  {
+    role: "admin",
+    email: ENV["ADMIN_EMAIL"],
+    password: ENV["ADMIN_PASSWORD"],
+    full_name: ENV["ADMIN_NAME"].presence || "Store Administrator"
+  },
+  {
+    role: "manager",
+    email: ENV["MANAGER_EMAIL"],
+    password: ENV["MANAGER_PASSWORD"],
+    full_name: ENV["MANAGER_NAME"].presence || "Store Manager"
+  },
+  {
+    role: "cashier",
+    email: ENV["CASHIER_EMAIL"],
+    password: ENV["CASHIER_PASSWORD"],
+    full_name: ENV["CASHIER_NAME"].presence || "Counter Cashier"
+  }
+]
+
+accounts.each do |account|
+  if account[:email].blank? || account[:password].blank?
+    warn "Skipping #{account[:role]} account: set its email and password in .env"
+    next
+  end
+
+  user = User.find_or_initialize_by(email: account[:email].to_s.strip.downcase)
+  user.full_name = account[:full_name]
+  user.role = account[:role]
+  user.active = true
+  user.password = account[:password]
+  user.password_confirmation = account[:password]
+  user.save!
+end
+
+puts "Employee accounts are ready: #{User.order(:role).pluck(:email).join(', ')}"

@@ -1,5 +1,6 @@
 class PaymentsController < ApplicationController
   before_action :set_order
+  before_action :require_manager!, only: %i[destroy]
 
   def create
     @payment = @order.payments.new(payment_params)
