@@ -11,7 +11,7 @@ class ProductRegistrationsController < ApplicationController
     ).call
 
     redirect_to product_path(@product),
-                notice: "Product registered successfully. SKU: #{@product.sku}"
+                notice: helpers.t("flash.product_registered", sku: @product.sku)
 
   rescue ActiveRecord::RecordInvalid => e
     @errors = e.record.errors.full_messages

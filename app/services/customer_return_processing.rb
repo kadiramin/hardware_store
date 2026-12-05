@@ -8,7 +8,7 @@ class CustomerReturnProcessing
   end
 
   def call
-    raise Error, "Select at least one item to return." if @customer_return.return_items.empty?
+    raise Error, I18n.t("service_errors.return_no_items") if @customer_return.return_items.empty?
 
     CustomerReturn.transaction do
       @customer_return.save!
@@ -17,7 +17,7 @@ class CustomerReturnProcessing
       refund_amount = @customer_return.return_items.sum(:line_total).round(2)
 
       if refund_amount > @order.refundable_total
-        raise Error, "The refund cannot be more than the remaining refundable balance."
+        raise Error, I18n.t("service_errors.refund_exceeds_balance")
       end
 
       @customer_return.update!(
@@ -40,7 +40,7 @@ class CustomerReturnProcessing
     return if items_to_restock.empty?
     return unless @order.fulfilled?
 
-    raise Error, "Create an active warehouse before restocking returned items." unless @warehouse
+    raise Error, I18n.t("service_errors.no_active_warehouse_restock") unless @warehouse
 
     items_to_restock.each { |item| restock_item!(item) }
   end

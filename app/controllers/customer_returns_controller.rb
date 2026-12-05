@@ -38,7 +38,7 @@ class CustomerReturnsController < ApplicationController
     CustomerReturnProcessing.new(@customer_return).call
 
     redirect_to return_path(@customer_return),
-                notice: "Return #{@customer_return.return_number} was accepted and the refund was recorded."
+                notice: helpers.t("flash.return_accepted", number: @customer_return.return_number)
   rescue ActiveRecord::RecordInvalid => e
     @customer_return = e.record
     @customer_return.user = current_user
@@ -82,7 +82,7 @@ class CustomerReturnsController < ApplicationController
   def ensure_order_can_be_returned
     return unless @order.cancelled?
 
-    redirect_to order_path(@order), alert: "Cancelled orders cannot be returned."
+    redirect_to order_path(@order), alert: helpers.t("flash.cancelled_cannot_return")
   end
 
   def search_returns(scope, query)

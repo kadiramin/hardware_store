@@ -41,7 +41,7 @@ class UsersController < ApplicationController
 
     if @user.save
       redirect_to employee_path(@user),
-                  notice: "Employee account for #{@user.full_name} was created."
+                  notice: helpers.t("flash.employee_created", name: @user.full_name)
     else
       render :new, status: :unprocessable_entity
     end
@@ -56,7 +56,7 @@ class UsersController < ApplicationController
     attributes = attributes.except(:password, :password_confirmation) if attributes[:password].blank?
 
     if @user.update(attributes)
-      redirect_to employee_path(@user), notice: "Employee account was updated."
+      redirect_to employee_path(@user), notice: helpers.t("flash.employee_updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -64,13 +64,13 @@ class UsersController < ApplicationController
 
   def destroy
     if @user == current_user
-      redirect_to employees_path, alert: "You cannot delete your own account."
+      redirect_to employees_path, alert: helpers.t("flash.cannot_delete_self")
     elsif @user.orders.exists? || @user.customer_returns.exists?
       @user.update!(active: false)
       redirect_to employees_path,
-                  notice: "#{@user.full_name} has sales history, so the account was deactivated instead of deleted."
+                  notice: helpers.t("flash.employee_deactivated", name: @user.full_name)
     elsif @user.destroy
-      redirect_to employees_path, notice: "Employee account was deleted."
+      redirect_to employees_path, notice: helpers.t("flash.employee_deleted")
     else
       redirect_to employees_path, alert: @user.errors.full_messages.to_sentence
     end

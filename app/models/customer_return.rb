@@ -27,12 +27,12 @@ class CustomerReturn < ApplicationRecord
   end
 
   def refund_method_label
-    refund_method.tr("_", " ").split.map(&:capitalize).join(" ")
+    I18n.t("refund_methods.#{refund_method}", default: refund_method.humanize)
   end
 
   def self.refund_method_options
     REFUND_METHODS.map do |method|
-      [ method.tr("_", " ").split.map(&:capitalize).join(" "), method ]
+      [ I18n.t("refund_methods.#{method}", default: method.humanize), method ]
     end
   end
 

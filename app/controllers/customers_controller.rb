@@ -54,7 +54,7 @@ class CustomersController < ApplicationController
 
     if @customer.save
       redirect_to customer_path(@customer),
-                  notice: "Customer #{@customer.customer_number} was created successfully."
+                  notice: helpers.t("flash.customer_created", number: @customer.customer_number)
     else
       render :new, status: :unprocessable_entity
     end
@@ -66,7 +66,7 @@ class CustomersController < ApplicationController
   def update
     if @customer.update(customer_params)
       redirect_to customer_path(@customer),
-                  notice: "Customer details were updated."
+                  notice: helpers.t("flash.customer_updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -74,11 +74,11 @@ class CustomersController < ApplicationController
 
   def destroy
     if @customer.destroy
-      redirect_to customers_path, notice: "Customer was deleted."
+      redirect_to customers_path, notice: helpers.t("flash.customer_deleted")
     else
       redirect_to customer_path(@customer),
                   alert: @customer.errors.full_messages.to_sentence.presence ||
-                         "This customer has orders and cannot be deleted."
+                         helpers.t("flash.customer_has_orders")
     end
   end
 

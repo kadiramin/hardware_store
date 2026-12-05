@@ -35,12 +35,12 @@ class ApplicationController < ActionController::Base
   def require_manager!
     return if current_user&.manager_or_admin?
 
-    redirect_to root_path, alert: "Only a manager or admin can perform that action."
+    redirect_to root_path, alert: I18n.t("flash.manager_only")
   end
 
   def require_admin!
     return if current_user&.admin?
 
-    redirect_to root_path, alert: "Only an admin can manage employee accounts."
+    redirect_to root_path, alert: I18n.t("flash.admin_only")
   end
 end

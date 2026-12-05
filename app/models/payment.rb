@@ -18,7 +18,7 @@ class Payment < ApplicationRecord
   scope :recent, -> { order(paid_on: :desc, created_at: :desc) }
 
   def method_label
-    payment_method.tr("_", " ").split.map(&:capitalize).join(" ")
+    I18n.t("payment_methods.#{payment_method}", default: payment_method.humanize)
   end
 
   private

@@ -52,7 +52,7 @@ class User < ApplicationRecord
   end
 
   def role_label
-    role.capitalize
+    I18n.t("roles.#{role}", default: role.humanize)
   end
 
   def initials

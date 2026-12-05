@@ -17,7 +17,7 @@ module OrdersHelper
 
   def order_payment_method_options
     Payment::PAYMENT_METHODS.map do |method|
-      [ method.tr("_", " ").split.map(&:capitalize).join(" "), method ]
+      [ I18n.t("payment_methods.#{method}", default: method.humanize), method ]
     end
   end
 end
