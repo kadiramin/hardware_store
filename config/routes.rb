@@ -25,5 +25,7 @@ Rails.application.routes.draw do
     end
 
     resources :returns, controller: "customer_returns", only: [ :index, :show ]
+
+    resources :imports, only: [ :new, :create ]
   end
 end

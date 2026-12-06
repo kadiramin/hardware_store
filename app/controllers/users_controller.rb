@@ -38,6 +38,8 @@ class UsersController < ApplicationController
 
   def create
     @user = User.new(user_params)
+    @user.role = protected_role if protected_role
+    @user.active = active_param unless active_param.nil?
 
     if @user.save
       redirect_to employee_path(@user),
@@ -52,8 +54,12 @@ class UsersController < ApplicationController
 
   def update
     attributes = user_params
-    attributes = attributes.except(:role, :active) if @user == current_user
     attributes = attributes.except(:password, :password_confirmation) if attributes[:password].blank?
+
+    unless @user == current_user
+      attributes[:role] = protected_role if protected_role
+      attributes[:active] = active_param unless active_param.nil?
+    end
 
     if @user.update(attributes)
       redirect_to employee_path(@user), notice: helpers.t("flash.employee_updated")
@@ -87,11 +93,23 @@ class UsersController < ApplicationController
       :full_name,
       :email,
       :phone,
-      :role,
-      :active,
       :employee_number,
       :password,
       :password_confirmation
     )
+  end
+
+  # Role and active flag are assigned explicitly after authorization checks
+  # instead of being mass-assigned through strong parameters.
+  def protected_role
+    role = params.dig(:user, :role)
+    role if User::ROLES.include?(role)
+  end
+
+  def active_param
+    active = params.dig(:user, :active)
+    return nil if active.nil?
+
+    ActiveModel::Type::Boolean.new.cast(active)
   end
 end

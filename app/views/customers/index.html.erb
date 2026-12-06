@@ -10,6 +10,7 @@
     <%= link_to t("common.back_dashboard"), root_path, class: "btn-secondary" %>
     <button type="button" class="btn-secondary no-print" onclick="window.print()"><%= t("common.print_list") %></button>
     <%= link_to t("common.new_customer"), new_customer_path, class: "btn-primary" %>
+    <%= link_to t("import_data"), new_import_path(import_type: :customers), class: "btn-secondary" %>
   </div>
 </div>
 
