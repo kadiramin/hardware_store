@@ -23,6 +23,7 @@ ar:
   returns_refunds: "المرتجعات والمبالغ المستردة"
   language: "اللغة"
   new_product: "إضافة منتج جديد"
+  import_data: "استيراد البيانات"
   search: "بحث"
   toggle_sidebar: "تبديل الشريط الجانبي"
   close_sidebar: "إغلاق الشريط الجانبي"
@@ -291,6 +292,8 @@ ar:
     status: "الحالة"
     stock: "المخزون"
     balance: "الرصيد"
+    import_type: "نوع البيانات المراد استيرادها"
+    select_file: "اختر ملف إكسل أو سي إس في"
 
   placeholders:
     full_name: "مثال: أحمد علي حسن"
@@ -326,6 +329,7 @@ ar:
     select_product: "اختر منتجاً"
     select_category: "اختر التصنيف"
     select_unit: "اختر الوحدة"
+    import_file: "ملف .xlsx أو .xls أو .csv يحتوي على صف عناوين أعمدة"
 
   help:
     products: "ابحث في الدليل، وصفِّ حسب التصنيف، وراجع إعدادات المخزون."
@@ -359,6 +363,8 @@ ar:
     latest_invoices: "أحدث فواتير العملاء وحالة الدفع."
     order_history: "الفواتير والمراجع وحالة الدفع لهذا العميل."
     no_low_stock: "لا توجد أرصدة منخفضة مسجلة."
+    import_data: "استيراد العملاء أو الموظفين من ملف إكسل (.xlsx، .xls) أو سي إس في. يجب أن يحتوي الصف الأول على عناوين الأعمدة."
+    sample_files: "ملفات بيانات تجريبية متوفرة في ~/Documents/hardware_store/ لاختبار الاستيراد."
 
   stats:
     total_products: "إجمالي المنتجات"
@@ -571,6 +577,7 @@ ar:
     sign_in: "تسجيل الدخول"
     reset_password: "إعادة تعيين كلمة المرور"
     choose_new_password: "اختيار كلمة مرور جديدة"
+    import: "استيراد البيانات"
 
   headings:
     counter_open: "المتجر مفتوح."
@@ -582,6 +589,9 @@ ar:
     new_employee: "موظف جديد"
     edit_employee: "تعديل موظف"
     employee_details: "بيانات الموظف"
+    import_data: "استيراد البيانات"
+    import_file: "استيراد ملف"
+    sample_files: "ملفات نموذجية"
     password: "كلمة المرور"
     change_password: "تغيير كلمة المرور"
     recent_sales: "أحدث المبيعات"
@@ -780,6 +790,18 @@ ar:
     returns: "تم العثور على %{count} مرتجع"
     units_returned: "%{count} وحدة مرتجعة"
     unpaid_orders: "%{count} غير مدفوع أو جزئي"
+
+  imports:
+    please_select_file: "الرجاء اختيار ملف للاستيراد."
+    invalid_type: "نوع استيراد غير صحيح."
+    import_button: "استيراد البيانات"
+    types:
+      customers: "العملاء"
+      employees: "الموظفون"
+      products: "المنتجات"
+    customers_preview: "10 ملفات عملاء تجريبية"
+    employees_preview: "3 حسابات موظفين تجريبية"
+    products_preview: "مخزون سباكة تجريبي"
 
   service_errors:
     order_already_fulfilled: "تم تنفيذ الطلب مسبقاً."

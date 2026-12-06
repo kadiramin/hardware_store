@@ -12,6 +12,9 @@
     <% if current_user.manager_or_admin? %>
       <%= link_to t("common.register_new_product"), new_product_registration_path, class: "btn-primary" %>
     <% end %>
+    <% if current_user.admin? %>
+      <%= link_to t("import_data"), new_import_path(import_type: :products), class: "btn-secondary" %>
+    <% end %>
   </div>
 </div>
 

@@ -1,0 +1,77 @@
+<% content_for :title, t("page_titles.import") %>
+
+<div class="page-heading">
+  <div>
+    <h1><%= t("headings.import_data") %></h1>
+    <p><%= t("help.import_data") %></p>
+  </div>
+
+  <div class="heading-actions">
+    <%= link_to t("common.back_dashboard"), root_path, class: "btn-secondary" %>
+  </div>
+</div>
+
+<section class="form-section">
+  <div class="mb-4 flex items-center justify-between gap-3">
+    <h2 class="mb-0 border-0 pb-0"><%= t("headings.import_file") %></h2>
+  </div>
+
+  <%= form_with url: imports_path, method: :post, class: "space-y-4" do %>
+    <div class="field">
+      <%= label_tag :import_type, t("fields.import_type") %>
+      <%= select_tag :import_type,
+          options_for_select([
+            [t("imports.types.customers"), "customers"],
+            [t("imports.types.employees"), "employees"],
+            [t("imports.types.products"), "products"]
+          ]),
+          class: "w-full" %>
+    </div>
+
+    <div class="field">
+      <%= label_tag :file, t("fields.select_file") %>
+      <%= file_field_tag :file, accept: ".xlsx,.xls,.csv", class: "block w-full" %>
+      <p class="table-subtitle mt-1"><%= t("placeholders.import_file") %></p>
+    </div>
+
+    <div class="form-actions">
+      <%= link_to t("common.cancel"), root_path, class: "btn-secondary" %>
+      <%= submit_tag t("imports.import_button"), class: "btn-primary" %>
+    </div>
+  <% end %>
+</section>
+
+<section class="form-section mt-8">
+  <h2 class="mb-4 border-0 pb-0"><%= t("headings.sample_files") %></h2>
+  <p><%= t("help.sample_files") %></p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="stat-card p-4">
+      <h3 class="text-sm font-semibold mb-2">customers.csv</h3>
+      <p class="text-xs text-slate-500 mb-3"><%= t("imports.customers_preview") %></p>
+      <ul class="text-xs text-slate-600 space-y-1">
+        <li>first_name, last_name, email, phone</li>
+        <li>address, postcode, company</li>
+        <li>customer_type, credit_limit</li>
+      </ul>
+    </div>
+
+    <div class="stat-card p-4">
+      <h3 class="text-sm font-semibold mb-2">employees.csv</h3>
+      <p class="text-xs text-slate-500 mb-3"><%= t("imports.employees_preview") %></p>
+      <ul class="text-xs text-slate-600 space-y-1">
+        <li>first_name, last_name, email, phone</li>
+        <li>role, department, start_date</li>
+      </ul>
+    </div>
+
+    <div class="stat-card p-4">
+      <h3 class="text-sm font-semibold mb-2">plumbing_inventory.cvs</h3>
+      <p class="text-xs text-slate-500 mb-3"><%= t("imports.products_preview") %></p>
+      <ul class="text-xs text-slate-600 space-y-1">
+        <li>sku, name, category, brand</li>
+        <li>price_gbp, in_stock</li>
+      </ul>
+    </div>
+  </div>
+</section>

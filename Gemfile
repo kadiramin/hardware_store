@@ -1,8 +1,8 @@
 source "https://rubygems.org"
 
-gem "rails", "~> 8.1.4", ">= 8.1.4.1"
+gem "rails", ">= 8.1"
 gem "propshaft"
-gem "pg", "~> 1.1"
+gem "pg"
 gem "puma", ">= 5.0"
 gem "importmap-rails"
 gem "turbo-rails"
@@ -10,8 +10,8 @@ gem "stimulus-rails"
 gem "jbuilder"
 
 # Authentication and role-based access.
-gem "devise", "~> 5.0"
-gem "bcrypt", "~> 3.1"
+gem "devise"
+gem "bcrypt"
 
 # Load local environment variables (database and seeded account passwords).
 gem "dotenv-rails"
@@ -34,6 +34,10 @@ gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing", ">= 2.0.1"
+
+# Read Excel (.xlsx, .xls) and CSV files for data import.
+gem "roo"
+gem "csv"
 
 group :development, :test do
   gem "debug", platforms: %i[mri windows], require: "debug/prelude"

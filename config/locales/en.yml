@@ -23,6 +23,7 @@ en:
   returns_refunds: "Returns & refunds"
   language: "Language"
   new_product: "New Product"
+  import_data: "Import Data"
   search: "Search"
   toggle_sidebar: "Toggle sidebar"
   close_sidebar: "Close sidebar"
@@ -291,6 +292,8 @@ en:
     status: "Status"
     stock: "Stock"
     balance: "Balance"
+    import_type: "Import data type"
+    select_file: "Select Excel or CSV file"
 
   placeholders:
     full_name: "e.g. Ahmed Ali Hassan"
@@ -316,6 +319,8 @@ en:
     return_search: "Return number, order number, customer name or phone"
     return_reason: "Why is the customer returning these items?"
     return_notes: "Optional note for the return record"
+    import_data: "Import customers or employees from an Excel (.xlsx, .xls) or CSV file. The first row must contain column headers."
+    sample_files: "Sample data files are available in ~/Documents/hardware_store/ for testing the import."
     payment_reference: "Receipt / transfer reference"
     payment_notes: "Optional note"
     your_password: "Your password"
@@ -326,6 +331,7 @@ en:
     select_product: "Select a product"
     select_category: "Select category"
     select_unit: "Select unit"
+    import_file: ".xlsx, .xls or .csv file with a header row"
 
   help:
     products: "Search the catalogue, filter by category and review stock settings."
@@ -567,6 +573,7 @@ en:
     employee_new: "New Employee"
     employee_edit: "Edit %{name}"
     invoice: "Invoice %{number}"
+    import: "Import Data"
     invoice_summary: "Invoice summary %{number}"
     sign_in: "Sign in"
     reset_password: "Reset password"
@@ -582,6 +589,9 @@ en:
     new_employee: "New employee"
     edit_employee: "Edit employee"
     employee_details: "Employee details"
+    import_data: "Import Data"
+    import_file: "Import File"
+    sample_files: "Sample Files"
     password: "Password"
     change_password: "Change password"
     recent_sales: "Recent sales"
@@ -793,3 +803,15 @@ en:
     product_unit_required: "At least one product unit is required"
     duplicate_unit: "A product cannot have the same unit more than once"
     exactly_one_base_unit: "Exactly one base unit is required"
+
+  imports:
+    please_select_file: "Please select a file to import."
+    invalid_type: "Invalid import type selected."
+    import_button: "Import Data"
+    types:
+      customers: "Customers"
+      employees: "Employees"
+      products: "Products"
+    customers_preview: "10 sample customer profiles"
+    employees_preview: "3 sample employee accounts"
+    products_preview: "Sample plumbing inventory"
