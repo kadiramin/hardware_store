@@ -254,6 +254,8 @@ ar:
     confirm_password: "تأكيد كلمة المرور"
     confirm_new_password: "تأكيد كلمة المرور الجديدة"
     customer: "العميل"
+    walk_in_customer_name: "اسم العميل غير المسجل"
+    walk_in_customer_phone: "هاتف العميل غير المسجل"
     customer_reference: "مرجع طلب العميل"
     order_date: "تاريخ الطلب"
     order_status: "حالة الطلب"
@@ -330,6 +332,9 @@ ar:
     select_category: "اختر التصنيف"
     select_unit: "اختر الوحدة"
     import_file: "ملف .xlsx أو .xls أو .csv يحتوي على صف عناوين أعمدة"
+    walk_in_customer_name: "اسم العميل غير المسجل"
+    walk_in_customer_phone: "هاتف العميل غير المسجل"
+    order_number_prefix: "بادئة رقم الطلب"
 
   help:
     products: "ابحث في الدليل، وصفِّ حسب التصنيف، وراجع إعدادات المخزون."
@@ -365,6 +370,7 @@ ar:
     no_low_stock: "لا توجد أرصدة منخفضة مسجلة."
     import_data: "استيراد العملاء أو الموظفين من ملف إكسل (.xlsx، .xls) أو سي إس في. يجب أن يحتوي الصف الأول على عناوين الأعمدة."
     sample_files: "ملفات بيانات تجريبية متوفرة في ~/Documents/hardware_store/ لاختبار الاستيراد."
+    walk_in_customer: "أدخل اسم وهاتف لعميل غير مسجل. سيتم إنشاء ملف عميل تلقائياً."
 
   stats:
     total_products: "إجمالي المنتجات"
@@ -465,6 +471,10 @@ ar:
     bank_transfer: "تحويل بنكي"
     card: "بطاقة"
     cheque: "شيك"
+
+  order_prefixes:
+    ord: "طلب (ORD-)"
+    job: "مرجع وظيفة (JOB-)"
 
   refund_methods:
     cash: "نقداً"
@@ -740,6 +750,9 @@ ar:
     return_order_line: "المرتجع %{return_number} / الطلب %{order_number}"
     no_phone: "بدون هاتف"
     units: "وحدات"
+    walk_in_customer_name: "اسم العميل غير المسجل"
+    walk_in_customer_phone: "هاتف العميل غير المسجل"
+    walk_in_customer: "عميل غير مسجل"
 
   price_types:
     purchase: "شراء"

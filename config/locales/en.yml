@@ -254,6 +254,8 @@ en:
     confirm_password: "Confirm password"
     confirm_new_password: "Confirm new password"
     customer: "Customer"
+    walk_in_customer_name: "Walk-in Customer Name"
+    walk_in_customer_phone: "Walk-in Customer Phone"
     customer_reference: "Customer order reference"
     order_date: "Order date"
     order_status: "Order status"
@@ -321,6 +323,7 @@ en:
     return_notes: "Optional note for the return record"
     import_data: "Import customers or employees from an Excel (.xlsx, .xls) or CSV file. The first row must contain column headers."
     sample_files: "Sample data files are available in ~/Documents/hardware_store/ for testing the import."
+    walk_in_customer: "Enter a name and phone for a customer who is not yet registered. A walk-in profile will be created automatically."
     payment_reference: "Receipt / transfer reference"
     payment_notes: "Optional note"
     your_password: "Your password"
@@ -332,6 +335,8 @@ en:
     select_category: "Select category"
     select_unit: "Select unit"
     import_file: ".xlsx, .xls or .csv file with a header row"
+    walk_in_customer_name: "e.g. John Smith"
+    walk_in_customer_phone: "07XX XXX XXXX"
 
   help:
     products: "Search the catalogue, filter by category and review stock settings."
@@ -465,6 +470,10 @@ en:
     bank_transfer: "Bank Transfer"
     card: "Card"
     cheque: "Cheque"
+
+  order_prefixes:
+    ord: "Order (ORD-)"
+    job: "Job Reference (JOB-)"
 
   refund_methods:
     cash: "Cash"
@@ -740,6 +749,7 @@ en:
     return_order_line: "Return %{return_number} / Order %{order_number}"
     no_phone: "No phone"
     units: "units"
+    walk_in_customer: "Walk-in Customer"
 
   price_types:
     purchase: "Purchase"

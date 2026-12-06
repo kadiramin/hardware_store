@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_111632) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -56,7 +56,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
     t.index ["product_id"], name: "index_barcodes_on_one_primary_barcode", unique: true, where: "(is_primary = true)"
     t.index ["product_id"], name: "index_barcodes_on_product_id"
     t.index ["product_unit_id"], name: "index_barcodes_on_product_unit_id"
-    t.check_constraint "symbology::text = ANY (ARRAY['CODE128'::character varying, 'EAN13'::character varying, 'UPC_A'::character varying, 'QR'::character varying]::text[])", name: "barcodes_symbology_valid"
+    t.check_constraint "symbology::text = ANY (ARRAY['CODE128'::character varying::text, 'EAN13'::character varying::text, 'UPC_A'::character varying::text, 'QR'::character varying::text])", name: "barcodes_symbology_valid"
   end
 
   create_table "categories", force: :cascade do |t|
@@ -110,7 +110,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
     t.index ["return_number"], name: "index_customer_returns_on_return_number", unique: true
     t.index ["user_id"], name: "index_customer_returns_on_user_id"
     t.check_constraint "refund_amount >= 0::numeric", name: "customer_returns_refund_amount_nonnegative"
-    t.check_constraint "refund_method::text = ANY (ARRAY['cash'::character varying, 'card'::character varying, 'bank_transfer'::character varying, 'store_credit'::character varying]::text[])", name: "customer_returns_valid_refund_method"
+    t.check_constraint "refund_method::text = ANY (ARRAY['cash'::character varying::text, 'card'::character varying::text, 'bank_transfer'::character varying::text, 'store_credit'::character varying::text])", name: "customer_returns_valid_refund_method"
   end
 
   create_table "customers", force: :cascade do |t|
@@ -158,7 +158,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
     t.index ["to_currency_id"], name: "index_exchange_rates_on_to_currency_id"
     t.check_constraint "from_currency_id <> to_currency_id", name: "exchange_rates_different_currencies"
     t.check_constraint "rate > 0::numeric", name: "exchange_rates_rate_positive"
-    t.check_constraint "rate_type::text = ANY (ARRAY['buy'::character varying, 'sell'::character varying, 'mid'::character varying]::text[])", name: "exchange_rates_valid_type"
+    t.check_constraint "rate_type::text = ANY (ARRAY['buy'::character varying::text, 'sell'::character varying::text, 'mid'::character varying::text])", name: "exchange_rates_valid_type"
   end
 
   create_table "inventory_balances", force: :cascade do |t|
@@ -202,9 +202,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
     t.index ["status"], name: "index_inventory_movements_on_status"
     t.index ["warehouse_id"], name: "index_inventory_movements_on_warehouse_id"
     t.check_constraint "exchange_rate IS NULL OR exchange_rate > 0::numeric", name: "inventory_movements_valid_exchange_rate"
-    t.check_constraint "movement_type::text = ANY (ARRAY['opening'::character varying, 'purchase'::character varying, 'sale'::character varying, 'customer_return'::character varying, 'supplier_return'::character varying, 'adjustment_in'::character varying, 'adjustment_out'::character varying, 'transfer_in'::character varying, 'transfer_out'::character varying, 'damage'::character varying, 'loss'::character varying]::text[])", name: "inventory_movements_valid_type"
+    t.check_constraint "movement_type::text = ANY (ARRAY['opening'::character varying::text, 'purchase'::character varying::text, 'sale'::character varying::text, 'customer_return'::character varying::text, 'supplier_return'::character varying::text, 'adjustment_in'::character varying::text, 'adjustment_out'::character varying::text, 'transfer_in'::character varying::text, 'transfer_out'::character varying::text, 'damage'::character varying::text, 'loss'::character varying::text])", name: "inventory_movements_valid_type"
     t.check_constraint "quantity > 0::numeric AND base_quantity > 0::numeric", name: "inventory_movements_positive_quantities"
-    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'posted'::character varying, 'reversed'::character varying]::text[])", name: "inventory_movements_valid_status"
+    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying::text, 'posted'::character varying::text, 'reversed'::character varying::text])", name: "inventory_movements_valid_status"
     t.check_constraint "unit_cost IS NULL OR unit_cost >= 0::numeric", name: "inventory_movements_valid_unit_cost"
   end
 
@@ -212,7 +212,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
     t.bigint "order_id", null: false
     t.bigint "product_unit_id", null: false
     t.string "description"
-    t.decimal "quantity", precision: 16, scale: 3, null: false
+    t.decimal "quantity", precision: 16, null: false
     t.decimal "unit_price", precision: 16, scale: 2, null: false
     t.decimal "line_total", precision: 16, scale: 2, default: "0.0", null: false
     t.datetime "created_at", null: false
@@ -226,7 +226,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
   create_table "orders", force: :cascade do |t|
     t.string "order_number", null: false
     t.string "reference_number"
-    t.bigint "customer_id", null: false
+    t.bigint "customer_id"
     t.bigint "currency_id", null: false
     t.date "order_date", null: false
     t.date "due_date"
@@ -255,10 +255,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
     t.index ["status"], name: "index_orders_on_status"
     t.index ["user_id"], name: "index_orders_on_user_id"
     t.check_constraint "amount_paid >= 0::numeric AND balance_due >= 0::numeric", name: "orders_nonnegative_payments"
-    t.check_constraint "payment_status::text = ANY (ARRAY['unpaid'::character varying, 'partial'::character varying, 'paid'::character varying]::text[])", name: "orders_valid_payment_status"
-    t.check_constraint "payment_type::text = ANY (ARRAY['full'::character varying, 'credit'::character varying]::text[])", name: "orders_valid_payment_type"
+    t.check_constraint "payment_status::text = ANY (ARRAY['unpaid'::character varying::text, 'partial'::character varying::text, 'paid'::character varying::text])", name: "orders_valid_payment_status"
+    t.check_constraint "payment_type::text = ANY (ARRAY['full'::character varying::text, 'credit'::character varying::text])", name: "orders_valid_payment_type"
     t.check_constraint "refunded_amount >= 0::numeric", name: "orders_refunded_amount_nonnegative"
-    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'confirmed'::character varying, 'fulfilled'::character varying, 'cancelled'::character varying]::text[])", name: "orders_valid_status"
+    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying::text, 'confirmed'::character varying::text, 'fulfilled'::character varying::text, 'cancelled'::character varying::text])", name: "orders_valid_status"
     t.check_constraint "subtotal >= 0::numeric AND discount_amount >= 0::numeric AND tax_amount >= 0::numeric AND total >= 0::numeric", name: "orders_nonnegative_amounts"
   end
 
@@ -274,7 +274,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
     t.index ["order_id"], name: "index_payments_on_order_id"
     t.index ["paid_on"], name: "index_payments_on_paid_on"
     t.check_constraint "amount > 0::numeric", name: "payments_positive_amount"
-    t.check_constraint "payment_method::text = ANY (ARRAY['cash'::character varying, 'bank_transfer'::character varying, 'card'::character varying, 'cheque'::character varying]::text[])", name: "payments_valid_method"
+    t.check_constraint "payment_method::text = ANY (ARRAY['cash'::character varying::text, 'bank_transfer'::character varying::text, 'card'::character varying::text, 'cheque'::character varying::text])", name: "payments_valid_method"
   end
 
   create_table "product_translations", force: :cascade do |t|
@@ -302,7 +302,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
     t.index ["product_unit_id", "currency_id", "price_type", "valid_from"], name: "index_product_unit_prices_on_unit_currency_type_date", unique: true
     t.index ["product_unit_id"], name: "index_product_unit_prices_on_product_unit_id"
     t.check_constraint "amount >= 0::numeric", name: "product_unit_prices_amount_nonnegative"
-    t.check_constraint "price_type::text = ANY (ARRAY['purchase'::character varying, 'selling'::character varying]::text[])", name: "product_unit_prices_valid_type"
+    t.check_constraint "price_type::text = ANY (ARRAY['purchase'::character varying::text, 'selling'::character varying::text])", name: "product_unit_prices_valid_type"
     t.check_constraint "valid_until IS NULL OR valid_until >= valid_from", name: "product_unit_prices_valid_dates"
   end
 
@@ -374,7 +374,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
     t.string "name", null: false
     t.index ["unit_id", "locale"], name: "index_unit_translations_on_unit_and_locale", unique: true
     t.index ["unit_id"], name: "index_unit_translations_on_unit_id"
-    t.check_constraint "locale::text = ANY (ARRAY['en'::character varying, 'ar'::character varying]::text[])", name: "unit_translations_valid_locale"
+    t.check_constraint "locale::text = ANY (ARRAY['en'::character varying::text, 'ar'::character varying::text])", name: "unit_translations_valid_locale"
   end
 
   create_table "units", force: :cascade do |t|
@@ -387,7 +387,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
     t.datetime "updated_at", null: false
     t.index ["code"], name: "index_units_on_code", unique: true
     t.check_constraint "decimal_places >= 0 AND decimal_places <= 6", name: "units_decimal_places_valid"
-    t.check_constraint "dimension::text = ANY (ARRAY['count'::character varying, 'length'::character varying, 'mass'::character varying, 'volume'::character varying, 'area'::character varying, 'other'::character varying]::text[])", name: "units_dimension_valid"
+    t.check_constraint "dimension::text = ANY (ARRAY['count'::character varying::text, 'length'::character varying::text, 'mass'::character varying::text, 'volume'::character varying::text, 'area'::character varying::text, 'other'::character varying::text])", name: "units_dimension_valid"
   end
 
   create_table "users", force: :cascade do |t|
@@ -412,7 +412,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_193000) do
     t.index ["employee_number"], name: "index_users_on_employee_number", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["role"], name: "index_users_on_role"
-    t.check_constraint "role::text = ANY (ARRAY['admin'::character varying, 'manager'::character varying, 'cashier'::character varying]::text[])", name: "users_valid_role"
+    t.check_constraint "role::text = ANY (ARRAY['admin'::character varying::text, 'manager'::character varying::text, 'cashier'::character varying::text])", name: "users_valid_role"
   end
 
   create_table "warehouses", force: :cascade do |t|

@@ -3,7 +3,7 @@ class Order < ApplicationRecord
   STATUSES = %w[draft confirmed fulfilled cancelled].freeze
   PAYMENT_STATUSES = %w[unpaid partial paid].freeze
 
-  belongs_to :customer
+  belongs_to :customer, optional: true
   belongs_to :currency
   belongs_to :user, optional: true
 
@@ -12,11 +12,14 @@ class Order < ApplicationRecord
   has_many :customer_returns, dependent: :restrict_with_error
   has_many :return_items, through: :customer_returns
 
+  attr_accessor :walk_in_customer_name, :walk_in_customer_phone, :number_prefix
+
   accepts_nested_attributes_for :order_items,
                                 allow_destroy: true,
                                 reject_if: :reject_order_item?
 
   before_validation :assign_identifiers, on: :create
+  before_validation :create_walk_in_customer, on: :create
   before_validation :calculate_totals
 
   validates :order_number, presence: true, uniqueness: true
@@ -35,6 +38,7 @@ class Order < ApplicationRecord
 
   validate :due_date_must_be_valid
   validate :must_have_at_least_one_item
+  validate :walk_in_customer_required_if_no_customer
 
   scope :search, lambda { |query|
     next all if query.blank?
@@ -156,10 +160,19 @@ class Order < ApplicationRecord
       end
   end
 
+  def customer_display_name
+    return walk_in_customer_name if customer_id.blank? && walk_in_customer_name.present?
+
+    customer&.full_name || I18n.t("labels.walk_in_customer")
+  end
+
   private
 
   def assign_identifiers
-    self.order_number ||= OrderNumberGenerator.generate(order_date || Date.current)
+    self.order_number ||= OrderNumberGenerator.generate(
+      order_date || Date.current,
+      prefix: number_prefix.presence || "ORD"
+    )
     self.reference_number = order_number if reference_number.blank?
   end
 
@@ -198,6 +211,40 @@ class Order < ApplicationRecord
 
     if order_date.present? && due_date < order_date
       errors.add(:due_date, "cannot be before the order date")
+    end
+  end
+
+  private
+
+  def create_walk_in_customer
+    return if customer_id.present?
+    return if walk_in_customer_name.blank?
+
+    self.customer = Customer.find_or_create_by!(
+      phone: walk_in_customer_phone.presence || "0000000000"
+    ) do |c|
+      c.full_name = walk_in_customer_name
+      c.customer_number = assign_customer_number
+      c.active = true
+      c.credit_limit = 0
+      c.opening_balance = 0
+    end
+  end
+
+  def walk_in_customer_required_if_no_customer
+    return if customer_id.present?
+    return if walk_in_customer_name.present?
+
+    errors.add(:base, "Select a customer or enter a walk-in customer name")
+  end
+
+  def assign_customer_number
+    next_id = self.class.maximum(:id).to_i + 1
+    loop do
+      candidate = format("WALK-%05d", next_id)
+      break candidate unless Customer.exists?(customer_number: candidate)
+
+      next_id += 1
     end
   end
 end

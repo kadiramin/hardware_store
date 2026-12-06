@@ -141,6 +141,9 @@ class OrdersController < ApplicationController
       :tax_amount,
       :reference_number,
       :notes,
+      :number_prefix,
+      :walk_in_customer_name,
+      :walk_in_customer_phone,
       order_items_attributes: %i[
         id
         product_unit_id

@@ -16,13 +16,34 @@
         <%= form.label :customer_id, t("fields.customer") %>
         <%= form.select :customer_id,
             @customers.map { |customer| ["#{customer.full_name} / #{customer.customer_number}", customer.id] },
-            { prompt: t("placeholders.select_customer") },
-            required: true %>
+            { prompt: t("placeholders.select_customer") } %>
+      </div>
+
+      <div class="field walk-in-customer">
+        <label><%= t("fields.walk_in_customer_name") %></label>
+        <%= text_field_tag "order[walk_in_customer_name]", nil,
+            placeholder: t("placeholders.walk_in_customer_name"),
+            id: "order_walk_in_customer_name" %>
+        <p class="help-text"><%= t("help.walk_in_customer") %></p>
+      </div>
+
+      <div class="field walk-in-customer">
+        <%= label_tag "order[walk_in_customer_phone]", t("fields.phone") %>
+        <%= text_field_tag "order[walk_in_customer_phone]", nil,
+            placeholder: t("placeholders.phone"),
+            id: "order_walk_in_customer_phone" %>
       </div>
 
       <div class="field">
         <%= form.label :reference_number, t("fields.customer_reference") %>
         <%= form.text_field :reference_number, placeholder: t("placeholders.customer_reference") %>
+      </div>
+
+      <div class="field">
+        <%= form.label :number_prefix, t("fields.order_number_prefix") %>
+        <%= form.select :number_prefix,
+            [[t("order_prefixes.ord"), "ORD"], [t("order_prefixes.job"), "JOB"]],
+            { prompt: t("order_prefixes.ord") } %>
       </div>
 
       <div class="field">
